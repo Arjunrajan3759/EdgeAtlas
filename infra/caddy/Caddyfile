@@ -1,0 +1,18 @@
+{$SITE::8080} {
+    handle_path /rpc/* {
+        reverse_proxy api:8080
+    }
+    handle /_app/* {
+        root * /srv
+        file_server
+    }
+    handle / {
+        root * /srv
+        file_server
+    }
+    handle {
+        root * /srv
+        try_files {path} /200.html
+        file_server
+    }
+}

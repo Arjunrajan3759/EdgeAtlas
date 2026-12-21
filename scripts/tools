@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+docker run --rm bufbuild/buf:1.76.0@sha256:d81ef436d89faaffda2f5241ebccc9e4a5a9c3aed626a2dab1a54086b01487ed --version
+docker run --rm sqlc/sqlc:1.31.1@sha256:70f53171d27b2424e9358869975455a6e955a5aa8e58a998a270a6e34e525537 version
+docker run --rm ghcr.io/pressly/goose:v3.30.2@sha256:2575c586049687ce1c9e394d9b2a85cfc2f25937449ede1a0b1542f8145d2e29 -version
+docker build -f infra/docker/server.Dockerfile --target plugins --output type=cacheonly .

@@ -1,0 +1,14 @@
+**
+!apps/
+!apps/server/**
+!apps/web/**
+!infra/
+!infra/caddy/**
+**/node_modules
+**/.svelte-kit
+**/build
+**/.env*
+**/*.key
+**/*.pem
+**/test-results
+**/.pnpm-store

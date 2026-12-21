@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export COMPOSE_PROJECT_NAME=${COMPOSE_PROJECT_NAME:-edgeatlas}
+dc=(docker compose)
+build() {
+  local part=$1
+  shift
+  docker build -f "infra/docker/$part.Dockerfile" "$@" .
+}
+case ${1:-help} in
+  doctor) git version; docker version; docker compose version; docker buildx version; docker info >/dev/null ;;
+  init)
+    if [[ ! -e .env ]]; then
+      umask 077
+      sed "s/^DB_PASSWORD=$/DB_PASSWORD=$(openssl rand -hex 32)/" .env.example > .env
+    fi
+    "${dc[@]}" config -q ;;
+  install) build server --target source --output type=cacheonly; build web --target source --output type=cacheonly ;;
+  up) "${dc[@]}" up --build -d --wait --wait-timeout 120 ;;
+  stop) "${dc[@]}" down ;;
+  status) "${dc[@]}" ps ;;
+  logs) "${dc[@]}" logs --tail 80 ;;
+  build) "${dc[@]}" build ;;
+  cross)
+    for part in server web; do
+      build "$part" --platform linux/amd64,linux/arm64 --output type=cacheonly
+    done ;;
+  format)
+    build web --target tools -t "$COMPOSE_PROJECT_NAME-tools"
+    docker run --rm -v "$PWD/apps/web:/web" "$COMPOSE_PROJECT_NAME-tools" sh -ec 'pnpm install --frozen-lockfile && pnpm format'
+    build server --target source -t "$COMPOSE_PROJECT_NAME-go"
+    docker run --rm -v "$PWD/apps/server:/src" "$COMPOSE_PROJECT_NAME-go" gofmt -w cmd internal ;;
+  frontend) build web --target check --no-cache-filter check --output type=cacheonly ;;
+  backend) build server --target check --no-cache-filter check --output type=cacheonly ;;
+  lint|test) bash scripts/edge backend; bash scripts/edge frontend ;;
+  integration) bash test-suites/integration/smoke.sh ;;
+  ci)
+    bash scripts/edge init
+    bash scripts/edge install
+    bash scripts/edge test
+    bash scripts/edge cross
+    bash scripts/edge up
+    bash scripts/edge integration ;;
+  generate|migrate) echo "Requires reviewed P2 schema or P3 contracts" >&2; exit 2 ;;
+  *) echo 'doctor init install up stop status logs build cross format frontend backend lint test integration ci generate migrate'; exit 2 ;;
+esac
