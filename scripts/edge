@@ -42,6 +42,8 @@ case ${1:-help} in
     bash scripts/edge cross
     bash scripts/edge up
     bash scripts/edge integration ;;
-  generate|migrate) echo "Requires reviewed P2 schema or P3 contracts" >&2; exit 2 ;;
-  *) echo 'doctor init install up stop status logs build cross format frontend backend lint test integration ci generate migrate'; exit 2 ;;
+  generate) bash scripts/sqlc ;;
+  migrate) bash scripts/migrate ;;
+  p2) bash scripts/p2 ;;
+  *) echo 'doctor init install up stop status logs build cross format frontend backend lint test integration ci generate migrate p2'; exit 2 ;;
 esac

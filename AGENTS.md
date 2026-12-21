@@ -1,5 +1,9 @@
 # EdgeAtlas · Instructions for Codex
 
+## Git policy
+
+Check Git status before work. If the tree is dirty, immediately stop and alert the owner. Never commit or push. For implementation, prepare and verify changes in an isolated copy, recheck cleanliness, then deliver once and stop with a dirty-tree reminder.
+
 ## 1. Mandate
 
 The owner plans the product. Codex performs the engineering work, tests, diagnosis and documentation within the task the owner authorizes. The hosting operator manages production. Explain decisions in plain English and give reproducible evidence. Never make the owner write boilerplate, supply routine fixes or manually verify something you can inspect yourself.
@@ -22,7 +26,7 @@ The owner plans the product. Codex performs the engineering work, tests, diagnos
 - Retain original failure evidence. Fix the cause, rerun the failed test plus relevant regressions and give the new result a timestamp and revision. Flag intermittent failures until explained. A prior pass does not certify subsequent changes.
 - If a new owner decision changes scope, update the relevant specifications, architecture, brief and tests together. Record the reason and versions in docs/decisions/. Never silently drop a feature, replace a dependency or lower coverage.
 - Previous phase probes that deliberately used unfinished features must evolve into equivalent final assertions. For example, P3 denies incomplete privileged methods. Once implemented, anonymous callers must still be denied. Explain the equivalence in the trace.
-- Keep a proposed Git checkpoint per phase. Commit only under the owner's Git instructions. Never push, publish, force update, rewrite history, reset unrelated changes, delete volumes or rotate live credentials without authorization. If uncommitted, report the base revision plus patch or file hashes and the actual dirty state.
+- Keep a proposed Git checkpoint per phase. Codex must never commit or push. The owner handles all commits and GitHub pushes. Never push, publish, force update, rewrite history, reset unrelated changes, delete volumes or rotate live credentials without authorization. If uncommitted, report the base revision plus patch or file hashes and the actual dirty state.
 
 ## 4. Engineering rules
 
@@ -30,7 +34,7 @@ The owner plans the product. Codex performs the engineering work, tests, diagnos
 
 - One repository. Static SvelteKit on Svelte 5 and TypeScript. Go API and worker. ConnectRPC and Protocol Buffers. PostgreSQL through pgx v5, pgxpool and sqlc with Goose. Redis and Asynq. Caddy and Docker Compose. Follow ARCH.MD for supporting tooling.
 - No machine-specific paths, hardcoded deployed hostnames, fixed external ports or inline credentials. Use repository-relative paths and environment settings. Stable service names and documented configurable defaults are fine. Test Linux AMD64, WSL2 paths with spaces and ARM64. Never equate cross-compilation with native operation.
-- Lock dependencies and generators. Check official documentation before choosing versions. Record compatibility, security and license impacts. Avoid unrelated upgrades, additional services or billable products. Commit required lockfiles and sample configuration with placeholders.
+- Lock dependencies and generators. Check official documentation before choosing versions. Record compatibility, security and license impacts. Avoid unrelated upgrades, additional services or billable products. Include required lockfiles and sample configuration with placeholders.
 - Document exact verified setup and test commands once they exist. A person with a clean clone must not need untracked files other than documented configuration and credentials. No invented commands or success logs.
 
 ### Protect boundaries

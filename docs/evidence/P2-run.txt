@@ -1,0 +1,52 @@
+sqlc deterministic
+2026/12/21 15:38:11 OK   00001_identity.sql (73.94ms)
+2026/12/21 15:38:11 goose: successfully migrated database to version: 1
+2026/12/21 15:38:19 OK   00002_catalogue.sql (589.89ms)
+2026/12/21 15:38:19 OK   00003_workspace.sql (279.61ms)
+2026/12/21 15:38:19 goose: successfully migrated database to version: 3
+2026/12/21 15:38:21 goose: no migrations to run. current version: 3
+2026/12/21 15:38:22 OK   00002_catalogue.sql (240.44ms)
+2026/12/21 15:38:23 OK   00003_workspace.sql (155.21ms)
+2026/12/21 15:38:23 goose: successfully migrated database to version: 3
+2026/12/21 15:38:24 goose: no migrations to run. current version: 3
+2026/12/21 15:38:29 OK   00001_identity.sql (103.2ms)
+2026/12/21 15:38:30 OK   00002_catalogue.sql (566.27ms)
+2026/12/21 15:38:30 OK   00003_workspace.sql (255.08ms)
+2026/12/21 15:38:30 goose: successfully migrated database to version: 3
+2026/12/21 15:38:32 goose: no migrations to run. current version: 3
+P2-T01 schemas match, restore and upgrade retained identity
+    store_test.go:57: P2-T02
+    store_test.go:58: 2/2
+    store_test.go:62: 5
+    store_test.go:63: P2-T03
+    store_test.go:64: unknown=null,disputed=null,na=null,known=0,known=8000000000,known=8589934592
+    store_test.go:65: INR19999.9901
+    store_test.go:66: 2
+    store_test.go:67: P2-T04
+    store_test.go:81: 5
+    store_test.go:88: 0
+    store_test.go:89: 1
+    store_test.go:120: 5,5
+    store_test.go:121: 1
+    store_test.go:122: P2-T05
+    store_test.go:128: 0
+    store_test.go:146: saved
+    store_test.go:147: 2
+    store_test.go:152: 1
+    store_test.go:157: 1
+    store_test.go:158: P2-T06
+    store_test.go:182: limit 2, canceled 6 baseline and final 0
+--- PASS: TestStorage (0.53s)
+--- PASS: TestEndpoint (0.00s)
+Seq Scan on variant  (cost=0.00..1.06 rows=1 width=16) (actual time=0.009..0.010 rows=1 loops=1)
+Execution Time: 0.026 ms
+Seq Scan on revision  (cost=0.00..1.07 rows=1 width=16) (actual time=0.015..0.016 rows=1 loops=1)
+Execution Time: 0.030 ms
+Limit  (cost=1.02..1.03 rows=1 width=24) (actual time=0.047..0.048 rows=1 loops=1)
+  ->  Sort  (cost=1.02..1.03 rows=1 width=24) (actual time=0.045..0.046 rows=1 loops=1)
+Execution Time: 0.100 ms
+Config negatives OK
+postgres recovery OK
+redis recovery OK
+Five services, startup HTML and probes OK
+Private ports and persistent marker OK

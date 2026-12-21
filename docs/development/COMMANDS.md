@@ -13,8 +13,10 @@ Bash ships with the target Linux environments. Run bash scripts/edge followed by
 |lint, test|Run both check groups|
 |integration|Check live local stack through Caddy and worker probe|
 |ci|Init, install, tests, cross, up and smoke. Stop separately|
-|generate, migrate|Exit 2 until reviewed inputs exist|
+|generate|Generate sqlc bindings from migrations and named queries|
+|migrate|Apply pending Goose migrations to the current local Compose database|
+|p2|Run [isolated storage verification](DATABASE.md) with PostgreSQL and Go|
 
-Use bash scripts/tools for pinned CLI checks. P2 will use sqlc generate with sqlc.yaml and goose -dir database/migrations on an identified disposable target. P3 will use buf lint and buf generate with buf.gen.yaml, Go plugins from the plugins stage and ES plugin from web dependencies. Connect Web uses generated service descriptors. No P1 domain generation.
+Use bash scripts/tools for pinned CLI checks. P2 uses sqlc generate with sqlc.yaml and goose -dir database/migrations on an identified disposable target. P3 will use buf lint and buf generate with buf.gen.yaml, Go plugins from the plugins stage and ES plugin from web dependencies. Connect Web uses generated service descriptors. Business RPC generation is deferred.
 
 Optional Vite development from apps/web requires the pinned Node and pnpm, pnpm install --frozen-lockfile and API_TARGET set to the API origin reachable from Vite. Use the internal Compose network for api:8080. The production browser uses relative /rpc only. Playwright reads BASE_URL and requires its browser installed in a test environment.

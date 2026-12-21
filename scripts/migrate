@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+container=$(docker compose ps -q postgres)
+[[ -n "$container" ]] || { echo "Start the local Compose database first" >&2; exit 1; }
+test "$(docker compose exec -T postgres psql </dev/null -U edge -d edge -Atc 'select current_database()')" = edge
+password=$(docker compose exec -T postgres printenv POSTGRES_PASSWORD </dev/null)
+[[ "$password" =~ ^[a-zA-Z0-9._~-]+$ ]] || { echo "Use a URL-safe local password" >&2; exit 1; }
+export GOOSE_DBSTRING="postgres://edge:$password@localhost/edge?sslmode=disable"
+goose=$(awk '/^docker run .*pressly/{print $(NF-1)}' scripts/tools)
+docker run --rm --network "container:$container" -e GOOSE_DRIVER=postgres -e GOOSE_DBSTRING -v "$PWD/database/migrations:/m:ro" "$goose" -dir /m up

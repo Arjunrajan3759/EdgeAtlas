@@ -11,5 +11,6 @@ jobs:
           persist-credentials: false
       - run: bash scripts/edge doctor
       - run: bash scripts/edge ci
+      - run: bash scripts/edge p2
       - if: always()
         run: bash scripts/edge stop

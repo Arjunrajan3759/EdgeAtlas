@@ -3,6 +3,7 @@ package runtime
 import (
 	"context"
 	"fmt"
+	"github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/database"
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/redis/go-redis/v9"
@@ -56,8 +57,14 @@ func serve(role string, log *slog.Logger) error {
 	cfg.ConnConfig.Host = host
 	cfg.ConnConfig.Port = uint16(n)
 	cfg.ConnConfig.Password = os.Getenv("DB_PASSWORD")
-	cfg.MaxConns = 4
-	pool, err := pgxpool.NewWithConfig(ctx, cfg)
+	limit := int64(4)
+	if raw := os.Getenv("DB_POOL_LIMIT"); raw != "" {
+		limit, err = strconv.ParseInt(raw, 10, 32)
+		if err != nil {
+			return fmt.Errorf("invalid DB_POOL_LIMIT")
+		}
+	}
+	pool, err := database.Open(ctx, cfg, int32(limit))
 	if err != nil {
 		return fmt.Errorf("database initialization failed")
 	}

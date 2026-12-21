@@ -2,7 +2,7 @@ x-app: &app
   build:
     context: .
     dockerfile: infra/docker/server.Dockerfile
-  environment:
+  environment: &settings
     DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD required}
     DB_ADDR: ${DB_ADDR:-postgres:5432}
     REDIS_ADDR: ${REDIS_ADDR:-redis:6379}
@@ -16,10 +16,17 @@ x-app: &app
     retries: 6
   stop_grace_period: 12s
 services:
-  api: *app
+  api:
+    <<: *app
+    environment:
+      <<: *settings
+      DB_POOL_LIMIT: ${API_POOL_LIMIT:-4}
   worker:
     <<: *app
     entrypoint: ["/worker"]
+    environment:
+      <<: *settings
+      DB_POOL_LIMIT: ${WORKER_POOL_LIMIT:-4}
   postgres:
     image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
     environment:

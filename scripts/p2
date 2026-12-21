@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+id="edgep2$(openssl rand -hex 6)"
+tmp=$(mktemp -d)
+mkdir -p "$tmp/scripts"
+cp scripts/sqlc "$tmp/scripts/"
+cp sqlc.yaml "$tmp/"
+cp -r database "$tmp/"
+bash "$tmp/scripts/sqlc"
+diff -ru apps/server/internal/generated/db "$tmp/apps/server/internal/generated/db"
+echo "sqlc deterministic"
+pg=$(awk '/image: postgres:/{print $2}' compose.yaml)
+goose=$(awk '/^docker run .*pressly/{print $(NF-1)}' scripts/tools)
+docker network create --internal "$id" >/dev/null
+trap 'docker network rm "$id" >/dev/null' EXIT
+container=$(docker run -d --rm --network "$id" --network-alias pg --tmpfs /var/lib/postgresql/data -e POSTGRES_HOST_AUTH_METHOD=trust "$pg")
+trap 'docker stop "$container" >/dev/null; docker network rm "$id" >/dev/null' EXIT
+for n in {1..45}; do docker exec "$container" pg_isready -h localhost -U postgres >/dev/null && break; sleep 1; done
+sql(){ docker exec -i "$container" psql -X -v ON_ERROR_STOP=1 -U postgres -d "$1" -At; }
+migrate(){
+  local db=$1
+  shift
+  docker run --rm --network "$id" -v "$PWD/database/migrations:/m:ro" "$goose" -dir /m postgres "postgres://postgres@pg/$db?sslmode=disable" "$@"
+}
+echo 'CREATE DATABASE p2_test; CREATE DATABASE p2_clean; CREATE DATABASE p2_restore;' | sql postgres
+migrate p2_test up-to 1
+echo "INSERT INTO manufacturer(id,slug,name) VALUES(md5('maker')::uuid,'test','Test');" | sql p2_test
+docker exec "$container" pg_dump -U postgres p2_test >"$tmp/prior"
+sql p2_restore <"$tmp/prior" >/dev/null
+for db in p2_test p2_restore p2_clean;do
+  migrate "$db" up
+  migrate "$db" up
+  docker exec "$container" pg_dump -U postgres -s "$db" | sed '/^\\restrict/d;/^\\unrestrict/d' >"$tmp/$db"
+  diff -u "$tmp/p2_test" "$tmp/$db"
+done
+for db in p2_restore p2_test;do
+  test "$(echo "SELECT count(*) FROM manufacturer WHERE id=md5('maker')::uuid" | sql "$db")" = 1
+done
+echo "P2-T01 schemas match, restore and upgrade retained identity"
+sql p2_test <database/fixtures/p2.sql
+sql p2_test <database/fixtures/verify.sql
+docker build -t "$id-go" --target source -f infra/docker/server.Dockerfile .
+docker run --rm --network "$id" -v edgeatlas-p2-go-cache:/root/.cache/go-build -e P2_TEST=1 "$id-go" sh -ec 'test -z "$(gofmt -l cmd internal)" && go vet ./... && go test -count=1 -v ./...'
+sql p2_test <<'SQL'
+ANALYZE;
+EXPLAIN ANALYZE SELECT id FROM variant WHERE id=md5('variant1')::uuid;
+EXPLAIN ANALYZE SELECT id FROM revision WHERE class='kit';
+EXPLAIN ANALYZE SELECT id FROM snapshot WHERE owner_id=md5('owner1')::uuid ORDER BY created DESC,id LIMIT 10;
+SQL
