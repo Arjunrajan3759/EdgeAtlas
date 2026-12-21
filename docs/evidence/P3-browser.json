@@ -1,0 +1,56 @@
+{
+  "captured": "2026-12-21T15:58:55Z",
+  "origins": [
+    "http://127.0.0.1:18373",
+    "http://127.0.0.1:18374"
+  ],
+  "identical": true,
+  "result": {
+    "releaseId": "123fead5-0246-3879-83ee-340507115ef4",
+    "product": {
+      "$typeName": "edgeatlas.v1.Product",
+      "id": "b139ac7f-ac97-920b-692f-8c70f5ab8753",
+      "revisionId": "18ce5ff0-19d7-aa48-f649-fbb2f3ef9d15",
+      "model": "Model 1",
+      "memory": [
+        {
+          "$typeName": "edgeatlas.v1.Capacity",
+          "unit": "bytes"
+        },
+        {
+          "$typeName": "edgeatlas.v1.Capacity",
+          "unit": "bytes"
+        },
+        {
+          "$typeName": "edgeatlas.v1.Capacity",
+          "unit": "bytes"
+        },
+        {
+          "$typeName": "edgeatlas.v1.Capacity",
+          "unit": "bytes",
+          "value": "0"
+        },
+        {
+          "$typeName": "edgeatlas.v1.Capacity",
+          "unit": "bytes",
+          "value": "8000000000"
+        },
+        {
+          "$typeName": "edgeatlas.v1.Capacity",
+          "unit": "bytes",
+          "value": "8589934592"
+        }
+      ],
+      "price": {
+        "$typeName": "edgeatlas.v1.Money",
+        "currency": "INR",
+        "amount": "19999.9901",
+        "observedAt": {
+          "$typeName": "google.protobuf.Timestamp",
+          "seconds": "1793491200",
+          "nanos": 0
+        }
+      }
+    }
+  }
+}

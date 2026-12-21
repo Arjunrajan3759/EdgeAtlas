@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+docker build --target plugins -t edgeatlas-plugins -f infra/docker/server.Dockerfile .
+docker build --target source -t edgeatlas-web-tools -f infra/docker/web.Dockerfile .
+docker build -t edgeatlas-contracts -f infra/docker/contracts.Dockerfile .
+tmp=$(mktemp -d)
+cp -r proto buf.yaml buf.lock buf.gen.yaml "$tmp/"
+buf(){ docker run --rm -v "$tmp:/workspace" -v edgeatlas-buf-cache:/root/.cache edgeatlas-contracts "$@"; }
+buf lint
+baseline=test-suites/fixtures/v1.binpb
+if [[ ${1:-} == baseline ]];then
+  test ! -e "$baseline"
+  buf build -o v1.binpb
+  cp "$tmp/v1.binpb" "$baseline"
+fi
+cp "$baseline" "$tmp/v1.binpb"
+buf breaking --against v1.binpb
+buf generate
+outputs=(apps/server/internal/generated/edgeatlas apps/web/src/lib/generated/edgeatlas apps/web/src/lib/generated/buf)
+for dir in "${outputs[@]}";do
+  if [[ ${1:-} == generate || ${1:-} == baseline ]];then
+    cp -r "$tmp/$dir" "$(dirname "$dir")/"
+  fi
+  diff -ru "$dir" "$tmp/$dir"
+done
+buf generate
+for dir in "${outputs[@]}";do diff -ru "$dir" "$tmp/$dir"; done
+sed -i '/  string model = 3;/d' "$tmp/proto/edgeatlas/v1/foundation.proto"
+if buf breaking --against v1.binpb >"$tmp/break.log" 2>&1;then exit 1;fi
+grep -i 'model' "$tmp/break.log"
+echo 'Lint, baseline, generation twice and breaking-change probe passed'

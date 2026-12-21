@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/database"
+	"github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/transport"
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/redis/go-redis/v9"
@@ -73,16 +74,20 @@ func serve(role string, log *slog.Logger) error {
 	defer client.Close()
 	r := chi.NewRouter()
 	r.Get("/live", func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(200) })
+	ready := func(ctx context.Context) bool { return pool.Ping(ctx) == nil && client.Ping(ctx).Err() == nil }
+	if role == "api" {
+		transport.Mount(r, database.New(pool), ready, log)
+	}
 	r.Get("/ready", func(w http.ResponseWriter, req *http.Request) {
 		c, cancel := context.WithTimeout(req.Context(), 3*time.Second)
 		defer cancel()
-		if pool.Ping(c) != nil || client.Ping(c).Err() != nil {
+		if !ready(c) {
 			http.Error(w, "unavailable", 503)
 			return
 		}
 		w.WriteHeader(200)
 	})
-	srv := http.Server{Addr: ":8080", Handler: r, ReadHeaderTimeout: 5 * time.Second, IdleTimeout: 30 * time.Second}
+	srv := http.Server{Addr: ":8080", Handler: r, ReadTimeout: 8 * time.Second, WriteTimeout: 10 * time.Second, ReadHeaderTimeout: 5 * time.Second, IdleTimeout: 30 * time.Second}
 	failed := make(chan error, 1)
 	go func() { failed <- srv.ListenAndServe() }()
 	log.Info("starting")

@@ -1,0 +1,94 @@
+syntax = "proto3";
+
+package edgeatlas.v1;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/generated/edgeatlas/v1;edgeatlasv1";
+
+service HealthService {
+  rpc Live(LiveRequest) returns (LiveResponse);
+  rpc Ready(ReadyRequest) returns (ReadyResponse);
+}
+
+message LiveRequest {}
+message LiveResponse {
+  bool live = 1;
+}
+message ReadyRequest {}
+message ReadyResponse {
+  bool ready = 1;
+}
+
+message ErrorDetail {
+  string request_id = 1;
+  string field = 2;
+}
+
+message Money {
+  string currency = 1;
+  string amount = 2;
+  google.protobuf.Timestamp observed_at = 3;
+}
+
+message Capacity {
+  optional uint64 value = 1;
+  string unit = 2;
+}
+
+message Product {
+  string id = 1;
+  string revision_id = 2;
+  string model = 3;
+  repeated Capacity memory = 4;
+  Money price = 5;
+}
+
+message Page {
+  optional uint32 number = 1 [(buf.validate.field).uint32.gt = 0];
+  optional int32 size = 2 [(buf.validate.field).int32 = {gte: 1, lte: 100}];
+}
+
+service CatalogueService {
+  rpc GetVariant(GetVariantRequest) returns (GetVariantResponse);
+  rpc ListVariants(ListVariantsRequest) returns (ListVariantsResponse);
+}
+
+message GetVariantRequest {
+  string id = 1 [(buf.validate.field).string.uuid = true];
+  optional string release_id = 2 [(buf.validate.field).string.uuid = true];
+}
+
+message GetVariantResponse {
+  Product product = 1;
+  string release_id = 2;
+}
+
+message ListVariantsRequest {
+  optional uint64 minimum_bytes = 1;
+  optional uint64 maximum_bytes = 2;
+  Page page = 3;
+  optional string release_id = 4;
+}
+message ListVariantsResponse {
+  repeated Product products = 1;
+  uint32 total = 2;
+  string release_id = 3;
+}
+
+service WorkspaceService {
+  rpc Save(SaveRequest) returns (SaveResponse);
+}
+message SaveRequest {
+  string kind = 1;
+  string name = 2;
+  repeated string variant_ids = 3;
+  string release_id = 4;
+  uint32 expected_version = 5;
+  string operation_key = 6;
+}
+message SaveResponse {
+  string id = 1;
+  uint32 version = 2;
+}

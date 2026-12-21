@@ -125,6 +125,69 @@ func (q *Queries) Lookup(ctx context.Context, variantID pgtype.UUID) (LookupRow,
 	return i, err
 }
 
+const publicVariant = `-- name: PublicVariant :many
+SELECT l.release_id, l.variant_id, r.id AS revision_id, r.model,
+       m.id AS memory_id, m.capacity_bytes,
+       coalesce(o.currency,'')::text AS currency,
+       coalesce(o.amount::text,'')::text AS amount,
+       o.observed
+FROM current_release c
+JOIN listing l ON l.release_id=c.release_id
+JOIN revision r ON r.id=l.revision_id
+LEFT JOIN memory m ON m.revision_id=r.id
+LEFT JOIN LATERAL (
+ SELECT offer.currency, offer.amount, offer.observed FROM offer
+ JOIN fact f ON f.id=offer.fact_id
+ WHERE offer.revision_id=r.id AND f.state='known' AND offer.stock='in'
+ AND offer.country='IN' AND offer.currency='INR'
+ ORDER BY offer.amount,offer.observed DESC,offer.id LIMIT 1
+) o ON true
+WHERE l.variant_id=$1 AND r.state='published'
+ORDER BY m.pool,m.id
+`
+
+type PublicVariantRow struct {
+	ReleaseID     pgtype.UUID
+	VariantID     pgtype.UUID
+	RevisionID    pgtype.UUID
+	Model         string
+	MemoryID      pgtype.UUID
+	CapacityBytes pgtype.Int8
+	Currency      string
+	Amount        string
+	Observed      pgtype.Timestamptz
+}
+
+func (q *Queries) PublicVariant(ctx context.Context, variantID pgtype.UUID) ([]PublicVariantRow, error) {
+	rows, err := q.db.Query(ctx, publicVariant, variantID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []PublicVariantRow
+	for rows.Next() {
+		var i PublicVariantRow
+		if err := rows.Scan(
+			&i.ReleaseID,
+			&i.VariantID,
+			&i.RevisionID,
+			&i.Model,
+			&i.MemoryID,
+			&i.CapacityBytes,
+			&i.Currency,
+			&i.Amount,
+			&i.Observed,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const publish = `-- name: Publish :one
 UPDATE revision SET state='published' WHERE id=$1 AND variant_id=$2 AND state='reviewed' RETURNING id
 `

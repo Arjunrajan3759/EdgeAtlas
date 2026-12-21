@@ -1,0 +1,25 @@
+proto/edgeatlas/v1/foundation.proto:40:1:Previously present field "3" with name "model" on message "Product" was deleted.
+Lint, baseline, generation twice and breaking-change probe passed
+sqlc deterministic
+P2-T01 schemas match, restore and upgrade retained identity
+--- PASS: TestStorage (0.65s)
+--- PASS: TestEndpoint (0.00s)
+    rpc_test.go:60: {"time":"2026-12-21T16:02:07.748324661Z","level":"INFO","msg":"rpc","request_id":"50065992-2ab8-4f91-be0e-b66c2f198fda","method":"/edgeatlas.v1.CatalogueService/GetVariant","outcome":"internal","duration_us":40548}
+    rpc_test.go:60: {"time":"2026-12-21T16:02:07.758920679Z","level":"INFO","msg":"rpc","request_id":"95f3342a-06f7-44c2-9088-968d2d29c79b","method":"/edgeatlas.v1.CatalogueService/GetVariant","outcome":"invalid_argument","duration_us":263}
+--- PASS: TestRedactedRecovery (0.13s)
+    rpc_test.go:122: blocked lookup released after 65.443017ms
+--- PASS: TestCancelBlockedRead (0.22s)
+Identical Vite and Caddy results {"releaseId":"123fead5-0246-3879-83ee-340507115ef4","product":{"$typeName":"edgeatlas.v1.Product","id":"b139ac7f-ac97-920b-692f-8c70f5ab8753","revisionId":"18ce5ff0-19d7-aa48-f649-fbb2f3ef9d15","model":"Model 1","memory":[{"$typeName":"edgeatlas.v1.Capacity","unit":"bytes"},{"$typeName":"edgeatlas.v1.Capacity","unit":"bytes"},{"$typeName":"edgeatlas.v1.Capacity","unit":"bytes"},{"$typeName":"edgeatlas.v1.Capacity","unit":"bytes","value":"0"},{"$typeName":"edgeatlas.v1.Capacity","unit":"bytes","value":"8000000000"},{"$typeName":"edgeatlas.v1.Capacity","unit":"bytes","value":"8589934592"}],"price":{"$typeName":"edgeatlas.v1.Money","currency":"INR","amount":"19999.9901","observedAt":{"$typeName":"google.protobuf.Timestamp","seconds":"1793491200","nanos":0}}}}
+{"time":"2026-12-21T16:03:36.156921389Z","level":"INFO","msg":"rpc","service":"api","request_id":"96970a8a-eeac-477c-9034-3e47ec9655fd","method":"/edgeatlas.v1.HealthService/Live","outcome":"ok","duration_us":25134}
+{"time":"2026-12-21T16:03:36.374726177Z","level":"INFO","msg":"rpc","service":"api","request_id":"fdaf559f-a6d1-43f8-b44a-a53e881a14a1","method":"/edgeatlas.v1.CatalogueService/ListVariants","outcome":"invalid_argument","duration_us":2323}
+{"time":"2026-12-21T16:03:36.505771428Z","level":"INFO","msg":"rpc","service":"api","request_id":"067b59cb-ed63-4cd5-9a96-21d64bf87e3e","method":"/edgeatlas.v1.CatalogueService/GetVariant","outcome":"not_found","duration_us":9331}
+{"time":"2026-12-21T16:03:36.549527734Z","level":"INFO","msg":"rpc","service":"api","request_id":"a1374a47-a27c-42f5-96bc-5fe1499f6850","method":"/edgeatlas.v1.CatalogueService/GetVariant","outcome":"failed_precondition","duration_us":4550}
+{"time":"2026-12-21T16:03:36.590568727Z","level":"INFO","msg":"rpc","service":"api","request_id":"7e03660d-305a-481e-a305-57c752ae4d5b","method":"/edgeatlas.v1.WorkspaceService/Save","outcome":"unauthenticated","duration_us":30}
+{"time":"2026-12-21T16:03:36.611558814Z","level":"INFO","msg":"rpc","service":"api","request_id":"d2a01e8f-a936-4a79-9b0c-7699457eb9dd","method":"/edgeatlas.v1.CatalogueService/ListVariants","outcome":"unimplemented","duration_us":97}
+{"time":"2026-12-21T16:03:40.986649947Z","level":"INFO","msg":"rpc","service":"api","request_id":"59c89986-2c1e-4b0f-8a74-6606da92231a","method":"/edgeatlas.v1.HealthService/Ready","outcome":"unavailable","duration_us":49028}
+RPC round trip, validation, access, outage and diagnostic checks passed
+Config negatives OK
+postgres recovery OK
+redis recovery OK
+Five services, startup HTML and probes OK
+Private ports and persistent marker OK

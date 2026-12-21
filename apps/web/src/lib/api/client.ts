@@ -1,0 +1,24 @@
+import { createClient } from "@connectrpc/connect";
+import { createConnectTransport } from "@connectrpc/connect-web";
+import {
+  CatalogueService,
+  HealthService,
+  WorkspaceService,
+} from "../generated/edgeatlas/v1/foundation_pb";
+
+export function clients(baseUrl = "/rpc") {
+  const transport = createConnectTransport({ baseUrl, defaultTimeoutMs: 5000 });
+  return {
+    catalogue: createClient(CatalogueService, transport),
+    health: createClient(HealthService, transport),
+    workspace: createClient(WorkspaceService, transport),
+  };
+}
+
+export function variantQuery(id: string, releaseId?: string) {
+  return {
+    queryKey: ["variant", id, releaseId] as const,
+    queryFn: ({ signal }: { signal: AbortSignal }) =>
+      clients().catalogue.getVariant({ id, releaseId }, { signal }),
+  };
+}

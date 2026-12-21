@@ -45,5 +45,8 @@ case ${1:-help} in
   generate) bash scripts/sqlc ;;
   migrate) bash scripts/migrate ;;
   p2) bash scripts/p2 ;;
-  *) echo 'doctor init install up stop status logs build cross format frontend backend lint test integration ci generate migrate p2'; exit 2 ;;
+  contracts) bash scripts/contracts ;;
+  rpc-generate) bash scripts/contracts generate ;;
+  p3) bash scripts/p3 ;;
+  *) echo 'doctor init install up stop status logs build cross format frontend backend lint test integration ci generate migrate p2 contracts rpc-generate p3'; exit 2 ;;
 esac

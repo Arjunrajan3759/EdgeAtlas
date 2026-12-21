@@ -1,4 +1,5 @@
 {$SITE::8080} {
+    respond /rpc 404
     handle_path /rpc/* {
         reverse_proxy api:8080
     }
