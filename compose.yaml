@@ -21,6 +21,7 @@ services:
     environment:
       <<: *settings
       DB_POOL_LIMIT: ${API_POOL_LIMIT:-4}
+      MAIL_KEY: ${MAIL_KEY:-}
   worker:
     <<: *app
     entrypoint: ["/worker"]

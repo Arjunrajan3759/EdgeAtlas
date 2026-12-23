@@ -1,6 +1,6 @@
 # EdgeAtlas progress · 23 December 2026
 
-Current gate [P4](../evidence/P4.md) passed. Stopped before P5 pending owner review. Earned 40%. Counts refer to final mandatory checks. See [P0 evidence](../evidence/P0.md) and [P1 evidence](../evidence/P1.md) for reruns.
+Current gate [P5](../evidence/P5.md) passed. Stopped before P6 pending owner review. Earned 50%. Counts refer to final mandatory checks. See [P0 evidence](../evidence/P0.md) and [P1 evidence](../evidence/P1.md) for reruns.
 
 |Phase|Weight|Status|Pass|Fail|Blocked|Not run|Remaining|
 |---|---:|---|---:|---:|---:|---:|---|
@@ -9,7 +9,7 @@ Current gate [P4](../evidence/P4.md) passed. Stopped before P5 pending owner rev
 |P2|10%|PASS|6|0|0|0|Schema and queries verified|
 |P3|8%|PASS|6|0|0|0|RPC round trip verified|
 |P4|10%|PASS|5|0|0|0|UI foundation verified|
-|P5|10%|NOT RUN|0|0|0|6|Accounts|
+|P5|10%|PASS|6|0|0|0|Accounts and access controls verified locally|
 |P6|12%|NOT RUN|0|0|0|6|Catalogue|
 |P7|12%|NOT RUN|0|0|0|6|Discovery|
 |P8|10%|NOT RUN|0|0|0|7|Ranking|
@@ -17,4 +17,4 @@ Current gate [P4](../evidence/P4.md) passed. Stopped before P5 pending owner rev
 |P10|6%|NOT RUN|0|0|0|7|Release rehearsal|
 |P11|3%|NOT RUN|0|0|0|7|Hosted verification|
 
-28 passed, 46 not run. No open P4 failures. Pending hosted CI, ARM64 runtime, generated-code deprecation review and native deployment. Go/PostgreSQL academic acceptance and free capacity, DNS, backup and sender remain unconfirmed. No phase credit for cross-builds alone.
+34 passed, 40 not run. No open P5 failures. Pending hosted CI, ARM64 runtime, generated-code deprecation review and native deployment. Go/PostgreSQL academic acceptance and free capacity, DNS, backup and sender remain unconfirmed. No phase credit for cross-builds alone.

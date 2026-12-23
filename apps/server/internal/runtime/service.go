@@ -77,6 +77,7 @@ func serve(role string, log *slog.Logger) error {
 	ready := func(ctx context.Context) bool { return pool.Ping(ctx) == nil && client.Ping(ctx).Err() == nil }
 	if role == "api" {
 		transport.Mount(r, database.New(pool), ready, log)
+		transport.MountIdentity(r, pool, client, os.Getenv("MAIL_KEY"), log)
 	}
 	r.Get("/ready", func(w http.ResponseWriter, req *http.Request) {
 		c, cancel := context.WithTimeout(req.Context(), 3*time.Second)

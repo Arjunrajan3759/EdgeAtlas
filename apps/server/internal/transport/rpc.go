@@ -58,6 +58,9 @@ func boundary(log *slog.Logger) connect.UnaryInterceptorFunc {
 						code = connect.CodeInternal
 					}
 					safe := failure(code)
+					if code == connect.CodeResourceExhausted {
+						safe.Meta().Set("Retry-After", "900")
+					}
 					safe.Meta().Set("X-Request-ID", id)
 					detail, e := connect.NewErrorDetail(&v1.ErrorDetail{RequestId: id})
 					if e == nil {

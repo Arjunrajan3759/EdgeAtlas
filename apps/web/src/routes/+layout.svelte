@@ -22,6 +22,7 @@
     ["/", "Home"],
     ["/explore", "Explore"],
     ["/find", "Find a board"],
+    ["/account", "Account"],
   ] as const;
   let dialog: Dialog;
   let dark = $state(false);
@@ -58,7 +59,12 @@
     <nav aria-label="Main">
       {#each nav as item (item[0])}
         <a
-          href={resolve(item[0])}
+          href={resolve(
+            item[0] === "/account" &&
+              ["/explore", "/find"].includes(page.url.pathname)
+              ? `/account?return=${encodeURIComponent(page.url.pathname)}`
+              : item[0],
+          )}
           aria-current={page.url.pathname === item[0] ? "page" : undefined}
         >
           {item[1]}

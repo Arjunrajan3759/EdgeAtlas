@@ -843,6 +843,1042 @@ func (x *SaveResponse) GetVersion() uint32 {
 	return 0
 }
 
+type SafeUser struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Role          string                 `protobuf:"bytes,2,opt,name=role,proto3" json:"role,omitempty"`
+	Verified      bool                   `protobuf:"varint,3,opt,name=verified,proto3" json:"verified,omitempty"`
+	Theme         string                 `protobuf:"bytes,4,opt,name=theme,proto3" json:"theme,omitempty"`
+	Email         string                 `protobuf:"bytes,5,opt,name=email,proto3" json:"email,omitempty"`
+	Version       uint32                 `protobuf:"varint,6,opt,name=version,proto3" json:"version,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SafeUser) Reset() {
+	*x = SafeUser{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SafeUser) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SafeUser) ProtoMessage() {}
+
+func (x *SafeUser) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SafeUser.ProtoReflect.Descriptor instead.
+func (*SafeUser) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *SafeUser) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *SafeUser) GetRole() string {
+	if x != nil {
+		return x.Role
+	}
+	return ""
+}
+
+func (x *SafeUser) GetVerified() bool {
+	if x != nil {
+		return x.Verified
+	}
+	return false
+}
+
+func (x *SafeUser) GetTheme() string {
+	if x != nil {
+		return x.Theme
+	}
+	return ""
+}
+
+func (x *SafeUser) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *SafeUser) GetVersion() uint32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+type CurrentUserRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CurrentUserRequest) Reset() {
+	*x = CurrentUserRequest{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CurrentUserRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CurrentUserRequest) ProtoMessage() {}
+
+func (x *CurrentUserRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CurrentUserRequest.ProtoReflect.Descriptor instead.
+func (*CurrentUserRequest) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{16}
+}
+
+type CurrentUserResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	User          *SafeUser              `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	Csrf          string                 `protobuf:"bytes,2,opt,name=csrf,proto3" json:"csrf,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CurrentUserResponse) Reset() {
+	*x = CurrentUserResponse{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CurrentUserResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CurrentUserResponse) ProtoMessage() {}
+
+func (x *CurrentUserResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CurrentUserResponse.ProtoReflect.Descriptor instead.
+func (*CurrentUserResponse) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *CurrentUserResponse) GetUser() *SafeUser {
+	if x != nil {
+		return x.User
+	}
+	return nil
+}
+
+func (x *CurrentUserResponse) GetCsrf() string {
+	if x != nil {
+		return x.Csrf
+	}
+	return ""
+}
+
+type RegisterRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
+	Password      string                 `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RegisterRequest) Reset() {
+	*x = RegisterRequest{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RegisterRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RegisterRequest) ProtoMessage() {}
+
+func (x *RegisterRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RegisterRequest.ProtoReflect.Descriptor instead.
+func (*RegisterRequest) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *RegisterRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *RegisterRequest) GetPassword() string {
+	if x != nil {
+		return x.Password
+	}
+	return ""
+}
+
+type RegisterResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Accepted      bool                   `protobuf:"varint,1,opt,name=accepted,proto3" json:"accepted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RegisterResponse) Reset() {
+	*x = RegisterResponse{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RegisterResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RegisterResponse) ProtoMessage() {}
+
+func (x *RegisterResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RegisterResponse.ProtoReflect.Descriptor instead.
+func (*RegisterResponse) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *RegisterResponse) GetAccepted() bool {
+	if x != nil {
+		return x.Accepted
+	}
+	return false
+}
+
+type VerifyRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Token         string                 `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VerifyRequest) Reset() {
+	*x = VerifyRequest{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VerifyRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VerifyRequest) ProtoMessage() {}
+
+func (x *VerifyRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VerifyRequest.ProtoReflect.Descriptor instead.
+func (*VerifyRequest) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *VerifyRequest) GetToken() string {
+	if x != nil {
+		return x.Token
+	}
+	return ""
+}
+
+type VerifyResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Verified      bool                   `protobuf:"varint,1,opt,name=verified,proto3" json:"verified,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VerifyResponse) Reset() {
+	*x = VerifyResponse{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VerifyResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VerifyResponse) ProtoMessage() {}
+
+func (x *VerifyResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VerifyResponse.ProtoReflect.Descriptor instead.
+func (*VerifyResponse) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *VerifyResponse) GetVerified() bool {
+	if x != nil {
+		return x.Verified
+	}
+	return false
+}
+
+type SignInRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
+	Password      string                 `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SignInRequest) Reset() {
+	*x = SignInRequest{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SignInRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignInRequest) ProtoMessage() {}
+
+func (x *SignInRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignInRequest.ProtoReflect.Descriptor instead.
+func (*SignInRequest) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *SignInRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+func (x *SignInRequest) GetPassword() string {
+	if x != nil {
+		return x.Password
+	}
+	return ""
+}
+
+type SignInResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	User          *SafeUser              `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	Csrf          string                 `protobuf:"bytes,2,opt,name=csrf,proto3" json:"csrf,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SignInResponse) Reset() {
+	*x = SignInResponse{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SignInResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignInResponse) ProtoMessage() {}
+
+func (x *SignInResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignInResponse.ProtoReflect.Descriptor instead.
+func (*SignInResponse) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *SignInResponse) GetUser() *SafeUser {
+	if x != nil {
+		return x.User
+	}
+	return nil
+}
+
+func (x *SignInResponse) GetCsrf() string {
+	if x != nil {
+		return x.Csrf
+	}
+	return ""
+}
+
+type SignOutRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SignOutRequest) Reset() {
+	*x = SignOutRequest{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SignOutRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignOutRequest) ProtoMessage() {}
+
+func (x *SignOutRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignOutRequest.ProtoReflect.Descriptor instead.
+func (*SignOutRequest) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{24}
+}
+
+type SignOutResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Cleared       bool                   `protobuf:"varint,1,opt,name=cleared,proto3" json:"cleared,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SignOutResponse) Reset() {
+	*x = SignOutResponse{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SignOutResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignOutResponse) ProtoMessage() {}
+
+func (x *SignOutResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignOutResponse.ProtoReflect.Descriptor instead.
+func (*SignOutResponse) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *SignOutResponse) GetCleared() bool {
+	if x != nil {
+		return x.Cleared
+	}
+	return false
+}
+
+type RequestResetRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RequestResetRequest) Reset() {
+	*x = RequestResetRequest{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestResetRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestResetRequest) ProtoMessage() {}
+
+func (x *RequestResetRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RequestResetRequest.ProtoReflect.Descriptor instead.
+func (*RequestResetRequest) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *RequestResetRequest) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+type RequestResetResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Accepted      bool                   `protobuf:"varint,1,opt,name=accepted,proto3" json:"accepted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RequestResetResponse) Reset() {
+	*x = RequestResetResponse{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestResetResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestResetResponse) ProtoMessage() {}
+
+func (x *RequestResetResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RequestResetResponse.ProtoReflect.Descriptor instead.
+func (*RequestResetResponse) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *RequestResetResponse) GetAccepted() bool {
+	if x != nil {
+		return x.Accepted
+	}
+	return false
+}
+
+type CompleteResetRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Token         string                 `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
+	Password      string                 `protobuf:"bytes,2,opt,name=password,proto3" json:"password,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteResetRequest) Reset() {
+	*x = CompleteResetRequest{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteResetRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteResetRequest) ProtoMessage() {}
+
+func (x *CompleteResetRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteResetRequest.ProtoReflect.Descriptor instead.
+func (*CompleteResetRequest) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *CompleteResetRequest) GetToken() string {
+	if x != nil {
+		return x.Token
+	}
+	return ""
+}
+
+func (x *CompleteResetRequest) GetPassword() string {
+	if x != nil {
+		return x.Password
+	}
+	return ""
+}
+
+type CompleteResetResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Reset_        bool                   `protobuf:"varint,1,opt,name=reset,proto3" json:"reset,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteResetResponse) Reset() {
+	*x = CompleteResetResponse{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteResetResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteResetResponse) ProtoMessage() {}
+
+func (x *CompleteResetResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteResetResponse.ProtoReflect.Descriptor instead.
+func (*CompleteResetResponse) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *CompleteResetResponse) GetReset_() bool {
+	if x != nil {
+		return x.Reset_
+	}
+	return false
+}
+
+type UpdateSettingsRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Theme           string                 `protobuf:"bytes,1,opt,name=theme,proto3" json:"theme,omitempty"`
+	CurrentPassword string                 `protobuf:"bytes,2,opt,name=current_password,json=currentPassword,proto3" json:"current_password,omitempty"`
+	NewPassword     string                 `protobuf:"bytes,3,opt,name=new_password,json=newPassword,proto3" json:"new_password,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *UpdateSettingsRequest) Reset() {
+	*x = UpdateSettingsRequest{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateSettingsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateSettingsRequest) ProtoMessage() {}
+
+func (x *UpdateSettingsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateSettingsRequest.ProtoReflect.Descriptor instead.
+func (*UpdateSettingsRequest) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *UpdateSettingsRequest) GetTheme() string {
+	if x != nil {
+		return x.Theme
+	}
+	return ""
+}
+
+func (x *UpdateSettingsRequest) GetCurrentPassword() string {
+	if x != nil {
+		return x.CurrentPassword
+	}
+	return ""
+}
+
+func (x *UpdateSettingsRequest) GetNewPassword() string {
+	if x != nil {
+		return x.NewPassword
+	}
+	return ""
+}
+
+type UpdateSettingsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	User          *SafeUser              `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	Csrf          string                 `protobuf:"bytes,2,opt,name=csrf,proto3" json:"csrf,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateSettingsResponse) Reset() {
+	*x = UpdateSettingsResponse{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateSettingsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateSettingsResponse) ProtoMessage() {}
+
+func (x *UpdateSettingsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateSettingsResponse.ProtoReflect.Descriptor instead.
+func (*UpdateSettingsResponse) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *UpdateSettingsResponse) GetUser() *SafeUser {
+	if x != nil {
+		return x.User
+	}
+	return nil
+}
+
+func (x *UpdateSettingsResponse) GetCsrf() string {
+	if x != nil {
+		return x.Csrf
+	}
+	return ""
+}
+
+type RevokeSessionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RevokeSessionsRequest) Reset() {
+	*x = RevokeSessionsRequest{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RevokeSessionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RevokeSessionsRequest) ProtoMessage() {}
+
+func (x *RevokeSessionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RevokeSessionsRequest.ProtoReflect.Descriptor instead.
+func (*RevokeSessionsRequest) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{32}
+}
+
+type RevokeSessionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Revoked       bool                   `protobuf:"varint,1,opt,name=revoked,proto3" json:"revoked,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RevokeSessionsResponse) Reset() {
+	*x = RevokeSessionsResponse{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RevokeSessionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RevokeSessionsResponse) ProtoMessage() {}
+
+func (x *RevokeSessionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RevokeSessionsResponse.ProtoReflect.Descriptor instead.
+func (*RevokeSessionsResponse) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *RevokeSessionsResponse) GetRevoked() bool {
+	if x != nil {
+		return x.Revoked
+	}
+	return false
+}
+
+type SetAccountStatusRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Active        bool                   `protobuf:"varint,2,opt,name=active,proto3" json:"active,omitempty"`
+	Role          string                 `protobuf:"bytes,3,opt,name=role,proto3" json:"role,omitempty"`
+	Version       uint32                 `protobuf:"varint,4,opt,name=version,proto3" json:"version,omitempty"`
+	Reason        string                 `protobuf:"bytes,5,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetAccountStatusRequest) Reset() {
+	*x = SetAccountStatusRequest{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetAccountStatusRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetAccountStatusRequest) ProtoMessage() {}
+
+func (x *SetAccountStatusRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetAccountStatusRequest.ProtoReflect.Descriptor instead.
+func (*SetAccountStatusRequest) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *SetAccountStatusRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *SetAccountStatusRequest) GetActive() bool {
+	if x != nil {
+		return x.Active
+	}
+	return false
+}
+
+func (x *SetAccountStatusRequest) GetRole() string {
+	if x != nil {
+		return x.Role
+	}
+	return ""
+}
+
+func (x *SetAccountStatusRequest) GetVersion() uint32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *SetAccountStatusRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type SetAccountStatusResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Version       uint32                 `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetAccountStatusResponse) Reset() {
+	*x = SetAccountStatusResponse{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetAccountStatusResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetAccountStatusResponse) ProtoMessage() {}
+
+func (x *SetAccountStatusResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetAccountStatusResponse.ProtoReflect.Descriptor instead.
+func (*SetAccountStatusResponse) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *SetAccountStatusResponse) GetVersion() uint32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
 var File_edgeatlas_v1_foundation_proto protoreflect.FileDescriptor
 
 const file_edgeatlas_v1_foundation_proto_rawDesc = "" +
@@ -913,7 +1949,63 @@ const file_edgeatlas_v1_foundation_proto_rawDesc = "" +
 	"\roperation_key\x18\x06 \x01(\tR\foperationKey\"8\n" +
 	"\fSaveResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
-	"\aversion\x18\x02 \x01(\rR\aversion2\x90\x01\n" +
+	"\aversion\x18\x02 \x01(\rR\aversion\"\x90\x01\n" +
+	"\bSafeUser\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04role\x18\x02 \x01(\tR\x04role\x12\x1a\n" +
+	"\bverified\x18\x03 \x01(\bR\bverified\x12\x14\n" +
+	"\x05theme\x18\x04 \x01(\tR\x05theme\x12\x14\n" +
+	"\x05email\x18\x05 \x01(\tR\x05email\x12\x18\n" +
+	"\aversion\x18\x06 \x01(\rR\aversion\"\x14\n" +
+	"\x12CurrentUserRequest\"U\n" +
+	"\x13CurrentUserResponse\x12*\n" +
+	"\x04user\x18\x01 \x01(\v2\x16.edgeatlas.v1.SafeUserR\x04user\x12\x12\n" +
+	"\x04csrf\x18\x02 \x01(\tR\x04csrf\"C\n" +
+	"\x0fRegisterRequest\x12\x14\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\x12\x1a\n" +
+	"\bpassword\x18\x02 \x01(\tR\bpassword\".\n" +
+	"\x10RegisterResponse\x12\x1a\n" +
+	"\baccepted\x18\x01 \x01(\bR\baccepted\"%\n" +
+	"\rVerifyRequest\x12\x14\n" +
+	"\x05token\x18\x01 \x01(\tR\x05token\",\n" +
+	"\x0eVerifyResponse\x12\x1a\n" +
+	"\bverified\x18\x01 \x01(\bR\bverified\"A\n" +
+	"\rSignInRequest\x12\x14\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\x12\x1a\n" +
+	"\bpassword\x18\x02 \x01(\tR\bpassword\"P\n" +
+	"\x0eSignInResponse\x12*\n" +
+	"\x04user\x18\x01 \x01(\v2\x16.edgeatlas.v1.SafeUserR\x04user\x12\x12\n" +
+	"\x04csrf\x18\x02 \x01(\tR\x04csrf\"\x10\n" +
+	"\x0eSignOutRequest\"+\n" +
+	"\x0fSignOutResponse\x12\x18\n" +
+	"\acleared\x18\x01 \x01(\bR\acleared\"+\n" +
+	"\x13RequestResetRequest\x12\x14\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\"2\n" +
+	"\x14RequestResetResponse\x12\x1a\n" +
+	"\baccepted\x18\x01 \x01(\bR\baccepted\"H\n" +
+	"\x14CompleteResetRequest\x12\x14\n" +
+	"\x05token\x18\x01 \x01(\tR\x05token\x12\x1a\n" +
+	"\bpassword\x18\x02 \x01(\tR\bpassword\"-\n" +
+	"\x15CompleteResetResponse\x12\x14\n" +
+	"\x05reset\x18\x01 \x01(\bR\x05reset\"{\n" +
+	"\x15UpdateSettingsRequest\x12\x14\n" +
+	"\x05theme\x18\x01 \x01(\tR\x05theme\x12)\n" +
+	"\x10current_password\x18\x02 \x01(\tR\x0fcurrentPassword\x12!\n" +
+	"\fnew_password\x18\x03 \x01(\tR\vnewPassword\"X\n" +
+	"\x16UpdateSettingsResponse\x12*\n" +
+	"\x04user\x18\x01 \x01(\v2\x16.edgeatlas.v1.SafeUserR\x04user\x12\x12\n" +
+	"\x04csrf\x18\x02 \x01(\tR\x04csrf\"\x17\n" +
+	"\x15RevokeSessionsRequest\"2\n" +
+	"\x16RevokeSessionsResponse\x12\x18\n" +
+	"\arevoked\x18\x01 \x01(\bR\arevoked\"\x87\x01\n" +
+	"\x17SetAccountStatusRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06active\x18\x02 \x01(\bR\x06active\x12\x12\n" +
+	"\x04role\x18\x03 \x01(\tR\x04role\x12\x18\n" +
+	"\aversion\x18\x04 \x01(\rR\aversion\x12\x16\n" +
+	"\x06reason\x18\x05 \x01(\tR\x06reason\"4\n" +
+	"\x18SetAccountStatusResponse\x12\x18\n" +
+	"\aversion\x18\x01 \x01(\rR\aversion2\x90\x01\n" +
 	"\rHealthService\x12=\n" +
 	"\x04Live\x12\x19.edgeatlas.v1.LiveRequest\x1a\x1a.edgeatlas.v1.LiveResponse\x12@\n" +
 	"\x05Ready\x12\x1a.edgeatlas.v1.ReadyRequest\x1a\x1b.edgeatlas.v1.ReadyResponse2\xba\x01\n" +
@@ -922,7 +2014,18 @@ const file_edgeatlas_v1_foundation_proto_rawDesc = "" +
 	"GetVariant\x12\x1f.edgeatlas.v1.GetVariantRequest\x1a .edgeatlas.v1.GetVariantResponse\x12U\n" +
 	"\fListVariants\x12!.edgeatlas.v1.ListVariantsRequest\x1a\".edgeatlas.v1.ListVariantsResponse2Q\n" +
 	"\x10WorkspaceService\x12=\n" +
-	"\x04Save\x12\x19.edgeatlas.v1.SaveRequest\x1a\x1a.edgeatlas.v1.SaveResponseB]Z[github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/generated/edgeatlas/v1;edgeatlasv1b\x06proto3"
+	"\x04Save\x12\x19.edgeatlas.v1.SaveRequest\x1a\x1a.edgeatlas.v1.SaveResponse2\xd0\x06\n" +
+	"\x0fIdentityService\x12R\n" +
+	"\vCurrentUser\x12 .edgeatlas.v1.CurrentUserRequest\x1a!.edgeatlas.v1.CurrentUserResponse\x12I\n" +
+	"\bRegister\x12\x1d.edgeatlas.v1.RegisterRequest\x1a\x1e.edgeatlas.v1.RegisterResponse\x12C\n" +
+	"\x06Verify\x12\x1b.edgeatlas.v1.VerifyRequest\x1a\x1c.edgeatlas.v1.VerifyResponse\x12C\n" +
+	"\x06SignIn\x12\x1b.edgeatlas.v1.SignInRequest\x1a\x1c.edgeatlas.v1.SignInResponse\x12F\n" +
+	"\aSignOut\x12\x1c.edgeatlas.v1.SignOutRequest\x1a\x1d.edgeatlas.v1.SignOutResponse\x12U\n" +
+	"\fRequestReset\x12!.edgeatlas.v1.RequestResetRequest\x1a\".edgeatlas.v1.RequestResetResponse\x12X\n" +
+	"\rCompleteReset\x12\".edgeatlas.v1.CompleteResetRequest\x1a#.edgeatlas.v1.CompleteResetResponse\x12[\n" +
+	"\x0eUpdateSettings\x12#.edgeatlas.v1.UpdateSettingsRequest\x1a$.edgeatlas.v1.UpdateSettingsResponse\x12[\n" +
+	"\x0eRevokeSessions\x12#.edgeatlas.v1.RevokeSessionsRequest\x1a$.edgeatlas.v1.RevokeSessionsResponse\x12a\n" +
+	"\x10SetAccountStatus\x12%.edgeatlas.v1.SetAccountStatusRequest\x1a&.edgeatlas.v1.SetAccountStatusResponseB]Z[github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/generated/edgeatlas/v1;edgeatlasv1b\x06proto3"
 
 var (
 	file_edgeatlas_v1_foundation_proto_rawDescOnce sync.Once
@@ -936,47 +2039,91 @@ func file_edgeatlas_v1_foundation_proto_rawDescGZIP() []byte {
 	return file_edgeatlas_v1_foundation_proto_rawDescData
 }
 
-var file_edgeatlas_v1_foundation_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
+var file_edgeatlas_v1_foundation_proto_msgTypes = make([]protoimpl.MessageInfo, 36)
 var file_edgeatlas_v1_foundation_proto_goTypes = []any{
-	(*LiveRequest)(nil),           // 0: edgeatlas.v1.LiveRequest
-	(*LiveResponse)(nil),          // 1: edgeatlas.v1.LiveResponse
-	(*ReadyRequest)(nil),          // 2: edgeatlas.v1.ReadyRequest
-	(*ReadyResponse)(nil),         // 3: edgeatlas.v1.ReadyResponse
-	(*ErrorDetail)(nil),           // 4: edgeatlas.v1.ErrorDetail
-	(*Money)(nil),                 // 5: edgeatlas.v1.Money
-	(*Capacity)(nil),              // 6: edgeatlas.v1.Capacity
-	(*Product)(nil),               // 7: edgeatlas.v1.Product
-	(*Page)(nil),                  // 8: edgeatlas.v1.Page
-	(*GetVariantRequest)(nil),     // 9: edgeatlas.v1.GetVariantRequest
-	(*GetVariantResponse)(nil),    // 10: edgeatlas.v1.GetVariantResponse
-	(*ListVariantsRequest)(nil),   // 11: edgeatlas.v1.ListVariantsRequest
-	(*ListVariantsResponse)(nil),  // 12: edgeatlas.v1.ListVariantsResponse
-	(*SaveRequest)(nil),           // 13: edgeatlas.v1.SaveRequest
-	(*SaveResponse)(nil),          // 14: edgeatlas.v1.SaveResponse
-	(*timestamppb.Timestamp)(nil), // 15: google.protobuf.Timestamp
+	(*LiveRequest)(nil),              // 0: edgeatlas.v1.LiveRequest
+	(*LiveResponse)(nil),             // 1: edgeatlas.v1.LiveResponse
+	(*ReadyRequest)(nil),             // 2: edgeatlas.v1.ReadyRequest
+	(*ReadyResponse)(nil),            // 3: edgeatlas.v1.ReadyResponse
+	(*ErrorDetail)(nil),              // 4: edgeatlas.v1.ErrorDetail
+	(*Money)(nil),                    // 5: edgeatlas.v1.Money
+	(*Capacity)(nil),                 // 6: edgeatlas.v1.Capacity
+	(*Product)(nil),                  // 7: edgeatlas.v1.Product
+	(*Page)(nil),                     // 8: edgeatlas.v1.Page
+	(*GetVariantRequest)(nil),        // 9: edgeatlas.v1.GetVariantRequest
+	(*GetVariantResponse)(nil),       // 10: edgeatlas.v1.GetVariantResponse
+	(*ListVariantsRequest)(nil),      // 11: edgeatlas.v1.ListVariantsRequest
+	(*ListVariantsResponse)(nil),     // 12: edgeatlas.v1.ListVariantsResponse
+	(*SaveRequest)(nil),              // 13: edgeatlas.v1.SaveRequest
+	(*SaveResponse)(nil),             // 14: edgeatlas.v1.SaveResponse
+	(*SafeUser)(nil),                 // 15: edgeatlas.v1.SafeUser
+	(*CurrentUserRequest)(nil),       // 16: edgeatlas.v1.CurrentUserRequest
+	(*CurrentUserResponse)(nil),      // 17: edgeatlas.v1.CurrentUserResponse
+	(*RegisterRequest)(nil),          // 18: edgeatlas.v1.RegisterRequest
+	(*RegisterResponse)(nil),         // 19: edgeatlas.v1.RegisterResponse
+	(*VerifyRequest)(nil),            // 20: edgeatlas.v1.VerifyRequest
+	(*VerifyResponse)(nil),           // 21: edgeatlas.v1.VerifyResponse
+	(*SignInRequest)(nil),            // 22: edgeatlas.v1.SignInRequest
+	(*SignInResponse)(nil),           // 23: edgeatlas.v1.SignInResponse
+	(*SignOutRequest)(nil),           // 24: edgeatlas.v1.SignOutRequest
+	(*SignOutResponse)(nil),          // 25: edgeatlas.v1.SignOutResponse
+	(*RequestResetRequest)(nil),      // 26: edgeatlas.v1.RequestResetRequest
+	(*RequestResetResponse)(nil),     // 27: edgeatlas.v1.RequestResetResponse
+	(*CompleteResetRequest)(nil),     // 28: edgeatlas.v1.CompleteResetRequest
+	(*CompleteResetResponse)(nil),    // 29: edgeatlas.v1.CompleteResetResponse
+	(*UpdateSettingsRequest)(nil),    // 30: edgeatlas.v1.UpdateSettingsRequest
+	(*UpdateSettingsResponse)(nil),   // 31: edgeatlas.v1.UpdateSettingsResponse
+	(*RevokeSessionsRequest)(nil),    // 32: edgeatlas.v1.RevokeSessionsRequest
+	(*RevokeSessionsResponse)(nil),   // 33: edgeatlas.v1.RevokeSessionsResponse
+	(*SetAccountStatusRequest)(nil),  // 34: edgeatlas.v1.SetAccountStatusRequest
+	(*SetAccountStatusResponse)(nil), // 35: edgeatlas.v1.SetAccountStatusResponse
+	(*timestamppb.Timestamp)(nil),    // 36: google.protobuf.Timestamp
 }
 var file_edgeatlas_v1_foundation_proto_depIdxs = []int32{
-	15, // 0: edgeatlas.v1.Money.observed_at:type_name -> google.protobuf.Timestamp
+	36, // 0: edgeatlas.v1.Money.observed_at:type_name -> google.protobuf.Timestamp
 	6,  // 1: edgeatlas.v1.Product.memory:type_name -> edgeatlas.v1.Capacity
 	5,  // 2: edgeatlas.v1.Product.price:type_name -> edgeatlas.v1.Money
 	7,  // 3: edgeatlas.v1.GetVariantResponse.product:type_name -> edgeatlas.v1.Product
 	8,  // 4: edgeatlas.v1.ListVariantsRequest.page:type_name -> edgeatlas.v1.Page
 	7,  // 5: edgeatlas.v1.ListVariantsResponse.products:type_name -> edgeatlas.v1.Product
-	0,  // 6: edgeatlas.v1.HealthService.Live:input_type -> edgeatlas.v1.LiveRequest
-	2,  // 7: edgeatlas.v1.HealthService.Ready:input_type -> edgeatlas.v1.ReadyRequest
-	9,  // 8: edgeatlas.v1.CatalogueService.GetVariant:input_type -> edgeatlas.v1.GetVariantRequest
-	11, // 9: edgeatlas.v1.CatalogueService.ListVariants:input_type -> edgeatlas.v1.ListVariantsRequest
-	13, // 10: edgeatlas.v1.WorkspaceService.Save:input_type -> edgeatlas.v1.SaveRequest
-	1,  // 11: edgeatlas.v1.HealthService.Live:output_type -> edgeatlas.v1.LiveResponse
-	3,  // 12: edgeatlas.v1.HealthService.Ready:output_type -> edgeatlas.v1.ReadyResponse
-	10, // 13: edgeatlas.v1.CatalogueService.GetVariant:output_type -> edgeatlas.v1.GetVariantResponse
-	12, // 14: edgeatlas.v1.CatalogueService.ListVariants:output_type -> edgeatlas.v1.ListVariantsResponse
-	14, // 15: edgeatlas.v1.WorkspaceService.Save:output_type -> edgeatlas.v1.SaveResponse
-	11, // [11:16] is the sub-list for method output_type
-	6,  // [6:11] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	15, // 6: edgeatlas.v1.CurrentUserResponse.user:type_name -> edgeatlas.v1.SafeUser
+	15, // 7: edgeatlas.v1.SignInResponse.user:type_name -> edgeatlas.v1.SafeUser
+	15, // 8: edgeatlas.v1.UpdateSettingsResponse.user:type_name -> edgeatlas.v1.SafeUser
+	0,  // 9: edgeatlas.v1.HealthService.Live:input_type -> edgeatlas.v1.LiveRequest
+	2,  // 10: edgeatlas.v1.HealthService.Ready:input_type -> edgeatlas.v1.ReadyRequest
+	9,  // 11: edgeatlas.v1.CatalogueService.GetVariant:input_type -> edgeatlas.v1.GetVariantRequest
+	11, // 12: edgeatlas.v1.CatalogueService.ListVariants:input_type -> edgeatlas.v1.ListVariantsRequest
+	13, // 13: edgeatlas.v1.WorkspaceService.Save:input_type -> edgeatlas.v1.SaveRequest
+	16, // 14: edgeatlas.v1.IdentityService.CurrentUser:input_type -> edgeatlas.v1.CurrentUserRequest
+	18, // 15: edgeatlas.v1.IdentityService.Register:input_type -> edgeatlas.v1.RegisterRequest
+	20, // 16: edgeatlas.v1.IdentityService.Verify:input_type -> edgeatlas.v1.VerifyRequest
+	22, // 17: edgeatlas.v1.IdentityService.SignIn:input_type -> edgeatlas.v1.SignInRequest
+	24, // 18: edgeatlas.v1.IdentityService.SignOut:input_type -> edgeatlas.v1.SignOutRequest
+	26, // 19: edgeatlas.v1.IdentityService.RequestReset:input_type -> edgeatlas.v1.RequestResetRequest
+	28, // 20: edgeatlas.v1.IdentityService.CompleteReset:input_type -> edgeatlas.v1.CompleteResetRequest
+	30, // 21: edgeatlas.v1.IdentityService.UpdateSettings:input_type -> edgeatlas.v1.UpdateSettingsRequest
+	32, // 22: edgeatlas.v1.IdentityService.RevokeSessions:input_type -> edgeatlas.v1.RevokeSessionsRequest
+	34, // 23: edgeatlas.v1.IdentityService.SetAccountStatus:input_type -> edgeatlas.v1.SetAccountStatusRequest
+	1,  // 24: edgeatlas.v1.HealthService.Live:output_type -> edgeatlas.v1.LiveResponse
+	3,  // 25: edgeatlas.v1.HealthService.Ready:output_type -> edgeatlas.v1.ReadyResponse
+	10, // 26: edgeatlas.v1.CatalogueService.GetVariant:output_type -> edgeatlas.v1.GetVariantResponse
+	12, // 27: edgeatlas.v1.CatalogueService.ListVariants:output_type -> edgeatlas.v1.ListVariantsResponse
+	14, // 28: edgeatlas.v1.WorkspaceService.Save:output_type -> edgeatlas.v1.SaveResponse
+	17, // 29: edgeatlas.v1.IdentityService.CurrentUser:output_type -> edgeatlas.v1.CurrentUserResponse
+	19, // 30: edgeatlas.v1.IdentityService.Register:output_type -> edgeatlas.v1.RegisterResponse
+	21, // 31: edgeatlas.v1.IdentityService.Verify:output_type -> edgeatlas.v1.VerifyResponse
+	23, // 32: edgeatlas.v1.IdentityService.SignIn:output_type -> edgeatlas.v1.SignInResponse
+	25, // 33: edgeatlas.v1.IdentityService.SignOut:output_type -> edgeatlas.v1.SignOutResponse
+	27, // 34: edgeatlas.v1.IdentityService.RequestReset:output_type -> edgeatlas.v1.RequestResetResponse
+	29, // 35: edgeatlas.v1.IdentityService.CompleteReset:output_type -> edgeatlas.v1.CompleteResetResponse
+	31, // 36: edgeatlas.v1.IdentityService.UpdateSettings:output_type -> edgeatlas.v1.UpdateSettingsResponse
+	33, // 37: edgeatlas.v1.IdentityService.RevokeSessions:output_type -> edgeatlas.v1.RevokeSessionsResponse
+	35, // 38: edgeatlas.v1.IdentityService.SetAccountStatus:output_type -> edgeatlas.v1.SetAccountStatusResponse
+	24, // [24:39] is the sub-list for method output_type
+	9,  // [9:24] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_edgeatlas_v1_foundation_proto_init() }
@@ -994,9 +2141,9 @@ func file_edgeatlas_v1_foundation_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_edgeatlas_v1_foundation_proto_rawDesc), len(file_edgeatlas_v1_foundation_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   15,
+			NumMessages:   36,
 			NumExtensions: 0,
-			NumServices:   3,
+			NumServices:   4,
 		},
 		GoTypes:           file_edgeatlas_v1_foundation_proto_goTypes,
 		DependencyIndexes: file_edgeatlas_v1_foundation_proto_depIdxs,

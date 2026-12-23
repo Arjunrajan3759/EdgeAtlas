@@ -500,7 +500,7 @@ td {
     grid-row: 2;
     grid-column: span 2;
     height: 46px;
-    gap: 26px;
+    gap: 14px;
   }
   .tools {
     gap: 2px;

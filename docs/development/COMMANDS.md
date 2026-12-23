@@ -20,7 +20,8 @@ Bash ships with the target Linux environments. Run bash scripts/edge followed by
 |rpc-generate|Refresh generated bindings after compatible schema changes|
 |p3|Run [RPC verification](../api/P3.md) including contracts, P2 storage and both proxy routes|
 |p4|Run the isolated [browser gate](../design/P4.md) with seeded PostgreSQL, Caddy, Chromium and Firefox. Set P4_CAPTURE to an output directory for screenshots.|
+|p5|Run the [HTTPS identity gate](../api/P5.md) with synthetic accounts, a local mailbox and disposable PostgreSQL and Redis.|
 
-Use bash scripts/tools for pinned CLI checks. P2 uses sqlc generate with sqlc.yaml and goose -dir database/migrations on an identified disposable target. P3 uses buf lint and buf generate with buf.gen.yaml, Go plugins from the plugins stage and ES plugin from web dependencies. Connect Web uses generated service descriptors. Only the P3 service surface is available.
+Use bash scripts/tools for pinned CLI checks. P2 uses sqlc generate with sqlc.yaml and goose -dir database/migrations on an identified disposable target. P3 uses buf lint and buf generate with buf.gen.yaml, Go plugins from the plugins stage and ES plugin from web dependencies. Connect Web uses generated service descriptors. P5 adds IdentityService over HTTPS.
 
 Optional Vite development from apps/web requires the pinned Node and pnpm, pnpm install --frozen-lockfile and API_TARGET set to the API origin reachable from Vite. Use the internal Compose network for api:8080. The production browser uses relative /rpc only. Playwright reads BASE_URL and requires its browser installed in a test environment.

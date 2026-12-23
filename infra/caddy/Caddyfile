@@ -1,7 +1,15 @@
 {$SITE::8080} {
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+        Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    }
     respond /rpc 404
     handle_path /rpc/* {
-        reverse_proxy api:8080
+        reverse_proxy api:8080 {
+            header_up X-Edge-Origin {scheme}://{http.request.hostport}
+            header_up X-Edge-Source {remote_host}
+        }
     }
     handle /_app/* {
         root * /srv

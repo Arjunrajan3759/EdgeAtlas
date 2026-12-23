@@ -27,6 +27,8 @@ const (
 	CatalogueServiceName = "edgeatlas.v1.CatalogueService"
 	// WorkspaceServiceName is the fully-qualified name of the WorkspaceService service.
 	WorkspaceServiceName = "edgeatlas.v1.WorkspaceService"
+	// IdentityServiceName is the fully-qualified name of the IdentityService service.
+	IdentityServiceName = "edgeatlas.v1.IdentityService"
 )
 
 // These constants are the fully-qualified names of the RPCs defined in this package. They're
@@ -49,6 +51,33 @@ const (
 	CatalogueServiceListVariantsProcedure = "/edgeatlas.v1.CatalogueService/ListVariants"
 	// WorkspaceServiceSaveProcedure is the fully-qualified name of the WorkspaceService's Save RPC.
 	WorkspaceServiceSaveProcedure = "/edgeatlas.v1.WorkspaceService/Save"
+	// IdentityServiceCurrentUserProcedure is the fully-qualified name of the IdentityService's
+	// CurrentUser RPC.
+	IdentityServiceCurrentUserProcedure = "/edgeatlas.v1.IdentityService/CurrentUser"
+	// IdentityServiceRegisterProcedure is the fully-qualified name of the IdentityService's Register
+	// RPC.
+	IdentityServiceRegisterProcedure = "/edgeatlas.v1.IdentityService/Register"
+	// IdentityServiceVerifyProcedure is the fully-qualified name of the IdentityService's Verify RPC.
+	IdentityServiceVerifyProcedure = "/edgeatlas.v1.IdentityService/Verify"
+	// IdentityServiceSignInProcedure is the fully-qualified name of the IdentityService's SignIn RPC.
+	IdentityServiceSignInProcedure = "/edgeatlas.v1.IdentityService/SignIn"
+	// IdentityServiceSignOutProcedure is the fully-qualified name of the IdentityService's SignOut RPC.
+	IdentityServiceSignOutProcedure = "/edgeatlas.v1.IdentityService/SignOut"
+	// IdentityServiceRequestResetProcedure is the fully-qualified name of the IdentityService's
+	// RequestReset RPC.
+	IdentityServiceRequestResetProcedure = "/edgeatlas.v1.IdentityService/RequestReset"
+	// IdentityServiceCompleteResetProcedure is the fully-qualified name of the IdentityService's
+	// CompleteReset RPC.
+	IdentityServiceCompleteResetProcedure = "/edgeatlas.v1.IdentityService/CompleteReset"
+	// IdentityServiceUpdateSettingsProcedure is the fully-qualified name of the IdentityService's
+	// UpdateSettings RPC.
+	IdentityServiceUpdateSettingsProcedure = "/edgeatlas.v1.IdentityService/UpdateSettings"
+	// IdentityServiceRevokeSessionsProcedure is the fully-qualified name of the IdentityService's
+	// RevokeSessions RPC.
+	IdentityServiceRevokeSessionsProcedure = "/edgeatlas.v1.IdentityService/RevokeSessions"
+	// IdentityServiceSetAccountStatusProcedure is the fully-qualified name of the IdentityService's
+	// SetAccountStatus RPC.
+	IdentityServiceSetAccountStatusProcedure = "/edgeatlas.v1.IdentityService/SetAccountStatus"
 )
 
 // HealthServiceClient is a client for the edgeatlas.v1.HealthService service.
@@ -311,4 +340,308 @@ type UnimplementedWorkspaceServiceHandler struct{}
 
 func (UnimplementedWorkspaceServiceHandler) Save(context.Context, *connect.Request[v1.SaveRequest]) (*connect.Response[v1.SaveResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.WorkspaceService.Save is not implemented"))
+}
+
+// IdentityServiceClient is a client for the edgeatlas.v1.IdentityService service.
+type IdentityServiceClient interface {
+	CurrentUser(context.Context, *connect.Request[v1.CurrentUserRequest]) (*connect.Response[v1.CurrentUserResponse], error)
+	Register(context.Context, *connect.Request[v1.RegisterRequest]) (*connect.Response[v1.RegisterResponse], error)
+	Verify(context.Context, *connect.Request[v1.VerifyRequest]) (*connect.Response[v1.VerifyResponse], error)
+	SignIn(context.Context, *connect.Request[v1.SignInRequest]) (*connect.Response[v1.SignInResponse], error)
+	SignOut(context.Context, *connect.Request[v1.SignOutRequest]) (*connect.Response[v1.SignOutResponse], error)
+	RequestReset(context.Context, *connect.Request[v1.RequestResetRequest]) (*connect.Response[v1.RequestResetResponse], error)
+	CompleteReset(context.Context, *connect.Request[v1.CompleteResetRequest]) (*connect.Response[v1.CompleteResetResponse], error)
+	UpdateSettings(context.Context, *connect.Request[v1.UpdateSettingsRequest]) (*connect.Response[v1.UpdateSettingsResponse], error)
+	RevokeSessions(context.Context, *connect.Request[v1.RevokeSessionsRequest]) (*connect.Response[v1.RevokeSessionsResponse], error)
+	SetAccountStatus(context.Context, *connect.Request[v1.SetAccountStatusRequest]) (*connect.Response[v1.SetAccountStatusResponse], error)
+}
+
+// NewIdentityServiceClient constructs a client for the edgeatlas.v1.IdentityService service. By
+// default, it uses the Connect protocol with the binary Protobuf Codec, asks for gzipped responses,
+// and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply the
+// connect.WithGRPC() or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewIdentityServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) IdentityServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	identityServiceMethods := v1.File_edgeatlas_v1_foundation_proto.Services().ByName("IdentityService").Methods()
+	return &identityServiceClient{
+		currentUser: connect.NewClient[v1.CurrentUserRequest, v1.CurrentUserResponse](
+			httpClient,
+			baseURL+IdentityServiceCurrentUserProcedure,
+			connect.WithSchema(identityServiceMethods.ByName("CurrentUser")),
+			connect.WithClientOptions(opts...),
+		),
+		register: connect.NewClient[v1.RegisterRequest, v1.RegisterResponse](
+			httpClient,
+			baseURL+IdentityServiceRegisterProcedure,
+			connect.WithSchema(identityServiceMethods.ByName("Register")),
+			connect.WithClientOptions(opts...),
+		),
+		verify: connect.NewClient[v1.VerifyRequest, v1.VerifyResponse](
+			httpClient,
+			baseURL+IdentityServiceVerifyProcedure,
+			connect.WithSchema(identityServiceMethods.ByName("Verify")),
+			connect.WithClientOptions(opts...),
+		),
+		signIn: connect.NewClient[v1.SignInRequest, v1.SignInResponse](
+			httpClient,
+			baseURL+IdentityServiceSignInProcedure,
+			connect.WithSchema(identityServiceMethods.ByName("SignIn")),
+			connect.WithClientOptions(opts...),
+		),
+		signOut: connect.NewClient[v1.SignOutRequest, v1.SignOutResponse](
+			httpClient,
+			baseURL+IdentityServiceSignOutProcedure,
+			connect.WithSchema(identityServiceMethods.ByName("SignOut")),
+			connect.WithClientOptions(opts...),
+		),
+		requestReset: connect.NewClient[v1.RequestResetRequest, v1.RequestResetResponse](
+			httpClient,
+			baseURL+IdentityServiceRequestResetProcedure,
+			connect.WithSchema(identityServiceMethods.ByName("RequestReset")),
+			connect.WithClientOptions(opts...),
+		),
+		completeReset: connect.NewClient[v1.CompleteResetRequest, v1.CompleteResetResponse](
+			httpClient,
+			baseURL+IdentityServiceCompleteResetProcedure,
+			connect.WithSchema(identityServiceMethods.ByName("CompleteReset")),
+			connect.WithClientOptions(opts...),
+		),
+		updateSettings: connect.NewClient[v1.UpdateSettingsRequest, v1.UpdateSettingsResponse](
+			httpClient,
+			baseURL+IdentityServiceUpdateSettingsProcedure,
+			connect.WithSchema(identityServiceMethods.ByName("UpdateSettings")),
+			connect.WithClientOptions(opts...),
+		),
+		revokeSessions: connect.NewClient[v1.RevokeSessionsRequest, v1.RevokeSessionsResponse](
+			httpClient,
+			baseURL+IdentityServiceRevokeSessionsProcedure,
+			connect.WithSchema(identityServiceMethods.ByName("RevokeSessions")),
+			connect.WithClientOptions(opts...),
+		),
+		setAccountStatus: connect.NewClient[v1.SetAccountStatusRequest, v1.SetAccountStatusResponse](
+			httpClient,
+			baseURL+IdentityServiceSetAccountStatusProcedure,
+			connect.WithSchema(identityServiceMethods.ByName("SetAccountStatus")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// identityServiceClient implements IdentityServiceClient.
+type identityServiceClient struct {
+	currentUser      *connect.Client[v1.CurrentUserRequest, v1.CurrentUserResponse]
+	register         *connect.Client[v1.RegisterRequest, v1.RegisterResponse]
+	verify           *connect.Client[v1.VerifyRequest, v1.VerifyResponse]
+	signIn           *connect.Client[v1.SignInRequest, v1.SignInResponse]
+	signOut          *connect.Client[v1.SignOutRequest, v1.SignOutResponse]
+	requestReset     *connect.Client[v1.RequestResetRequest, v1.RequestResetResponse]
+	completeReset    *connect.Client[v1.CompleteResetRequest, v1.CompleteResetResponse]
+	updateSettings   *connect.Client[v1.UpdateSettingsRequest, v1.UpdateSettingsResponse]
+	revokeSessions   *connect.Client[v1.RevokeSessionsRequest, v1.RevokeSessionsResponse]
+	setAccountStatus *connect.Client[v1.SetAccountStatusRequest, v1.SetAccountStatusResponse]
+}
+
+// CurrentUser calls edgeatlas.v1.IdentityService.CurrentUser.
+func (c *identityServiceClient) CurrentUser(ctx context.Context, req *connect.Request[v1.CurrentUserRequest]) (*connect.Response[v1.CurrentUserResponse], error) {
+	return c.currentUser.CallUnary(ctx, req)
+}
+
+// Register calls edgeatlas.v1.IdentityService.Register.
+func (c *identityServiceClient) Register(ctx context.Context, req *connect.Request[v1.RegisterRequest]) (*connect.Response[v1.RegisterResponse], error) {
+	return c.register.CallUnary(ctx, req)
+}
+
+// Verify calls edgeatlas.v1.IdentityService.Verify.
+func (c *identityServiceClient) Verify(ctx context.Context, req *connect.Request[v1.VerifyRequest]) (*connect.Response[v1.VerifyResponse], error) {
+	return c.verify.CallUnary(ctx, req)
+}
+
+// SignIn calls edgeatlas.v1.IdentityService.SignIn.
+func (c *identityServiceClient) SignIn(ctx context.Context, req *connect.Request[v1.SignInRequest]) (*connect.Response[v1.SignInResponse], error) {
+	return c.signIn.CallUnary(ctx, req)
+}
+
+// SignOut calls edgeatlas.v1.IdentityService.SignOut.
+func (c *identityServiceClient) SignOut(ctx context.Context, req *connect.Request[v1.SignOutRequest]) (*connect.Response[v1.SignOutResponse], error) {
+	return c.signOut.CallUnary(ctx, req)
+}
+
+// RequestReset calls edgeatlas.v1.IdentityService.RequestReset.
+func (c *identityServiceClient) RequestReset(ctx context.Context, req *connect.Request[v1.RequestResetRequest]) (*connect.Response[v1.RequestResetResponse], error) {
+	return c.requestReset.CallUnary(ctx, req)
+}
+
+// CompleteReset calls edgeatlas.v1.IdentityService.CompleteReset.
+func (c *identityServiceClient) CompleteReset(ctx context.Context, req *connect.Request[v1.CompleteResetRequest]) (*connect.Response[v1.CompleteResetResponse], error) {
+	return c.completeReset.CallUnary(ctx, req)
+}
+
+// UpdateSettings calls edgeatlas.v1.IdentityService.UpdateSettings.
+func (c *identityServiceClient) UpdateSettings(ctx context.Context, req *connect.Request[v1.UpdateSettingsRequest]) (*connect.Response[v1.UpdateSettingsResponse], error) {
+	return c.updateSettings.CallUnary(ctx, req)
+}
+
+// RevokeSessions calls edgeatlas.v1.IdentityService.RevokeSessions.
+func (c *identityServiceClient) RevokeSessions(ctx context.Context, req *connect.Request[v1.RevokeSessionsRequest]) (*connect.Response[v1.RevokeSessionsResponse], error) {
+	return c.revokeSessions.CallUnary(ctx, req)
+}
+
+// SetAccountStatus calls edgeatlas.v1.IdentityService.SetAccountStatus.
+func (c *identityServiceClient) SetAccountStatus(ctx context.Context, req *connect.Request[v1.SetAccountStatusRequest]) (*connect.Response[v1.SetAccountStatusResponse], error) {
+	return c.setAccountStatus.CallUnary(ctx, req)
+}
+
+// IdentityServiceHandler is an implementation of the edgeatlas.v1.IdentityService service.
+type IdentityServiceHandler interface {
+	CurrentUser(context.Context, *connect.Request[v1.CurrentUserRequest]) (*connect.Response[v1.CurrentUserResponse], error)
+	Register(context.Context, *connect.Request[v1.RegisterRequest]) (*connect.Response[v1.RegisterResponse], error)
+	Verify(context.Context, *connect.Request[v1.VerifyRequest]) (*connect.Response[v1.VerifyResponse], error)
+	SignIn(context.Context, *connect.Request[v1.SignInRequest]) (*connect.Response[v1.SignInResponse], error)
+	SignOut(context.Context, *connect.Request[v1.SignOutRequest]) (*connect.Response[v1.SignOutResponse], error)
+	RequestReset(context.Context, *connect.Request[v1.RequestResetRequest]) (*connect.Response[v1.RequestResetResponse], error)
+	CompleteReset(context.Context, *connect.Request[v1.CompleteResetRequest]) (*connect.Response[v1.CompleteResetResponse], error)
+	UpdateSettings(context.Context, *connect.Request[v1.UpdateSettingsRequest]) (*connect.Response[v1.UpdateSettingsResponse], error)
+	RevokeSessions(context.Context, *connect.Request[v1.RevokeSessionsRequest]) (*connect.Response[v1.RevokeSessionsResponse], error)
+	SetAccountStatus(context.Context, *connect.Request[v1.SetAccountStatusRequest]) (*connect.Response[v1.SetAccountStatusResponse], error)
+}
+
+// NewIdentityServiceHandler builds an HTTP handler from the service implementation. It returns the
+// path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewIdentityServiceHandler(svc IdentityServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	identityServiceMethods := v1.File_edgeatlas_v1_foundation_proto.Services().ByName("IdentityService").Methods()
+	identityServiceCurrentUserHandler := connect.NewUnaryHandler(
+		IdentityServiceCurrentUserProcedure,
+		svc.CurrentUser,
+		connect.WithSchema(identityServiceMethods.ByName("CurrentUser")),
+		connect.WithHandlerOptions(opts...),
+	)
+	identityServiceRegisterHandler := connect.NewUnaryHandler(
+		IdentityServiceRegisterProcedure,
+		svc.Register,
+		connect.WithSchema(identityServiceMethods.ByName("Register")),
+		connect.WithHandlerOptions(opts...),
+	)
+	identityServiceVerifyHandler := connect.NewUnaryHandler(
+		IdentityServiceVerifyProcedure,
+		svc.Verify,
+		connect.WithSchema(identityServiceMethods.ByName("Verify")),
+		connect.WithHandlerOptions(opts...),
+	)
+	identityServiceSignInHandler := connect.NewUnaryHandler(
+		IdentityServiceSignInProcedure,
+		svc.SignIn,
+		connect.WithSchema(identityServiceMethods.ByName("SignIn")),
+		connect.WithHandlerOptions(opts...),
+	)
+	identityServiceSignOutHandler := connect.NewUnaryHandler(
+		IdentityServiceSignOutProcedure,
+		svc.SignOut,
+		connect.WithSchema(identityServiceMethods.ByName("SignOut")),
+		connect.WithHandlerOptions(opts...),
+	)
+	identityServiceRequestResetHandler := connect.NewUnaryHandler(
+		IdentityServiceRequestResetProcedure,
+		svc.RequestReset,
+		connect.WithSchema(identityServiceMethods.ByName("RequestReset")),
+		connect.WithHandlerOptions(opts...),
+	)
+	identityServiceCompleteResetHandler := connect.NewUnaryHandler(
+		IdentityServiceCompleteResetProcedure,
+		svc.CompleteReset,
+		connect.WithSchema(identityServiceMethods.ByName("CompleteReset")),
+		connect.WithHandlerOptions(opts...),
+	)
+	identityServiceUpdateSettingsHandler := connect.NewUnaryHandler(
+		IdentityServiceUpdateSettingsProcedure,
+		svc.UpdateSettings,
+		connect.WithSchema(identityServiceMethods.ByName("UpdateSettings")),
+		connect.WithHandlerOptions(opts...),
+	)
+	identityServiceRevokeSessionsHandler := connect.NewUnaryHandler(
+		IdentityServiceRevokeSessionsProcedure,
+		svc.RevokeSessions,
+		connect.WithSchema(identityServiceMethods.ByName("RevokeSessions")),
+		connect.WithHandlerOptions(opts...),
+	)
+	identityServiceSetAccountStatusHandler := connect.NewUnaryHandler(
+		IdentityServiceSetAccountStatusProcedure,
+		svc.SetAccountStatus,
+		connect.WithSchema(identityServiceMethods.ByName("SetAccountStatus")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/edgeatlas.v1.IdentityService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case IdentityServiceCurrentUserProcedure:
+			identityServiceCurrentUserHandler.ServeHTTP(w, r)
+		case IdentityServiceRegisterProcedure:
+			identityServiceRegisterHandler.ServeHTTP(w, r)
+		case IdentityServiceVerifyProcedure:
+			identityServiceVerifyHandler.ServeHTTP(w, r)
+		case IdentityServiceSignInProcedure:
+			identityServiceSignInHandler.ServeHTTP(w, r)
+		case IdentityServiceSignOutProcedure:
+			identityServiceSignOutHandler.ServeHTTP(w, r)
+		case IdentityServiceRequestResetProcedure:
+			identityServiceRequestResetHandler.ServeHTTP(w, r)
+		case IdentityServiceCompleteResetProcedure:
+			identityServiceCompleteResetHandler.ServeHTTP(w, r)
+		case IdentityServiceUpdateSettingsProcedure:
+			identityServiceUpdateSettingsHandler.ServeHTTP(w, r)
+		case IdentityServiceRevokeSessionsProcedure:
+			identityServiceRevokeSessionsHandler.ServeHTTP(w, r)
+		case IdentityServiceSetAccountStatusProcedure:
+			identityServiceSetAccountStatusHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedIdentityServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedIdentityServiceHandler struct{}
+
+func (UnimplementedIdentityServiceHandler) CurrentUser(context.Context, *connect.Request[v1.CurrentUserRequest]) (*connect.Response[v1.CurrentUserResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.IdentityService.CurrentUser is not implemented"))
+}
+
+func (UnimplementedIdentityServiceHandler) Register(context.Context, *connect.Request[v1.RegisterRequest]) (*connect.Response[v1.RegisterResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.IdentityService.Register is not implemented"))
+}
+
+func (UnimplementedIdentityServiceHandler) Verify(context.Context, *connect.Request[v1.VerifyRequest]) (*connect.Response[v1.VerifyResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.IdentityService.Verify is not implemented"))
+}
+
+func (UnimplementedIdentityServiceHandler) SignIn(context.Context, *connect.Request[v1.SignInRequest]) (*connect.Response[v1.SignInResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.IdentityService.SignIn is not implemented"))
+}
+
+func (UnimplementedIdentityServiceHandler) SignOut(context.Context, *connect.Request[v1.SignOutRequest]) (*connect.Response[v1.SignOutResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.IdentityService.SignOut is not implemented"))
+}
+
+func (UnimplementedIdentityServiceHandler) RequestReset(context.Context, *connect.Request[v1.RequestResetRequest]) (*connect.Response[v1.RequestResetResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.IdentityService.RequestReset is not implemented"))
+}
+
+func (UnimplementedIdentityServiceHandler) CompleteReset(context.Context, *connect.Request[v1.CompleteResetRequest]) (*connect.Response[v1.CompleteResetResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.IdentityService.CompleteReset is not implemented"))
+}
+
+func (UnimplementedIdentityServiceHandler) UpdateSettings(context.Context, *connect.Request[v1.UpdateSettingsRequest]) (*connect.Response[v1.UpdateSettingsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.IdentityService.UpdateSettings is not implemented"))
+}
+
+func (UnimplementedIdentityServiceHandler) RevokeSessions(context.Context, *connect.Request[v1.RevokeSessionsRequest]) (*connect.Response[v1.RevokeSessionsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.IdentityService.RevokeSessions is not implemented"))
+}
+
+func (UnimplementedIdentityServiceHandler) SetAccountStatus(context.Context, *connect.Request[v1.SetAccountStatusRequest]) (*connect.Response[v1.SetAccountStatusResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.IdentityService.SetAccountStatus is not implemented"))
 }

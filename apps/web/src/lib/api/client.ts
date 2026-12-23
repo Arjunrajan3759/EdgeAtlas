@@ -2,6 +2,7 @@ import { createClient } from "@connectrpc/connect";
 import { createConnectTransport } from "@connectrpc/connect-web";
 import {
   CatalogueService,
+  IdentityService,
   HealthService,
   WorkspaceService,
 } from "../generated/edgeatlas/v1/foundation_pb";
@@ -10,6 +11,7 @@ export function clients(baseUrl = "/rpc") {
   const transport = createConnectTransport({ baseUrl, defaultTimeoutMs: 5000 });
   return {
     catalogue: createClient(CatalogueService, transport),
+    identity: createClient(IdentityService, transport),
     health: createClient(HealthService, transport),
     workspace: createClient(WorkspaceService, transport),
   };

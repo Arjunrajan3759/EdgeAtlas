@@ -92,3 +92,37 @@ message SaveResponse {
   string id = 1;
   uint32 version = 2;
 }
+
+service IdentityService {
+  rpc CurrentUser(CurrentUserRequest) returns (CurrentUserResponse);
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc Verify(VerifyRequest) returns (VerifyResponse);
+  rpc SignIn(SignInRequest) returns (SignInResponse);
+  rpc SignOut(SignOutRequest) returns (SignOutResponse);
+  rpc RequestReset(RequestResetRequest) returns (RequestResetResponse);
+  rpc CompleteReset(CompleteResetRequest) returns (CompleteResetResponse);
+  rpc UpdateSettings(UpdateSettingsRequest) returns (UpdateSettingsResponse);
+  rpc RevokeSessions(RevokeSessionsRequest) returns (RevokeSessionsResponse);
+  rpc SetAccountStatus(SetAccountStatusRequest) returns (SetAccountStatusResponse);
+}
+message SafeUser { string id = 1; string role = 2; bool verified = 3; string theme = 4; string email = 5; uint32 version = 6; }
+message CurrentUserRequest {  }
+message CurrentUserResponse { SafeUser user = 1; string csrf = 2; }
+message RegisterRequest { string email = 1; string password = 2; }
+message RegisterResponse { bool accepted = 1; }
+message VerifyRequest { string token = 1; }
+message VerifyResponse { bool verified = 1; }
+message SignInRequest { string email = 1; string password = 2; }
+message SignInResponse { SafeUser user = 1; string csrf = 2; }
+message SignOutRequest {  }
+message SignOutResponse { bool cleared = 1; }
+message RequestResetRequest { string email = 1; }
+message RequestResetResponse { bool accepted = 1; }
+message CompleteResetRequest { string token = 1; string password = 2; }
+message CompleteResetResponse { bool reset = 1; }
+message UpdateSettingsRequest { string theme = 1; string current_password = 2; string new_password = 3; }
+message UpdateSettingsResponse { SafeUser user = 1; string csrf = 2; }
+message RevokeSessionsRequest {  }
+message RevokeSessionsResponse { bool revoked = 1; }
+message SetAccountStatusRequest { string id = 1; bool active = 2; string role = 3; uint32 version = 4; string reason = 5; }
+message SetAccountStatusResponse { uint32 version = 1; }

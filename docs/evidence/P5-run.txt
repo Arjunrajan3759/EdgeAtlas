@@ -1,0 +1,62 @@
+P5 local excerpts, UTC 2026-12-23. Output filtered to remove unrelated build output.
+Earlier isolated candidates
+#10 36.78 internal/transport/identity.go:101:5: declared and not used: err
+#10 36.78 internal/transport/identity.go:110:9: undefined: er
+#11 11.65   23:16  error  'BroadcastChannel' is not defined  no-undef
+#11 11.65   55:22  error  'URLSearchParams' is not defined   no-undef
+AssertionError: ('SignIn', 403, 200)
+T01 verified, unverified denied, settings retained, two sessions revoked, logout and old password denied
+T02 HTTPS host-only Secure HttpOnly Lax Path=/, preauth rotated, idle 1801s and absolute 86401s denied
+T03 16m reset and 25h verification rejected, race 1/2 accepted, identical recovery bodies
+T04 guest/A/B denied management, profile scoped, CSRF/origin rejected, admin disable/restore audited, last admin preserved
+T05 attempts 6 and 31 throttled, Retry-After <=900, Redis loss 503 then 200 same cookie
+T06 Chromium same tab A sign-out, B sign-in, delayed A completion, B only; JS storage, CacheStorage and IndexedDB empty
+T06 mailbox 6, synthetic passwords, session identifiers and codes absent from logs and business records
+#13 72.13 internal/transport/identity.go:87:71: unknown field Verified in struct literal of type edgeatlasv1.SafeUser
+#13 72.13 internal/transport/identity.go:87:102: cannot use uint32(a.AuthVersion) (value of type uint32) as int32 value in struct literal
+#10 50.33 internal/transport/identity.go:422:53: unknown field Reset in struct literal of type edgeatlasv1.CompleteResetResponse
+#11 12.77   62:11  error  Unexpected href link without resolve()  svelte/no-navigation-without-resolve
+#11 47.55 internal/transport/identity.go:422:53: unknown field Reset in struct literal of type edgeatlasv1.CompleteResetResponse
+Run order. Initial failures above, then corrected checks below.
+backend Wed Dec 23 14:13:33 UTC 2026
+backend FAIL
+frontend Wed Dec 23 14:14:26 UTC 2026
+frontend FAIL
+p5 Wed Dec 23 14:14:41 UTC 2026
+p5 FAIL
+p4 Wed Dec 23 14:15:35 UTC 2026
+p4 PASS
+p3 Wed Dec 23 14:19:51 UTC 2026
+p3 PASS
+backend PASS Wed Dec 23 14:17:37 UTC 2026
+frontend PASS Wed Dec 23 14:18:37 UTC 2026
+Candidate excluding tracking and evidence files
+cec2fc7a725cde450973b05066d78017bc01d3f07a0d8d2a334ef2a76465d6ad  candidate
+bash scripts/edge backend
+#11 126.2 ok  	github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/database	0.029s
+#11 126.2 ok  	github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/runtime	0.023s
+#11 126.3 ok  	github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/transport	0.100s
+bash scripts/edge frontend
+#13 33.99 svelte-check found 0 errors and 0 warnings
+#13 45.22 All matched files use Prettier code style!
+#13 51.62       Tests  3 passed (3)
+bash scripts/edge p5
+Wed Dec 23 14:16:14 UTC 2026
+Wed Dec 23 14:20:06 UTC 2026
+PASS
+T01 verified, unverified denied, settings retained, two sessions revoked, logout and old password denied
+T02 HTTPS host-only Secure HttpOnly Lax Path=/, preauth rotated, idle 1801s and absolute 86401s denied
+T03 16m reset and 25h verification rejected, race 1/2 accepted, identical recovery bodies
+T04 guest/A/B denied management, profile scoped, CSRF/origin rejected, admin disable/restore audited, last admin preserved
+T05 attempts 6 and 31 throttled, Retry-After <=900, Redis loss 503 then 200 same cookie
+T06 Chromium same tab A sign-out, B sign-in, delayed A completion, B only; JS storage, CacheStorage and IndexedDB empty
+T06 mailbox 6, synthetic passwords, session identifiers and codes absent from logs and business records
+bash scripts/edge p4
+P4-T05 private canary absent in 30 files
+  22 passed (31.0s)
+bash scripts/edge p3
+Lint, baseline, generation twice and breaking-change probe passed
+sqlc deterministic
+P2-T01 schemas match, restore and upgrade retained identity
+RPC round trip, validation, access, outage and diagnostic checks passed
+Wed Dec 23 14:21:46 UTC 2026
