@@ -13,7 +13,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file edgeatlas/v1/foundation.proto.
  */
 export const file_edgeatlas_v1_foundation: GenFile = /*@__PURE__*/
-  fileDesc("Ch1lZGdlYXRsYXMvdjEvZm91bmRhdGlvbi5wcm90bxIMZWRnZWF0bGFzLnYxIg0KC0xpdmVSZXF1ZXN0IhwKDExpdmVSZXNwb25zZRIMCgRsaXZlGAEgASgIIg4KDFJlYWR5UmVxdWVzdCIeCg1SZWFkeVJlc3BvbnNlEg0KBXJlYWR5GAEgASgIIjAKC0Vycm9yRGV0YWlsEhIKCnJlcXVlc3RfaWQYASABKAkSDQoFZmllbGQYAiABKAkiWgoFTW9uZXkSEAoIY3VycmVuY3kYASABKAkSDgoGYW1vdW50GAIgASgJEi8KC29ic2VydmVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCI2CghDYXBhY2l0eRISCgV2YWx1ZRgBIAEoBEgAiAEBEgwKBHVuaXQYAiABKAlCCAoGX3ZhbHVlIoUBCgdQcm9kdWN0EgoKAmlkGAEgASgJEhMKC3JldmlzaW9uX2lkGAIgASgJEg0KBW1vZGVsGAMgASgJEiYKBm1lbW9yeRgEIAMoCzIWLmVkZ2VhdGxhcy52MS5DYXBhY2l0eRIiCgVwcmljZRgFIAEoCzITLmVkZ2VhdGxhcy52MS5Nb25leSJWCgRQYWdlEhwKBm51bWJlchgBIAEoDUIHukgEKgIgAEgAiAEBEhwKBHNpemUYAiABKAVCCbpIBhoEGGQoAUgBiAEBQgkKB19udW1iZXJCBwoFX3NpemUiWwoRR2V0VmFyaWFudFJlcXVlc3QSFAoCaWQYASABKAlCCLpIBXIDsAEBEiEKCnJlbGVhc2VfaWQYAiABKAlCCLpIBXIDsAEBSACIAQFCDQoLX3JlbGVhc2VfaWQiUAoSR2V0VmFyaWFudFJlc3BvbnNlEiYKB3Byb2R1Y3QYASABKAsyFS5lZGdlYXRsYXMudjEuUHJvZHVjdBISCgpyZWxlYXNlX2lkGAIgASgJIrsBChNMaXN0VmFyaWFudHNSZXF1ZXN0EhoKDW1pbmltdW1fYnl0ZXMYASABKARIAIgBARIaCg1tYXhpbXVtX2J5dGVzGAIgASgESAGIAQESIAoEcGFnZRgDIAEoCzISLmVkZ2VhdGxhcy52MS5QYWdlEhcKCnJlbGVhc2VfaWQYBCABKAlIAogBAUIQCg5fbWluaW11bV9ieXRlc0IQCg5fbWF4aW11bV9ieXRlc0INCgtfcmVsZWFzZV9pZCJiChRMaXN0VmFyaWFudHNSZXNwb25zZRInCghwcm9kdWN0cxgBIAMoCzIVLmVkZ2VhdGxhcy52MS5Qcm9kdWN0Eg0KBXRvdGFsGAIgASgNEhIKCnJlbGVhc2VfaWQYAyABKAkigwEKC1NhdmVSZXF1ZXN0EgwKBGtpbmQYASABKAkSDAoEbmFtZRgCIAEoCRITCgt2YXJpYW50X2lkcxgDIAMoCRISCgpyZWxlYXNlX2lkGAQgASgJEhgKEGV4cGVjdGVkX3ZlcnNpb24YBSABKA0SFQoNb3BlcmF0aW9uX2tleRgGIAEoCSIrCgxTYXZlUmVzcG9uc2USCgoCaWQYASABKAkSDwoHdmVyc2lvbhgCIAEoDSJlCghTYWZlVXNlchIKCgJpZBgBIAEoCRIMCgRyb2xlGAIgASgJEhAKCHZlcmlmaWVkGAMgASgIEg0KBXRoZW1lGAQgASgJEg0KBWVtYWlsGAUgASgJEg8KB3ZlcnNpb24YBiABKA0iFAoSQ3VycmVudFVzZXJSZXF1ZXN0IkkKE0N1cnJlbnRVc2VyUmVzcG9uc2USJAoEdXNlchgBIAEoCzIWLmVkZ2VhdGxhcy52MS5TYWZlVXNlchIMCgRjc3JmGAIgASgJIjIKD1JlZ2lzdGVyUmVxdWVzdBINCgVlbWFpbBgBIAEoCRIQCghwYXNzd29yZBgCIAEoCSIkChBSZWdpc3RlclJlc3BvbnNlEhAKCGFjY2VwdGVkGAEgASgIIh4KDVZlcmlmeVJlcXVlc3QSDQoFdG9rZW4YASABKAkiIgoOVmVyaWZ5UmVzcG9uc2USEAoIdmVyaWZpZWQYASABKAgiMAoNU2lnbkluUmVxdWVzdBINCgVlbWFpbBgBIAEoCRIQCghwYXNzd29yZBgCIAEoCSJECg5TaWduSW5SZXNwb25zZRIkCgR1c2VyGAEgASgLMhYuZWRnZWF0bGFzLnYxLlNhZmVVc2VyEgwKBGNzcmYYAiABKAkiEAoOU2lnbk91dFJlcXVlc3QiIgoPU2lnbk91dFJlc3BvbnNlEg8KB2NsZWFyZWQYASABKAgiJAoTUmVxdWVzdFJlc2V0UmVxdWVzdBINCgVlbWFpbBgBIAEoCSIoChRSZXF1ZXN0UmVzZXRSZXNwb25zZRIQCghhY2NlcHRlZBgBIAEoCCI3ChRDb21wbGV0ZVJlc2V0UmVxdWVzdBINCgV0b2tlbhgBIAEoCRIQCghwYXNzd29yZBgCIAEoCSImChVDb21wbGV0ZVJlc2V0UmVzcG9uc2USDQoFcmVzZXQYASABKAgiVgoVVXBkYXRlU2V0dGluZ3NSZXF1ZXN0Eg0KBXRoZW1lGAEgASgJEhgKEGN1cnJlbnRfcGFzc3dvcmQYAiABKAkSFAoMbmV3X3Bhc3N3b3JkGAMgASgJIkwKFlVwZGF0ZVNldHRpbmdzUmVzcG9uc2USJAoEdXNlchgBIAEoCzIWLmVkZ2VhdGxhcy52MS5TYWZlVXNlchIMCgRjc3JmGAIgASgJIhcKFVJldm9rZVNlc3Npb25zUmVxdWVzdCIpChZSZXZva2VTZXNzaW9uc1Jlc3BvbnNlEg8KB3Jldm9rZWQYASABKAgiZAoXU2V0QWNjb3VudFN0YXR1c1JlcXVlc3QSCgoCaWQYASABKAkSDgoGYWN0aXZlGAIgASgIEgwKBHJvbGUYAyABKAkSDwoHdmVyc2lvbhgEIAEoDRIOCgZyZWFzb24YBSABKAkiKwoYU2V0QWNjb3VudFN0YXR1c1Jlc3BvbnNlEg8KB3ZlcnNpb24YASABKA0ivwQKBUJvYXJkEg0KBW1ha2VyGAEgASgJEg4KBmZhbWlseRgCIAEoCRINCgVtb2RlbBgDIAEoCRIMCgRwYXJ0GAQgASgJEhAKCGNhdGVnb3J5GAUgASgJEgwKBGhvc3QYBiABKAkSEQoJbGlmZWN5Y2xlGAcgASgJEg8KB3Byb2ZpbGUYCCABKAkSFQoNY29tcGF0aWJpbGl0eRgJIAEoCRIKCgJhaRgKIAEoCRINCgV2YWx1ZRgLIAEoCRIMCgR1bml0GAwgASgJEg0KBXNjb3BlGA0gASgJEgsKA3VybBgOIAEoCRINCgV0aXRsZRgPIAEoCRIPCgdzZWN0aW9uGBAgASgJEhEKCXJldHJpZXZlZBgRIAEoCRIVCg1saWZlY3ljbGVfdXJsGBIgASgJEhYKDmxpZmVjeWNsZV9kYXRlGBMgASgJEhkKEWNvbXBhdGliaWxpdHlfdXJsGBQgASgJEhoKEmNvbXBhdGliaWxpdHlfZGF0ZRgVIAEoCRITCgtvdGhlcl92YWx1ZRgWIAEoCRIRCglvdGhlcl91cmwYFyABKAkSEgoKb3RoZXJfZGF0ZRgYIAEoCRIOCgZzZWxsZXIYGSABKAkSDgoGYW1vdW50GBogASgJEg8KB2NvdW50cnkYGyABKAkSEAoIY3VycmVuY3kYHCABKAkSDQoFc3RvY2sYHSABKAkSEAoIb2JzZXJ2ZWQYHiABKAkSEQoJb2ZmZXJfdXJsGB8gASgJEg4KBmJ1bmRsZRggIAEoCSKNAQoJRWRpdG9yaWFsEgoKAmlkGAEgASgJEg8KB3ZlcnNpb24YAiABKA0SDQoFc3RhdGUYAyABKAkSIwoGYm9hcmRzGAQgAygLMhMuZWRnZWF0bGFzLnYxLkJvYXJkEg4KBmlzc3VlcxgFIAMoCRIPCgdyZWxlYXNlGAYgASgJEg4KBmpvYl9pZBgHIAEoCSJpCgVFdmVudBINCgVhY3RvchgBIAEoCRIQCghvY2N1cnJlZBgCIAEoCRIOCgZhY3Rpb24YAyABKAkSDgoGdGFyZ2V0GAQgASgJEg4KBnJlYXNvbhgFIAEoCRIPCgdjaGFuZ2VzGAYgASgJImwKDERyYWZ0UmVxdWVzdBIiCgVib2FyZBgBIAEoCzITLmVkZ2VhdGxhcy52MS5Cb2FyZBIKCgJpZBgCIAEoCRIPCgd2ZXJzaW9uGAMgASgNEg4KBnJlYXNvbhgEIAEoCRILCgNrZXkYBSABKAkiNgoNRHJhZnRSZXNwb25zZRIlCgRlZGl0GAEgASgLMhcuZWRnZWF0bGFzLnYxLkVkaXRvcmlhbCIjChRQcmV2aWV3SW1wb3J0UmVxdWVzdBILCgNjc3YYASABKAkiPgoVUHJldmlld0ltcG9ydFJlc3BvbnNlEiUKBGVkaXQYASABKAsyFy5lZGdlYXRsYXMudjEuRWRpdG9yaWFsIlAKFENvbmZpcm1JbXBvcnRSZXF1ZXN0EgoKAmlkGAEgASgJEg8KB3ZlcnNpb24YAiABKA0SDgoGcmVhc29uGAMgASgJEgsKA2tleRgEIAEoCSI+ChVDb25maXJtSW1wb3J0UmVzcG9uc2USJQoEZWRpdBgBIAEoCzIXLmVkZ2VhdGxhcy52MS5FZGl0b3JpYWwiPAoNUmV2aWV3UmVxdWVzdBIKCgJpZBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgNEg4KBnJlYXNvbhgDIAEoCSI3Cg5SZXZpZXdSZXNwb25zZRIlCgRlZGl0GAEgASgLMhcuZWRnZWF0bGFzLnYxLkVkaXRvcmlhbCI9Cg5QdWJsaXNoUmVxdWVzdBIKCgJpZBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgNEg4KBnJlYXNvbhgDIAEoCSI4Cg9QdWJsaXNoUmVzcG9uc2USJQoEZWRpdBgBIAEoCzIXLmVkZ2VhdGxhcy52MS5FZGl0b3JpYWwiPQoOQXJjaGl2ZVJlcXVlc3QSCgoCaWQYASABKAkSDwoHdmVyc2lvbhgCIAEoDRIOCgZyZWFzb24YAyABKAkiOAoPQXJjaGl2ZVJlc3BvbnNlEiUKBGVkaXQYASABKAsyFy5lZGdlYXRsYXMudjEuRWRpdG9yaWFsIisKDEF1ZGl0UmVxdWVzdBIKCgJpZBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgNIrUBCg1BdWRpdFJlc3BvbnNlEiUKBGVkaXQYASABKAsyFy5lZGdlYXRsYXMudjEuRWRpdG9yaWFsEiMKBmV2ZW50cxgCIAMoCzITLmVkZ2VhdGxhcy52MS5FdmVudBIoCgdoaXN0b3J5GAMgAygLMhcuZWRnZWF0bGFzLnYxLkVkaXRvcmlhbBIuCghhY2NvdW50cxgEIAMoCzIcLmVkZ2VhdGxhcy52MS5NYW5hZ2VkQWNjb3VudCJSCg9SZWxlYXNlZFJlcXVlc3QSDwoHY291bnRyeRgBIAEoCRIQCghjdXJyZW5jeRgCIAEoCRIOCgZidW5kbGUYAyABKAkSDAoEcGFnZRgEIAEoDSKfAQoNUmVsZWFzZWRCb2FyZBIiCgVib2FyZBgBIAEoCzITLmVkZ2VhdGxhcy52MS5Cb2FyZBIKCgJpZBgCIAEoCRIQCghyZXZpc2lvbhgDIAEoCRIUCgxtZXRyaWNfc3RhdGUYBCABKAkSDQoFc3RhbGUYBSABKAgSFgoOZWxpZ2libGVfb2ZmZXIYBiABKAgSDwoHdmVyc2lvbhgHIAEoDSJeChBSZWxlYXNlZFJlc3BvbnNlEg8KB3JlbGVhc2UYASABKAkSKgoFaXRlbXMYAiADKAsyGy5lZGdlYXRsYXMudjEuUmVsZWFzZWRCb2FyZBINCgV0b3RhbBgDIAEoDSJaCg5NYW5hZ2VkQWNjb3VudBIKCgJpZBgBIAEoCRINCgVlbWFpbBgCIAEoCRIMCgRyb2xlGAMgASgJEg4KBmFjdGl2ZRgEIAEoCBIPCgd2ZXJzaW9uGAUgASgNMpABCg1IZWFsdGhTZXJ2aWNlEj0KBExpdmUSGS5lZGdlYXRsYXMudjEuTGl2ZVJlcXVlc3QaGi5lZGdlYXRsYXMudjEuTGl2ZVJlc3BvbnNlEkAKBVJlYWR5EhouZWRnZWF0bGFzLnYxLlJlYWR5UmVxdWVzdBobLmVkZ2VhdGxhcy52MS5SZWFkeVJlc3BvbnNlMroBChBDYXRhbG9ndWVTZXJ2aWNlEk8KCkdldFZhcmlhbnQSHy5lZGdlYXRsYXMudjEuR2V0VmFyaWFudFJlcXVlc3QaIC5lZGdlYXRsYXMudjEuR2V0VmFyaWFudFJlc3BvbnNlElUKDExpc3RWYXJpYW50cxIhLmVkZ2VhdGxhcy52MS5MaXN0VmFyaWFudHNSZXF1ZXN0GiIuZWRnZWF0bGFzLnYxLkxpc3RWYXJpYW50c1Jlc3BvbnNlMlEKEFdvcmtzcGFjZVNlcnZpY2USPQoEU2F2ZRIZLmVkZ2VhdGxhcy52MS5TYXZlUmVxdWVzdBoaLmVkZ2VhdGxhcy52MS5TYXZlUmVzcG9uc2Uy0AYKD0lkZW50aXR5U2VydmljZRJSCgtDdXJyZW50VXNlchIgLmVkZ2VhdGxhcy52MS5DdXJyZW50VXNlclJlcXVlc3QaIS5lZGdlYXRsYXMudjEuQ3VycmVudFVzZXJSZXNwb25zZRJJCghSZWdpc3RlchIdLmVkZ2VhdGxhcy52MS5SZWdpc3RlclJlcXVlc3QaHi5lZGdlYXRsYXMudjEuUmVnaXN0ZXJSZXNwb25zZRJDCgZWZXJpZnkSGy5lZGdlYXRsYXMudjEuVmVyaWZ5UmVxdWVzdBocLmVkZ2VhdGxhcy52MS5WZXJpZnlSZXNwb25zZRJDCgZTaWduSW4SGy5lZGdlYXRsYXMudjEuU2lnbkluUmVxdWVzdBocLmVkZ2VhdGxhcy52MS5TaWduSW5SZXNwb25zZRJGCgdTaWduT3V0EhwuZWRnZWF0bGFzLnYxLlNpZ25PdXRSZXF1ZXN0Gh0uZWRnZWF0bGFzLnYxLlNpZ25PdXRSZXNwb25zZRJVCgxSZXF1ZXN0UmVzZXQSIS5lZGdlYXRsYXMudjEuUmVxdWVzdFJlc2V0UmVxdWVzdBoiLmVkZ2VhdGxhcy52MS5SZXF1ZXN0UmVzZXRSZXNwb25zZRJYCg1Db21wbGV0ZVJlc2V0EiIuZWRnZWF0bGFzLnYxLkNvbXBsZXRlUmVzZXRSZXF1ZXN0GiMuZWRnZWF0bGFzLnYxLkNvbXBsZXRlUmVzZXRSZXNwb25zZRJbCg5VcGRhdGVTZXR0aW5ncxIjLmVkZ2VhdGxhcy52MS5VcGRhdGVTZXR0aW5nc1JlcXVlc3QaJC5lZGdlYXRsYXMudjEuVXBkYXRlU2V0dGluZ3NSZXNwb25zZRJbCg5SZXZva2VTZXNzaW9ucxIjLmVkZ2VhdGxhcy52MS5SZXZva2VTZXNzaW9uc1JlcXVlc3QaJC5lZGdlYXRsYXMudjEuUmV2b2tlU2Vzc2lvbnNSZXNwb25zZRJhChBTZXRBY2NvdW50U3RhdHVzEiUuZWRnZWF0bGFzLnYxLlNldEFjY291bnRTdGF0dXNSZXF1ZXN0GiYuZWRnZWF0bGFzLnYxLlNldEFjY291bnRTdGF0dXNSZXNwb25zZTLvBAoVQWRtaW5pc3RyYXRpb25TZXJ2aWNlEkAKBURyYWZ0EhouZWRnZWF0bGFzLnYxLkRyYWZ0UmVxdWVzdBobLmVkZ2VhdGxhcy52MS5EcmFmdFJlc3BvbnNlElgKDVByZXZpZXdJbXBvcnQSIi5lZGdlYXRsYXMudjEuUHJldmlld0ltcG9ydFJlcXVlc3QaIy5lZGdlYXRsYXMudjEuUHJldmlld0ltcG9ydFJlc3BvbnNlElgKDUNvbmZpcm1JbXBvcnQSIi5lZGdlYXRsYXMudjEuQ29uZmlybUltcG9ydFJlcXVlc3QaIy5lZGdlYXRsYXMudjEuQ29uZmlybUltcG9ydFJlc3BvbnNlEkMKBlJldmlldxIbLmVkZ2VhdGxhcy52MS5SZXZpZXdSZXF1ZXN0GhwuZWRnZWF0bGFzLnYxLlJldmlld1Jlc3BvbnNlEkYKB1B1Ymxpc2gSHC5lZGdlYXRsYXMudjEuUHVibGlzaFJlcXVlc3QaHS5lZGdlYXRsYXMudjEuUHVibGlzaFJlc3BvbnNlEkYKB0FyY2hpdmUSHC5lZGdlYXRsYXMudjEuQXJjaGl2ZVJlcXVlc3QaHS5lZGdlYXRsYXMudjEuQXJjaGl2ZVJlc3BvbnNlEkAKBUF1ZGl0EhouZWRnZWF0bGFzLnYxLkF1ZGl0UmVxdWVzdBobLmVkZ2VhdGxhcy52MS5BdWRpdFJlc3BvbnNlEkkKCFJlbGVhc2VkEh0uZWRnZWF0bGFzLnYxLlJlbGVhc2VkUmVxdWVzdBoeLmVkZ2VhdGxhcy52MS5SZWxlYXNlZFJlc3BvbnNlQl1aW2dpdGh1Yi5jb20vQXJqdW5yYWphbjM3NTkvRWRnZUF0bGFzL2FwcHMvc2VydmVyL2ludGVybmFsL2dlbmVyYXRlZC9lZGdlYXRsYXMvdjE7ZWRnZWF0bGFzdjFiBnByb3RvMw", [file_buf_validate_validate, file_google_protobuf_timestamp]);
+  fileDesc("Ch1lZGdlYXRsYXMvdjEvZm91bmRhdGlvbi5wcm90bxIMZWRnZWF0bGFzLnYxIg0KC0xpdmVSZXF1ZXN0IhwKDExpdmVSZXNwb25zZRIMCgRsaXZlGAEgASgIIg4KDFJlYWR5UmVxdWVzdCIeCg1SZWFkeVJlc3BvbnNlEg0KBXJlYWR5GAEgASgIIjAKC0Vycm9yRGV0YWlsEhIKCnJlcXVlc3RfaWQYASABKAkSDQoFZmllbGQYAiABKAkiWgoFTW9uZXkSEAoIY3VycmVuY3kYASABKAkSDgoGYW1vdW50GAIgASgJEi8KC29ic2VydmVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCI2CghDYXBhY2l0eRISCgV2YWx1ZRgBIAEoBEgAiAEBEgwKBHVuaXQYAiABKAlCCAoGX3ZhbHVlIsgCCgdQcm9kdWN0EgoKAmlkGAEgASgJEhMKC3JldmlzaW9uX2lkGAIgASgJEg0KBW1vZGVsGAMgASgJEiYKBm1lbW9yeRgEIAMoCzIWLmVkZ2VhdGxhcy52MS5DYXBhY2l0eRIiCgVwcmljZRgFIAEoCzITLmVkZ2VhdGxhcy52MS5Nb25leRIiCgVib2FyZBgGIAEoCzITLmVkZ2VhdGxhcy52MS5Cb2FyZBIhCgVtb2RlcxgHIAMoCzISLmVkZ2VhdGxhcy52MS5Nb2RlEhIKCmludGVyZmFjZXMYCCADKAkSEAoIc29mdHdhcmUYCSADKAkSFAoMZGVwZW5kZW5jaWVzGAogAygJEigKB3NvdXJjZXMYCyADKAsyFy5lZGdlYXRsYXMudjEuUmVmZXJlbmNlEhQKDG1ldHJpY19zdGF0ZRgMIAEoCSJDCglSZWZlcmVuY2USCwoDdXJsGAEgASgJEg0KBXRpdGxlGAIgASgJEgwKBGRhdGUYAyABKAkSDAoEcGF0aBgEIAEoCSJbCgRNb2RlEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEAoIZmlybXdhcmUYAyABKAkSJwoIcmVhZGluZ3MYBCADKAsyFS5lZGdlYXRsYXMudjEuUmVhZGluZyKtAQoHUmVhZGluZxINCgV2YWx1ZRgBIAEoCRIMCgR1bml0GAIgASgJEg0KBXNjb3BlGAMgASgJEhEKCXN0YXRpc3RpYxgEIAEoCRINCgViYXNpcxgFIAEoCRIRCglwcmVjaXNpb24YBiABKAkSEAoIc3BhcnNpdHkYByABKAkSDgoGbWV0aG9kGAggASgJEhAKCHdvcmtsb2FkGAkgASgJEg0KBXN0YXRlGAogASgJIlMKCVNlbGVjdGlvbhIUCgJpZBgBIAEoCUIIukgFcgOwAQESIQoKcHJvZmlsZV9pZBgCIAEoCUIIukgFcgOwAQFIAIgBAUINCgtfcHJvZmlsZV9pZCKQAQoOQ29tcGFyZVJlcXVlc3QSNwoKc2VsZWN0aW9ucxgBIAMoCzIXLmVkZ2VhdGxhcy52MS5TZWxlY3Rpb25CCrpIB5IBBAgCEAQSEgoKcmVsZWFzZV9pZBgCIAEoCRIPCgdjb3VudHJ5GAMgASgJEhAKCGN1cnJlbmN5GAQgASgJEg4KBmJ1bmRsZRgFIAEoCSKuAQoPQ29tcGFyZVJlc3BvbnNlEhIKCnJlbGVhc2VfaWQYASABKAkSJwoIcHJvZHVjdHMYAiADKAsyFS5lZGdlYXRsYXMudjEuUHJvZHVjdBIQCghwcm9maWxlcxgDIAMoCRIUCgxlZmZpY2llbmNpZXMYBCADKAkSDQoFY29zdHMYBSADKAkSEAoIb21pc3Npb24YBiABKAkSFQoNY29zdF9vbWlzc2lvbhgHIAEoCSIkCgVGYWNldBIMCgRuYW1lGAEgASgJEg0KBWNvdW50GAIgASgNIlYKBFBhZ2USHAoGbnVtYmVyGAEgASgNQge6SAQqAiAASACIAQESHAoEc2l6ZRgCIAEoBUIJukgGGgQYZCgBSAGIAQFCCQoHX251bWJlckIHCgVfc2l6ZSJbChFHZXRWYXJpYW50UmVxdWVzdBIUCgJpZBgBIAEoCUIIukgFcgOwAQESIQoKcmVsZWFzZV9pZBgCIAEoCUIIukgFcgOwAQFIAIgBAUINCgtfcmVsZWFzZV9pZCJQChJHZXRWYXJpYW50UmVzcG9uc2USJgoHcHJvZHVjdBgBIAEoCzIVLmVkZ2VhdGxhcy52MS5Qcm9kdWN0EhIKCnJlbGVhc2VfaWQYAiABKAki1AMKE0xpc3RWYXJpYW50c1JlcXVlc3QSGgoNbWluaW11bV9ieXRlcxgBIAEoBEgAiAEBEhoKDW1heGltdW1fYnl0ZXMYAiABKARIAYgBARIgCgRwYWdlGAMgASgLMhIuZWRnZWF0bGFzLnYxLlBhZ2USFwoKcmVsZWFzZV9pZBgEIAEoCUgCiAEBEg0KBXF1ZXJ5GAUgASgJEg4KBm1ha2VycxgGIAMoCRIPCgdjbGFzc2VzGAcgAygJEhIKCmludGVyZmFjZXMYCCADKAkSEAoIc29mdHdhcmUYCSADKAkSDgoGYnVkZ2V0GAogASgJEhMKC21pbmltdW1fZnBzGAsgASgJEhUKDW1heGltdW1fd2F0dHMYDCABKAkSDAoEc29ydBgNIAEoCRISCgpzdGFuZGFsb25lGA4gASgIEg8KB2NvdW50cnkYDyABKAkSEAoIY3VycmVuY3kYECABKAkSDgoGYnVuZGxlGBEgASgJEiEKCnZhcmlhbnRfaWQYEiABKAlCCLpIBXIDsAEBSAOIAQFCEAoOX21pbmltdW1fYnl0ZXNCEAoOX21heGltdW1fYnl0ZXNCDQoLX3JlbGVhc2VfaWRCDQoLX3ZhcmlhbnRfaWQirQEKFExpc3RWYXJpYW50c1Jlc3BvbnNlEicKCHByb2R1Y3RzGAEgAygLMhUuZWRnZWF0bGFzLnYxLlByb2R1Y3QSDQoFdG90YWwYAiABKA0SIwoGbWFrZXJzGAQgAygLMhMuZWRnZWF0bGFzLnYxLkZhY2V0EiQKB2NsYXNzZXMYBSADKAsyEy5lZGdlYXRsYXMudjEuRmFjZXQSEgoKcmVsZWFzZV9pZBgDIAEoCSKDAQoLU2F2ZVJlcXVlc3QSDAoEa2luZBgBIAEoCRIMCgRuYW1lGAIgASgJEhMKC3ZhcmlhbnRfaWRzGAMgAygJEhIKCnJlbGVhc2VfaWQYBCABKAkSGAoQZXhwZWN0ZWRfdmVyc2lvbhgFIAEoDRIVCg1vcGVyYXRpb25fa2V5GAYgASgJIisKDFNhdmVSZXNwb25zZRIKCgJpZBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgNImUKCFNhZmVVc2VyEgoKAmlkGAEgASgJEgwKBHJvbGUYAiABKAkSEAoIdmVyaWZpZWQYAyABKAgSDQoFdGhlbWUYBCABKAkSDQoFZW1haWwYBSABKAkSDwoHdmVyc2lvbhgGIAEoDSIUChJDdXJyZW50VXNlclJlcXVlc3QiSQoTQ3VycmVudFVzZXJSZXNwb25zZRIkCgR1c2VyGAEgASgLMhYuZWRnZWF0bGFzLnYxLlNhZmVVc2VyEgwKBGNzcmYYAiABKAkiMgoPUmVnaXN0ZXJSZXF1ZXN0Eg0KBWVtYWlsGAEgASgJEhAKCHBhc3N3b3JkGAIgASgJIiQKEFJlZ2lzdGVyUmVzcG9uc2USEAoIYWNjZXB0ZWQYASABKAgiHgoNVmVyaWZ5UmVxdWVzdBINCgV0b2tlbhgBIAEoCSIiCg5WZXJpZnlSZXNwb25zZRIQCgh2ZXJpZmllZBgBIAEoCCIwCg1TaWduSW5SZXF1ZXN0Eg0KBWVtYWlsGAEgASgJEhAKCHBhc3N3b3JkGAIgASgJIkQKDlNpZ25JblJlc3BvbnNlEiQKBHVzZXIYASABKAsyFi5lZGdlYXRsYXMudjEuU2FmZVVzZXISDAoEY3NyZhgCIAEoCSIQCg5TaWduT3V0UmVxdWVzdCIiCg9TaWduT3V0UmVzcG9uc2USDwoHY2xlYXJlZBgBIAEoCCIkChNSZXF1ZXN0UmVzZXRSZXF1ZXN0Eg0KBWVtYWlsGAEgASgJIigKFFJlcXVlc3RSZXNldFJlc3BvbnNlEhAKCGFjY2VwdGVkGAEgASgIIjcKFENvbXBsZXRlUmVzZXRSZXF1ZXN0Eg0KBXRva2VuGAEgASgJEhAKCHBhc3N3b3JkGAIgASgJIiYKFUNvbXBsZXRlUmVzZXRSZXNwb25zZRINCgVyZXNldBgBIAEoCCJWChVVcGRhdGVTZXR0aW5nc1JlcXVlc3QSDQoFdGhlbWUYASABKAkSGAoQY3VycmVudF9wYXNzd29yZBgCIAEoCRIUCgxuZXdfcGFzc3dvcmQYAyABKAkiTAoWVXBkYXRlU2V0dGluZ3NSZXNwb25zZRIkCgR1c2VyGAEgASgLMhYuZWRnZWF0bGFzLnYxLlNhZmVVc2VyEgwKBGNzcmYYAiABKAkiFwoVUmV2b2tlU2Vzc2lvbnNSZXF1ZXN0IikKFlJldm9rZVNlc3Npb25zUmVzcG9uc2USDwoHcmV2b2tlZBgBIAEoCCJkChdTZXRBY2NvdW50U3RhdHVzUmVxdWVzdBIKCgJpZBgBIAEoCRIOCgZhY3RpdmUYAiABKAgSDAoEcm9sZRgDIAEoCRIPCgd2ZXJzaW9uGAQgASgNEg4KBnJlYXNvbhgFIAEoCSIrChhTZXRBY2NvdW50U3RhdHVzUmVzcG9uc2USDwoHdmVyc2lvbhgBIAEoDSK/BAoFQm9hcmQSDQoFbWFrZXIYASABKAkSDgoGZmFtaWx5GAIgASgJEg0KBW1vZGVsGAMgASgJEgwKBHBhcnQYBCABKAkSEAoIY2F0ZWdvcnkYBSABKAkSDAoEaG9zdBgGIAEoCRIRCglsaWZlY3ljbGUYByABKAkSDwoHcHJvZmlsZRgIIAEoCRIVCg1jb21wYXRpYmlsaXR5GAkgASgJEgoKAmFpGAogASgJEg0KBXZhbHVlGAsgASgJEgwKBHVuaXQYDCABKAkSDQoFc2NvcGUYDSABKAkSCwoDdXJsGA4gASgJEg0KBXRpdGxlGA8gASgJEg8KB3NlY3Rpb24YECABKAkSEQoJcmV0cmlldmVkGBEgASgJEhUKDWxpZmVjeWNsZV91cmwYEiABKAkSFgoObGlmZWN5Y2xlX2RhdGUYEyABKAkSGQoRY29tcGF0aWJpbGl0eV91cmwYFCABKAkSGgoSY29tcGF0aWJpbGl0eV9kYXRlGBUgASgJEhMKC290aGVyX3ZhbHVlGBYgASgJEhEKCW90aGVyX3VybBgXIAEoCRISCgpvdGhlcl9kYXRlGBggASgJEg4KBnNlbGxlchgZIAEoCRIOCgZhbW91bnQYGiABKAkSDwoHY291bnRyeRgbIAEoCRIQCghjdXJyZW5jeRgcIAEoCRINCgVzdG9jaxgdIAEoCRIQCghvYnNlcnZlZBgeIAEoCRIRCglvZmZlcl91cmwYHyABKAkSDgoGYnVuZGxlGCAgASgJIo0BCglFZGl0b3JpYWwSCgoCaWQYASABKAkSDwoHdmVyc2lvbhgCIAEoDRINCgVzdGF0ZRgDIAEoCRIjCgZib2FyZHMYBCADKAsyEy5lZGdlYXRsYXMudjEuQm9hcmQSDgoGaXNzdWVzGAUgAygJEg8KB3JlbGVhc2UYBiABKAkSDgoGam9iX2lkGAcgASgJImkKBUV2ZW50Eg0KBWFjdG9yGAEgASgJEhAKCG9jY3VycmVkGAIgASgJEg4KBmFjdGlvbhgDIAEoCRIOCgZ0YXJnZXQYBCABKAkSDgoGcmVhc29uGAUgASgJEg8KB2NoYW5nZXMYBiABKAkibAoMRHJhZnRSZXF1ZXN0EiIKBWJvYXJkGAEgASgLMhMuZWRnZWF0bGFzLnYxLkJvYXJkEgoKAmlkGAIgASgJEg8KB3ZlcnNpb24YAyABKA0SDgoGcmVhc29uGAQgASgJEgsKA2tleRgFIAEoCSI2Cg1EcmFmdFJlc3BvbnNlEiUKBGVkaXQYASABKAsyFy5lZGdlYXRsYXMudjEuRWRpdG9yaWFsIiMKFFByZXZpZXdJbXBvcnRSZXF1ZXN0EgsKA2NzdhgBIAEoCSI+ChVQcmV2aWV3SW1wb3J0UmVzcG9uc2USJQoEZWRpdBgBIAEoCzIXLmVkZ2VhdGxhcy52MS5FZGl0b3JpYWwiUAoUQ29uZmlybUltcG9ydFJlcXVlc3QSCgoCaWQYASABKAkSDwoHdmVyc2lvbhgCIAEoDRIOCgZyZWFzb24YAyABKAkSCwoDa2V5GAQgASgJIj4KFUNvbmZpcm1JbXBvcnRSZXNwb25zZRIlCgRlZGl0GAEgASgLMhcuZWRnZWF0bGFzLnYxLkVkaXRvcmlhbCI8Cg1SZXZpZXdSZXF1ZXN0EgoKAmlkGAEgASgJEg8KB3ZlcnNpb24YAiABKA0SDgoGcmVhc29uGAMgASgJIjcKDlJldmlld1Jlc3BvbnNlEiUKBGVkaXQYASABKAsyFy5lZGdlYXRsYXMudjEuRWRpdG9yaWFsIj0KDlB1Ymxpc2hSZXF1ZXN0EgoKAmlkGAEgASgJEg8KB3ZlcnNpb24YAiABKA0SDgoGcmVhc29uGAMgASgJIjgKD1B1Ymxpc2hSZXNwb25zZRIlCgRlZGl0GAEgASgLMhcuZWRnZWF0bGFzLnYxLkVkaXRvcmlhbCI9Cg5BcmNoaXZlUmVxdWVzdBIKCgJpZBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgNEg4KBnJlYXNvbhgDIAEoCSI4Cg9BcmNoaXZlUmVzcG9uc2USJQoEZWRpdBgBIAEoCzIXLmVkZ2VhdGxhcy52MS5FZGl0b3JpYWwiKwoMQXVkaXRSZXF1ZXN0EgoKAmlkGAEgASgJEg8KB3ZlcnNpb24YAiABKA0itQEKDUF1ZGl0UmVzcG9uc2USJQoEZWRpdBgBIAEoCzIXLmVkZ2VhdGxhcy52MS5FZGl0b3JpYWwSIwoGZXZlbnRzGAIgAygLMhMuZWRnZWF0bGFzLnYxLkV2ZW50EigKB2hpc3RvcnkYAyADKAsyFy5lZGdlYXRsYXMudjEuRWRpdG9yaWFsEi4KCGFjY291bnRzGAQgAygLMhwuZWRnZWF0bGFzLnYxLk1hbmFnZWRBY2NvdW50IlIKD1JlbGVhc2VkUmVxdWVzdBIPCgdjb3VudHJ5GAEgASgJEhAKCGN1cnJlbmN5GAIgASgJEg4KBmJ1bmRsZRgDIAEoCRIMCgRwYWdlGAQgASgNIp8BCg1SZWxlYXNlZEJvYXJkEiIKBWJvYXJkGAEgASgLMhMuZWRnZWF0bGFzLnYxLkJvYXJkEgoKAmlkGAIgASgJEhAKCHJldmlzaW9uGAMgASgJEhQKDG1ldHJpY19zdGF0ZRgEIAEoCRINCgVzdGFsZRgFIAEoCBIWCg5lbGlnaWJsZV9vZmZlchgGIAEoCBIPCgd2ZXJzaW9uGAcgASgNIl4KEFJlbGVhc2VkUmVzcG9uc2USDwoHcmVsZWFzZRgBIAEoCRIqCgVpdGVtcxgCIAMoCzIbLmVkZ2VhdGxhcy52MS5SZWxlYXNlZEJvYXJkEg0KBXRvdGFsGAMgASgNIloKDk1hbmFnZWRBY2NvdW50EgoKAmlkGAEgASgJEg0KBWVtYWlsGAIgASgJEgwKBHJvbGUYAyABKAkSDgoGYWN0aXZlGAQgASgIEg8KB3ZlcnNpb24YBSABKA0ykAEKDUhlYWx0aFNlcnZpY2USPQoETGl2ZRIZLmVkZ2VhdGxhcy52MS5MaXZlUmVxdWVzdBoaLmVkZ2VhdGxhcy52MS5MaXZlUmVzcG9uc2USQAoFUmVhZHkSGi5lZGdlYXRsYXMudjEuUmVhZHlSZXF1ZXN0GhsuZWRnZWF0bGFzLnYxLlJlYWR5UmVzcG9uc2UyWwoRQ29tcGFyaXNvblNlcnZpY2USRgoHQ29tcGFyZRIcLmVkZ2VhdGxhcy52MS5Db21wYXJlUmVxdWVzdBodLmVkZ2VhdGxhcy52MS5Db21wYXJlUmVzcG9uc2UyugEKEENhdGFsb2d1ZVNlcnZpY2USTwoKR2V0VmFyaWFudBIfLmVkZ2VhdGxhcy52MS5HZXRWYXJpYW50UmVxdWVzdBogLmVkZ2VhdGxhcy52MS5HZXRWYXJpYW50UmVzcG9uc2USVQoMTGlzdFZhcmlhbnRzEiEuZWRnZWF0bGFzLnYxLkxpc3RWYXJpYW50c1JlcXVlc3QaIi5lZGdlYXRsYXMudjEuTGlzdFZhcmlhbnRzUmVzcG9uc2UyUQoQV29ya3NwYWNlU2VydmljZRI9CgRTYXZlEhkuZWRnZWF0bGFzLnYxLlNhdmVSZXF1ZXN0GhouZWRnZWF0bGFzLnYxLlNhdmVSZXNwb25zZTLQBgoPSWRlbnRpdHlTZXJ2aWNlElIKC0N1cnJlbnRVc2VyEiAuZWRnZWF0bGFzLnYxLkN1cnJlbnRVc2VyUmVxdWVzdBohLmVkZ2VhdGxhcy52MS5DdXJyZW50VXNlclJlc3BvbnNlEkkKCFJlZ2lzdGVyEh0uZWRnZWF0bGFzLnYxLlJlZ2lzdGVyUmVxdWVzdBoeLmVkZ2VhdGxhcy52MS5SZWdpc3RlclJlc3BvbnNlEkMKBlZlcmlmeRIbLmVkZ2VhdGxhcy52MS5WZXJpZnlSZXF1ZXN0GhwuZWRnZWF0bGFzLnYxLlZlcmlmeVJlc3BvbnNlEkMKBlNpZ25JbhIbLmVkZ2VhdGxhcy52MS5TaWduSW5SZXF1ZXN0GhwuZWRnZWF0bGFzLnYxLlNpZ25JblJlc3BvbnNlEkYKB1NpZ25PdXQSHC5lZGdlYXRsYXMudjEuU2lnbk91dFJlcXVlc3QaHS5lZGdlYXRsYXMudjEuU2lnbk91dFJlc3BvbnNlElUKDFJlcXVlc3RSZXNldBIhLmVkZ2VhdGxhcy52MS5SZXF1ZXN0UmVzZXRSZXF1ZXN0GiIuZWRnZWF0bGFzLnYxLlJlcXVlc3RSZXNldFJlc3BvbnNlElgKDUNvbXBsZXRlUmVzZXQSIi5lZGdlYXRsYXMudjEuQ29tcGxldGVSZXNldFJlcXVlc3QaIy5lZGdlYXRsYXMudjEuQ29tcGxldGVSZXNldFJlc3BvbnNlElsKDlVwZGF0ZVNldHRpbmdzEiMuZWRnZWF0bGFzLnYxLlVwZGF0ZVNldHRpbmdzUmVxdWVzdBokLmVkZ2VhdGxhcy52MS5VcGRhdGVTZXR0aW5nc1Jlc3BvbnNlElsKDlJldm9rZVNlc3Npb25zEiMuZWRnZWF0bGFzLnYxLlJldm9rZVNlc3Npb25zUmVxdWVzdBokLmVkZ2VhdGxhcy52MS5SZXZva2VTZXNzaW9uc1Jlc3BvbnNlEmEKEFNldEFjY291bnRTdGF0dXMSJS5lZGdlYXRsYXMudjEuU2V0QWNjb3VudFN0YXR1c1JlcXVlc3QaJi5lZGdlYXRsYXMudjEuU2V0QWNjb3VudFN0YXR1c1Jlc3BvbnNlMu8EChVBZG1pbmlzdHJhdGlvblNlcnZpY2USQAoFRHJhZnQSGi5lZGdlYXRsYXMudjEuRHJhZnRSZXF1ZXN0GhsuZWRnZWF0bGFzLnYxLkRyYWZ0UmVzcG9uc2USWAoNUHJldmlld0ltcG9ydBIiLmVkZ2VhdGxhcy52MS5QcmV2aWV3SW1wb3J0UmVxdWVzdBojLmVkZ2VhdGxhcy52MS5QcmV2aWV3SW1wb3J0UmVzcG9uc2USWAoNQ29uZmlybUltcG9ydBIiLmVkZ2VhdGxhcy52MS5Db25maXJtSW1wb3J0UmVxdWVzdBojLmVkZ2VhdGxhcy52MS5Db25maXJtSW1wb3J0UmVzcG9uc2USQwoGUmV2aWV3EhsuZWRnZWF0bGFzLnYxLlJldmlld1JlcXVlc3QaHC5lZGdlYXRsYXMudjEuUmV2aWV3UmVzcG9uc2USRgoHUHVibGlzaBIcLmVkZ2VhdGxhcy52MS5QdWJsaXNoUmVxdWVzdBodLmVkZ2VhdGxhcy52MS5QdWJsaXNoUmVzcG9uc2USRgoHQXJjaGl2ZRIcLmVkZ2VhdGxhcy52MS5BcmNoaXZlUmVxdWVzdBodLmVkZ2VhdGxhcy52MS5BcmNoaXZlUmVzcG9uc2USQAoFQXVkaXQSGi5lZGdlYXRsYXMudjEuQXVkaXRSZXF1ZXN0GhsuZWRnZWF0bGFzLnYxLkF1ZGl0UmVzcG9uc2USSQoIUmVsZWFzZWQSHS5lZGdlYXRsYXMudjEuUmVsZWFzZWRSZXF1ZXN0Gh4uZWRnZWF0bGFzLnYxLlJlbGVhc2VkUmVzcG9uc2VCXVpbZ2l0aHViLmNvbS9Bcmp1bnJhamFuMzc1OS9FZGdlQXRsYXMvYXBwcy9zZXJ2ZXIvaW50ZXJuYWwvZ2VuZXJhdGVkL2VkZ2VhdGxhcy92MTtlZGdlYXRsYXN2MWIGcHJvdG8z", [file_buf_validate_validate, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message edgeatlas.v1.LiveRequest
@@ -174,6 +174,41 @@ export type Product = Message<"edgeatlas.v1.Product"> & {
    * @generated from field: edgeatlas.v1.Money price = 5;
    */
   price?: Money | undefined;
+
+  /**
+   * @generated from field: edgeatlas.v1.Board board = 6;
+   */
+  board?: Board | undefined;
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.Mode modes = 7;
+   */
+  modes: Mode[];
+
+  /**
+   * @generated from field: repeated string interfaces = 8;
+   */
+  interfaces: string[];
+
+  /**
+   * @generated from field: repeated string software = 9;
+   */
+  software: string[];
+
+  /**
+   * @generated from field: repeated string dependencies = 10;
+   */
+  dependencies: string[];
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.Reference sources = 11;
+   */
+  sources: Reference[];
+
+  /**
+   * @generated from field: string metric_state = 12;
+   */
+  metricState: string;
 };
 
 /**
@@ -182,6 +217,260 @@ export type Product = Message<"edgeatlas.v1.Product"> & {
  */
 export const ProductSchema: GenMessage<Product> = /*@__PURE__*/
   messageDesc(file_edgeatlas_v1_foundation, 7);
+
+/**
+ * @generated from message edgeatlas.v1.Reference
+ */
+export type Reference = Message<"edgeatlas.v1.Reference"> & {
+  /**
+   * @generated from field: string url = 1;
+   */
+  url: string;
+
+  /**
+   * @generated from field: string title = 2;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string date = 3;
+   */
+  date: string;
+
+  /**
+   * @generated from field: string path = 4;
+   */
+  path: string;
+};
+
+/**
+ * Describes the message edgeatlas.v1.Reference.
+ * Use `create(ReferenceSchema)` to create a new message.
+ */
+export const ReferenceSchema: GenMessage<Reference> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 8);
+
+/**
+ * @generated from message edgeatlas.v1.Mode
+ */
+export type Mode = Message<"edgeatlas.v1.Mode"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string firmware = 3;
+   */
+  firmware: string;
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.Reading readings = 4;
+   */
+  readings: Reading[];
+};
+
+/**
+ * Describes the message edgeatlas.v1.Mode.
+ * Use `create(ModeSchema)` to create a new message.
+ */
+export const ModeSchema: GenMessage<Mode> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 9);
+
+/**
+ * @generated from message edgeatlas.v1.Reading
+ */
+export type Reading = Message<"edgeatlas.v1.Reading"> & {
+  /**
+   * @generated from field: string value = 1;
+   */
+  value: string;
+
+  /**
+   * @generated from field: string unit = 2;
+   */
+  unit: string;
+
+  /**
+   * @generated from field: string scope = 3;
+   */
+  scope: string;
+
+  /**
+   * @generated from field: string statistic = 4;
+   */
+  statistic: string;
+
+  /**
+   * @generated from field: string basis = 5;
+   */
+  basis: string;
+
+  /**
+   * @generated from field: string precision = 6;
+   */
+  precision: string;
+
+  /**
+   * @generated from field: string sparsity = 7;
+   */
+  sparsity: string;
+
+  /**
+   * @generated from field: string method = 8;
+   */
+  method: string;
+
+  /**
+   * @generated from field: string workload = 9;
+   */
+  workload: string;
+
+  /**
+   * @generated from field: string state = 10;
+   */
+  state: string;
+};
+
+/**
+ * Describes the message edgeatlas.v1.Reading.
+ * Use `create(ReadingSchema)` to create a new message.
+ */
+export const ReadingSchema: GenMessage<Reading> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 10);
+
+/**
+ * @generated from message edgeatlas.v1.Selection
+ */
+export type Selection = Message<"edgeatlas.v1.Selection"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: optional string profile_id = 2;
+   */
+  profileId?: string | undefined;
+};
+
+/**
+ * Describes the message edgeatlas.v1.Selection.
+ * Use `create(SelectionSchema)` to create a new message.
+ */
+export const SelectionSchema: GenMessage<Selection> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 11);
+
+/**
+ * @generated from message edgeatlas.v1.CompareRequest
+ */
+export type CompareRequest = Message<"edgeatlas.v1.CompareRequest"> & {
+  /**
+   * @generated from field: repeated edgeatlas.v1.Selection selections = 1;
+   */
+  selections: Selection[];
+
+  /**
+   * @generated from field: string release_id = 2;
+   */
+  releaseId: string;
+
+  /**
+   * @generated from field: string country = 3;
+   */
+  country: string;
+
+  /**
+   * @generated from field: string currency = 4;
+   */
+  currency: string;
+
+  /**
+   * @generated from field: string bundle = 5;
+   */
+  bundle: string;
+};
+
+/**
+ * Describes the message edgeatlas.v1.CompareRequest.
+ * Use `create(CompareRequestSchema)` to create a new message.
+ */
+export const CompareRequestSchema: GenMessage<CompareRequest> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 12);
+
+/**
+ * @generated from message edgeatlas.v1.CompareResponse
+ */
+export type CompareResponse = Message<"edgeatlas.v1.CompareResponse"> & {
+  /**
+   * @generated from field: string release_id = 1;
+   */
+  releaseId: string;
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.Product products = 2;
+   */
+  products: Product[];
+
+  /**
+   * @generated from field: repeated string profiles = 3;
+   */
+  profiles: string[];
+
+  /**
+   * @generated from field: repeated string efficiencies = 4;
+   */
+  efficiencies: string[];
+
+  /**
+   * @generated from field: repeated string costs = 5;
+   */
+  costs: string[];
+
+  /**
+   * @generated from field: string omission = 6;
+   */
+  omission: string;
+
+  /**
+   * @generated from field: string cost_omission = 7;
+   */
+  costOmission: string;
+};
+
+/**
+ * Describes the message edgeatlas.v1.CompareResponse.
+ * Use `create(CompareResponseSchema)` to create a new message.
+ */
+export const CompareResponseSchema: GenMessage<CompareResponse> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 13);
+
+/**
+ * @generated from message edgeatlas.v1.Facet
+ */
+export type Facet = Message<"edgeatlas.v1.Facet"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * @generated from field: uint32 count = 2;
+   */
+  count: number;
+};
+
+/**
+ * Describes the message edgeatlas.v1.Facet.
+ * Use `create(FacetSchema)` to create a new message.
+ */
+export const FacetSchema: GenMessage<Facet> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 14);
 
 /**
  * @generated from message edgeatlas.v1.Page
@@ -203,7 +492,7 @@ export type Page = Message<"edgeatlas.v1.Page"> & {
  * Use `create(PageSchema)` to create a new message.
  */
 export const PageSchema: GenMessage<Page> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 8);
+  messageDesc(file_edgeatlas_v1_foundation, 15);
 
 /**
  * @generated from message edgeatlas.v1.GetVariantRequest
@@ -225,7 +514,7 @@ export type GetVariantRequest = Message<"edgeatlas.v1.GetVariantRequest"> & {
  * Use `create(GetVariantRequestSchema)` to create a new message.
  */
 export const GetVariantRequestSchema: GenMessage<GetVariantRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 9);
+  messageDesc(file_edgeatlas_v1_foundation, 16);
 
 /**
  * @generated from message edgeatlas.v1.GetVariantResponse
@@ -247,7 +536,7 @@ export type GetVariantResponse = Message<"edgeatlas.v1.GetVariantResponse"> & {
  * Use `create(GetVariantResponseSchema)` to create a new message.
  */
 export const GetVariantResponseSchema: GenMessage<GetVariantResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 10);
+  messageDesc(file_edgeatlas_v1_foundation, 17);
 
 /**
  * @generated from message edgeatlas.v1.ListVariantsRequest
@@ -272,6 +561,76 @@ export type ListVariantsRequest = Message<"edgeatlas.v1.ListVariantsRequest"> & 
    * @generated from field: optional string release_id = 4;
    */
   releaseId?: string | undefined;
+
+  /**
+   * @generated from field: string query = 5;
+   */
+  query: string;
+
+  /**
+   * @generated from field: repeated string makers = 6;
+   */
+  makers: string[];
+
+  /**
+   * @generated from field: repeated string classes = 7;
+   */
+  classes: string[];
+
+  /**
+   * @generated from field: repeated string interfaces = 8;
+   */
+  interfaces: string[];
+
+  /**
+   * @generated from field: repeated string software = 9;
+   */
+  software: string[];
+
+  /**
+   * @generated from field: string budget = 10;
+   */
+  budget: string;
+
+  /**
+   * @generated from field: string minimum_fps = 11;
+   */
+  minimumFps: string;
+
+  /**
+   * @generated from field: string maximum_watts = 12;
+   */
+  maximumWatts: string;
+
+  /**
+   * @generated from field: string sort = 13;
+   */
+  sort: string;
+
+  /**
+   * @generated from field: bool standalone = 14;
+   */
+  standalone: boolean;
+
+  /**
+   * @generated from field: string country = 15;
+   */
+  country: string;
+
+  /**
+   * @generated from field: string currency = 16;
+   */
+  currency: string;
+
+  /**
+   * @generated from field: string bundle = 17;
+   */
+  bundle: string;
+
+  /**
+   * @generated from field: optional string variant_id = 18;
+   */
+  variantId?: string | undefined;
 };
 
 /**
@@ -279,7 +638,7 @@ export type ListVariantsRequest = Message<"edgeatlas.v1.ListVariantsRequest"> & 
  * Use `create(ListVariantsRequestSchema)` to create a new message.
  */
 export const ListVariantsRequestSchema: GenMessage<ListVariantsRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 11);
+  messageDesc(file_edgeatlas_v1_foundation, 18);
 
 /**
  * @generated from message edgeatlas.v1.ListVariantsResponse
@@ -296,6 +655,16 @@ export type ListVariantsResponse = Message<"edgeatlas.v1.ListVariantsResponse"> 
   total: number;
 
   /**
+   * @generated from field: repeated edgeatlas.v1.Facet makers = 4;
+   */
+  makers: Facet[];
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.Facet classes = 5;
+   */
+  classes: Facet[];
+
+  /**
    * @generated from field: string release_id = 3;
    */
   releaseId: string;
@@ -306,7 +675,7 @@ export type ListVariantsResponse = Message<"edgeatlas.v1.ListVariantsResponse"> 
  * Use `create(ListVariantsResponseSchema)` to create a new message.
  */
 export const ListVariantsResponseSchema: GenMessage<ListVariantsResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 12);
+  messageDesc(file_edgeatlas_v1_foundation, 19);
 
 /**
  * @generated from message edgeatlas.v1.SaveRequest
@@ -348,7 +717,7 @@ export type SaveRequest = Message<"edgeatlas.v1.SaveRequest"> & {
  * Use `create(SaveRequestSchema)` to create a new message.
  */
 export const SaveRequestSchema: GenMessage<SaveRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 13);
+  messageDesc(file_edgeatlas_v1_foundation, 20);
 
 /**
  * @generated from message edgeatlas.v1.SaveResponse
@@ -370,7 +739,7 @@ export type SaveResponse = Message<"edgeatlas.v1.SaveResponse"> & {
  * Use `create(SaveResponseSchema)` to create a new message.
  */
 export const SaveResponseSchema: GenMessage<SaveResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 14);
+  messageDesc(file_edgeatlas_v1_foundation, 21);
 
 /**
  * @generated from message edgeatlas.v1.SafeUser
@@ -412,7 +781,7 @@ export type SafeUser = Message<"edgeatlas.v1.SafeUser"> & {
  * Use `create(SafeUserSchema)` to create a new message.
  */
 export const SafeUserSchema: GenMessage<SafeUser> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 15);
+  messageDesc(file_edgeatlas_v1_foundation, 22);
 
 /**
  * @generated from message edgeatlas.v1.CurrentUserRequest
@@ -425,7 +794,7 @@ export type CurrentUserRequest = Message<"edgeatlas.v1.CurrentUserRequest"> & {
  * Use `create(CurrentUserRequestSchema)` to create a new message.
  */
 export const CurrentUserRequestSchema: GenMessage<CurrentUserRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 16);
+  messageDesc(file_edgeatlas_v1_foundation, 23);
 
 /**
  * @generated from message edgeatlas.v1.CurrentUserResponse
@@ -447,7 +816,7 @@ export type CurrentUserResponse = Message<"edgeatlas.v1.CurrentUserResponse"> & 
  * Use `create(CurrentUserResponseSchema)` to create a new message.
  */
 export const CurrentUserResponseSchema: GenMessage<CurrentUserResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 17);
+  messageDesc(file_edgeatlas_v1_foundation, 24);
 
 /**
  * @generated from message edgeatlas.v1.RegisterRequest
@@ -469,7 +838,7 @@ export type RegisterRequest = Message<"edgeatlas.v1.RegisterRequest"> & {
  * Use `create(RegisterRequestSchema)` to create a new message.
  */
 export const RegisterRequestSchema: GenMessage<RegisterRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 18);
+  messageDesc(file_edgeatlas_v1_foundation, 25);
 
 /**
  * @generated from message edgeatlas.v1.RegisterResponse
@@ -486,7 +855,7 @@ export type RegisterResponse = Message<"edgeatlas.v1.RegisterResponse"> & {
  * Use `create(RegisterResponseSchema)` to create a new message.
  */
 export const RegisterResponseSchema: GenMessage<RegisterResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 19);
+  messageDesc(file_edgeatlas_v1_foundation, 26);
 
 /**
  * @generated from message edgeatlas.v1.VerifyRequest
@@ -503,7 +872,7 @@ export type VerifyRequest = Message<"edgeatlas.v1.VerifyRequest"> & {
  * Use `create(VerifyRequestSchema)` to create a new message.
  */
 export const VerifyRequestSchema: GenMessage<VerifyRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 20);
+  messageDesc(file_edgeatlas_v1_foundation, 27);
 
 /**
  * @generated from message edgeatlas.v1.VerifyResponse
@@ -520,7 +889,7 @@ export type VerifyResponse = Message<"edgeatlas.v1.VerifyResponse"> & {
  * Use `create(VerifyResponseSchema)` to create a new message.
  */
 export const VerifyResponseSchema: GenMessage<VerifyResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 21);
+  messageDesc(file_edgeatlas_v1_foundation, 28);
 
 /**
  * @generated from message edgeatlas.v1.SignInRequest
@@ -542,7 +911,7 @@ export type SignInRequest = Message<"edgeatlas.v1.SignInRequest"> & {
  * Use `create(SignInRequestSchema)` to create a new message.
  */
 export const SignInRequestSchema: GenMessage<SignInRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 22);
+  messageDesc(file_edgeatlas_v1_foundation, 29);
 
 /**
  * @generated from message edgeatlas.v1.SignInResponse
@@ -564,7 +933,7 @@ export type SignInResponse = Message<"edgeatlas.v1.SignInResponse"> & {
  * Use `create(SignInResponseSchema)` to create a new message.
  */
 export const SignInResponseSchema: GenMessage<SignInResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 23);
+  messageDesc(file_edgeatlas_v1_foundation, 30);
 
 /**
  * @generated from message edgeatlas.v1.SignOutRequest
@@ -577,7 +946,7 @@ export type SignOutRequest = Message<"edgeatlas.v1.SignOutRequest"> & {
  * Use `create(SignOutRequestSchema)` to create a new message.
  */
 export const SignOutRequestSchema: GenMessage<SignOutRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 24);
+  messageDesc(file_edgeatlas_v1_foundation, 31);
 
 /**
  * @generated from message edgeatlas.v1.SignOutResponse
@@ -594,7 +963,7 @@ export type SignOutResponse = Message<"edgeatlas.v1.SignOutResponse"> & {
  * Use `create(SignOutResponseSchema)` to create a new message.
  */
 export const SignOutResponseSchema: GenMessage<SignOutResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 25);
+  messageDesc(file_edgeatlas_v1_foundation, 32);
 
 /**
  * @generated from message edgeatlas.v1.RequestResetRequest
@@ -611,7 +980,7 @@ export type RequestResetRequest = Message<"edgeatlas.v1.RequestResetRequest"> & 
  * Use `create(RequestResetRequestSchema)` to create a new message.
  */
 export const RequestResetRequestSchema: GenMessage<RequestResetRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 26);
+  messageDesc(file_edgeatlas_v1_foundation, 33);
 
 /**
  * @generated from message edgeatlas.v1.RequestResetResponse
@@ -628,7 +997,7 @@ export type RequestResetResponse = Message<"edgeatlas.v1.RequestResetResponse"> 
  * Use `create(RequestResetResponseSchema)` to create a new message.
  */
 export const RequestResetResponseSchema: GenMessage<RequestResetResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 27);
+  messageDesc(file_edgeatlas_v1_foundation, 34);
 
 /**
  * @generated from message edgeatlas.v1.CompleteResetRequest
@@ -650,7 +1019,7 @@ export type CompleteResetRequest = Message<"edgeatlas.v1.CompleteResetRequest"> 
  * Use `create(CompleteResetRequestSchema)` to create a new message.
  */
 export const CompleteResetRequestSchema: GenMessage<CompleteResetRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 28);
+  messageDesc(file_edgeatlas_v1_foundation, 35);
 
 /**
  * @generated from message edgeatlas.v1.CompleteResetResponse
@@ -667,7 +1036,7 @@ export type CompleteResetResponse = Message<"edgeatlas.v1.CompleteResetResponse"
  * Use `create(CompleteResetResponseSchema)` to create a new message.
  */
 export const CompleteResetResponseSchema: GenMessage<CompleteResetResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 29);
+  messageDesc(file_edgeatlas_v1_foundation, 36);
 
 /**
  * @generated from message edgeatlas.v1.UpdateSettingsRequest
@@ -694,7 +1063,7 @@ export type UpdateSettingsRequest = Message<"edgeatlas.v1.UpdateSettingsRequest"
  * Use `create(UpdateSettingsRequestSchema)` to create a new message.
  */
 export const UpdateSettingsRequestSchema: GenMessage<UpdateSettingsRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 30);
+  messageDesc(file_edgeatlas_v1_foundation, 37);
 
 /**
  * @generated from message edgeatlas.v1.UpdateSettingsResponse
@@ -716,7 +1085,7 @@ export type UpdateSettingsResponse = Message<"edgeatlas.v1.UpdateSettingsRespons
  * Use `create(UpdateSettingsResponseSchema)` to create a new message.
  */
 export const UpdateSettingsResponseSchema: GenMessage<UpdateSettingsResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 31);
+  messageDesc(file_edgeatlas_v1_foundation, 38);
 
 /**
  * @generated from message edgeatlas.v1.RevokeSessionsRequest
@@ -729,7 +1098,7 @@ export type RevokeSessionsRequest = Message<"edgeatlas.v1.RevokeSessionsRequest"
  * Use `create(RevokeSessionsRequestSchema)` to create a new message.
  */
 export const RevokeSessionsRequestSchema: GenMessage<RevokeSessionsRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 32);
+  messageDesc(file_edgeatlas_v1_foundation, 39);
 
 /**
  * @generated from message edgeatlas.v1.RevokeSessionsResponse
@@ -746,7 +1115,7 @@ export type RevokeSessionsResponse = Message<"edgeatlas.v1.RevokeSessionsRespons
  * Use `create(RevokeSessionsResponseSchema)` to create a new message.
  */
 export const RevokeSessionsResponseSchema: GenMessage<RevokeSessionsResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 33);
+  messageDesc(file_edgeatlas_v1_foundation, 40);
 
 /**
  * @generated from message edgeatlas.v1.SetAccountStatusRequest
@@ -783,7 +1152,7 @@ export type SetAccountStatusRequest = Message<"edgeatlas.v1.SetAccountStatusRequ
  * Use `create(SetAccountStatusRequestSchema)` to create a new message.
  */
 export const SetAccountStatusRequestSchema: GenMessage<SetAccountStatusRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 34);
+  messageDesc(file_edgeatlas_v1_foundation, 41);
 
 /**
  * @generated from message edgeatlas.v1.SetAccountStatusResponse
@@ -800,7 +1169,7 @@ export type SetAccountStatusResponse = Message<"edgeatlas.v1.SetAccountStatusRes
  * Use `create(SetAccountStatusResponseSchema)` to create a new message.
  */
 export const SetAccountStatusResponseSchema: GenMessage<SetAccountStatusResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 35);
+  messageDesc(file_edgeatlas_v1_foundation, 42);
 
 /**
  * @generated from message edgeatlas.v1.Board
@@ -972,7 +1341,7 @@ export type Board = Message<"edgeatlas.v1.Board"> & {
  * Use `create(BoardSchema)` to create a new message.
  */
 export const BoardSchema: GenMessage<Board> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 36);
+  messageDesc(file_edgeatlas_v1_foundation, 43);
 
 /**
  * @generated from message edgeatlas.v1.Editorial
@@ -1019,7 +1388,7 @@ export type Editorial = Message<"edgeatlas.v1.Editorial"> & {
  * Use `create(EditorialSchema)` to create a new message.
  */
 export const EditorialSchema: GenMessage<Editorial> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 37);
+  messageDesc(file_edgeatlas_v1_foundation, 44);
 
 /**
  * @generated from message edgeatlas.v1.Event
@@ -1061,7 +1430,7 @@ export type Event = Message<"edgeatlas.v1.Event"> & {
  * Use `create(EventSchema)` to create a new message.
  */
 export const EventSchema: GenMessage<Event> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 38);
+  messageDesc(file_edgeatlas_v1_foundation, 45);
 
 /**
  * @generated from message edgeatlas.v1.DraftRequest
@@ -1098,7 +1467,7 @@ export type DraftRequest = Message<"edgeatlas.v1.DraftRequest"> & {
  * Use `create(DraftRequestSchema)` to create a new message.
  */
 export const DraftRequestSchema: GenMessage<DraftRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 39);
+  messageDesc(file_edgeatlas_v1_foundation, 46);
 
 /**
  * @generated from message edgeatlas.v1.DraftResponse
@@ -1115,7 +1484,7 @@ export type DraftResponse = Message<"edgeatlas.v1.DraftResponse"> & {
  * Use `create(DraftResponseSchema)` to create a new message.
  */
 export const DraftResponseSchema: GenMessage<DraftResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 40);
+  messageDesc(file_edgeatlas_v1_foundation, 47);
 
 /**
  * @generated from message edgeatlas.v1.PreviewImportRequest
@@ -1132,7 +1501,7 @@ export type PreviewImportRequest = Message<"edgeatlas.v1.PreviewImportRequest"> 
  * Use `create(PreviewImportRequestSchema)` to create a new message.
  */
 export const PreviewImportRequestSchema: GenMessage<PreviewImportRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 41);
+  messageDesc(file_edgeatlas_v1_foundation, 48);
 
 /**
  * @generated from message edgeatlas.v1.PreviewImportResponse
@@ -1149,7 +1518,7 @@ export type PreviewImportResponse = Message<"edgeatlas.v1.PreviewImportResponse"
  * Use `create(PreviewImportResponseSchema)` to create a new message.
  */
 export const PreviewImportResponseSchema: GenMessage<PreviewImportResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 42);
+  messageDesc(file_edgeatlas_v1_foundation, 49);
 
 /**
  * @generated from message edgeatlas.v1.ConfirmImportRequest
@@ -1181,7 +1550,7 @@ export type ConfirmImportRequest = Message<"edgeatlas.v1.ConfirmImportRequest"> 
  * Use `create(ConfirmImportRequestSchema)` to create a new message.
  */
 export const ConfirmImportRequestSchema: GenMessage<ConfirmImportRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 43);
+  messageDesc(file_edgeatlas_v1_foundation, 50);
 
 /**
  * @generated from message edgeatlas.v1.ConfirmImportResponse
@@ -1198,7 +1567,7 @@ export type ConfirmImportResponse = Message<"edgeatlas.v1.ConfirmImportResponse"
  * Use `create(ConfirmImportResponseSchema)` to create a new message.
  */
 export const ConfirmImportResponseSchema: GenMessage<ConfirmImportResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 44);
+  messageDesc(file_edgeatlas_v1_foundation, 51);
 
 /**
  * @generated from message edgeatlas.v1.ReviewRequest
@@ -1225,7 +1594,7 @@ export type ReviewRequest = Message<"edgeatlas.v1.ReviewRequest"> & {
  * Use `create(ReviewRequestSchema)` to create a new message.
  */
 export const ReviewRequestSchema: GenMessage<ReviewRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 45);
+  messageDesc(file_edgeatlas_v1_foundation, 52);
 
 /**
  * @generated from message edgeatlas.v1.ReviewResponse
@@ -1242,7 +1611,7 @@ export type ReviewResponse = Message<"edgeatlas.v1.ReviewResponse"> & {
  * Use `create(ReviewResponseSchema)` to create a new message.
  */
 export const ReviewResponseSchema: GenMessage<ReviewResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 46);
+  messageDesc(file_edgeatlas_v1_foundation, 53);
 
 /**
  * @generated from message edgeatlas.v1.PublishRequest
@@ -1269,7 +1638,7 @@ export type PublishRequest = Message<"edgeatlas.v1.PublishRequest"> & {
  * Use `create(PublishRequestSchema)` to create a new message.
  */
 export const PublishRequestSchema: GenMessage<PublishRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 47);
+  messageDesc(file_edgeatlas_v1_foundation, 54);
 
 /**
  * @generated from message edgeatlas.v1.PublishResponse
@@ -1286,7 +1655,7 @@ export type PublishResponse = Message<"edgeatlas.v1.PublishResponse"> & {
  * Use `create(PublishResponseSchema)` to create a new message.
  */
 export const PublishResponseSchema: GenMessage<PublishResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 48);
+  messageDesc(file_edgeatlas_v1_foundation, 55);
 
 /**
  * @generated from message edgeatlas.v1.ArchiveRequest
@@ -1313,7 +1682,7 @@ export type ArchiveRequest = Message<"edgeatlas.v1.ArchiveRequest"> & {
  * Use `create(ArchiveRequestSchema)` to create a new message.
  */
 export const ArchiveRequestSchema: GenMessage<ArchiveRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 49);
+  messageDesc(file_edgeatlas_v1_foundation, 56);
 
 /**
  * @generated from message edgeatlas.v1.ArchiveResponse
@@ -1330,7 +1699,7 @@ export type ArchiveResponse = Message<"edgeatlas.v1.ArchiveResponse"> & {
  * Use `create(ArchiveResponseSchema)` to create a new message.
  */
 export const ArchiveResponseSchema: GenMessage<ArchiveResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 50);
+  messageDesc(file_edgeatlas_v1_foundation, 57);
 
 /**
  * @generated from message edgeatlas.v1.AuditRequest
@@ -1352,7 +1721,7 @@ export type AuditRequest = Message<"edgeatlas.v1.AuditRequest"> & {
  * Use `create(AuditRequestSchema)` to create a new message.
  */
 export const AuditRequestSchema: GenMessage<AuditRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 51);
+  messageDesc(file_edgeatlas_v1_foundation, 58);
 
 /**
  * @generated from message edgeatlas.v1.AuditResponse
@@ -1384,7 +1753,7 @@ export type AuditResponse = Message<"edgeatlas.v1.AuditResponse"> & {
  * Use `create(AuditResponseSchema)` to create a new message.
  */
 export const AuditResponseSchema: GenMessage<AuditResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 52);
+  messageDesc(file_edgeatlas_v1_foundation, 59);
 
 /**
  * @generated from message edgeatlas.v1.ReleasedRequest
@@ -1416,7 +1785,7 @@ export type ReleasedRequest = Message<"edgeatlas.v1.ReleasedRequest"> & {
  * Use `create(ReleasedRequestSchema)` to create a new message.
  */
 export const ReleasedRequestSchema: GenMessage<ReleasedRequest> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 53);
+  messageDesc(file_edgeatlas_v1_foundation, 60);
 
 /**
  * @generated from message edgeatlas.v1.ReleasedBoard
@@ -1463,7 +1832,7 @@ export type ReleasedBoard = Message<"edgeatlas.v1.ReleasedBoard"> & {
  * Use `create(ReleasedBoardSchema)` to create a new message.
  */
 export const ReleasedBoardSchema: GenMessage<ReleasedBoard> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 54);
+  messageDesc(file_edgeatlas_v1_foundation, 61);
 
 /**
  * @generated from message edgeatlas.v1.ReleasedResponse
@@ -1490,7 +1859,7 @@ export type ReleasedResponse = Message<"edgeatlas.v1.ReleasedResponse"> & {
  * Use `create(ReleasedResponseSchema)` to create a new message.
  */
 export const ReleasedResponseSchema: GenMessage<ReleasedResponse> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 55);
+  messageDesc(file_edgeatlas_v1_foundation, 62);
 
 /**
  * @generated from message edgeatlas.v1.ManagedAccount
@@ -1527,7 +1896,7 @@ export type ManagedAccount = Message<"edgeatlas.v1.ManagedAccount"> & {
  * Use `create(ManagedAccountSchema)` to create a new message.
  */
 export const ManagedAccountSchema: GenMessage<ManagedAccount> = /*@__PURE__*/
-  messageDesc(file_edgeatlas_v1_foundation, 56);
+  messageDesc(file_edgeatlas_v1_foundation, 63);
 
 /**
  * @generated from service edgeatlas.v1.HealthService
@@ -1553,6 +1922,21 @@ export const HealthService: GenService<{
   serviceDesc(file_edgeatlas_v1_foundation, 0);
 
 /**
+ * @generated from service edgeatlas.v1.ComparisonService
+ */
+export const ComparisonService: GenService<{
+  /**
+   * @generated from rpc edgeatlas.v1.ComparisonService.Compare
+   */
+  compare: {
+    methodKind: "unary";
+    input: typeof CompareRequestSchema;
+    output: typeof CompareResponseSchema;
+  },
+}> = /*@__PURE__*/
+  serviceDesc(file_edgeatlas_v1_foundation, 1);
+
+/**
  * @generated from service edgeatlas.v1.CatalogueService
  */
 export const CatalogueService: GenService<{
@@ -1573,7 +1957,7 @@ export const CatalogueService: GenService<{
     output: typeof ListVariantsResponseSchema;
   },
 }> = /*@__PURE__*/
-  serviceDesc(file_edgeatlas_v1_foundation, 1);
+  serviceDesc(file_edgeatlas_v1_foundation, 2);
 
 /**
  * @generated from service edgeatlas.v1.WorkspaceService
@@ -1588,7 +1972,7 @@ export const WorkspaceService: GenService<{
     output: typeof SaveResponseSchema;
   },
 }> = /*@__PURE__*/
-  serviceDesc(file_edgeatlas_v1_foundation, 2);
+  serviceDesc(file_edgeatlas_v1_foundation, 3);
 
 /**
  * @generated from service edgeatlas.v1.IdentityService
@@ -1675,7 +2059,7 @@ export const IdentityService: GenService<{
     output: typeof SetAccountStatusResponseSchema;
   },
 }> = /*@__PURE__*/
-  serviceDesc(file_edgeatlas_v1_foundation, 3);
+  serviceDesc(file_edgeatlas_v1_foundation, 4);
 
 /**
  * @generated from service edgeatlas.v1.AdministrationService
@@ -1746,5 +2130,5 @@ export const AdministrationService: GenService<{
     output: typeof ReleasedResponseSchema;
   },
 }> = /*@__PURE__*/
-  serviceDesc(file_edgeatlas_v1_foundation, 4);
+  serviceDesc(file_edgeatlas_v1_foundation, 5);
 

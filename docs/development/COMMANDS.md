@@ -22,6 +22,7 @@ Bash ships with the target Linux environments. Run bash scripts/edge followed by
 |p4|Run the isolated [browser gate](../design/P4.md) with seeded PostgreSQL, Caddy, Chromium and Firefox. Set P4_CAPTURE to an output directory for screenshots.|
 |p5|Run the [HTTPS identity gate](../api/P5.md) with synthetic accounts, a local mailbox and disposable PostgreSQL and Redis.|
 |p6|Run the [catalogue gate](../api/P6.md) with 32 source-backed editions followed by isolated synthetic test cases.|
+|p7|Run [discovery and comparison](../api/P7.md) on disposable releases with Chromium and Firefox.|
 
 Use bash scripts/tools for pinned CLI checks. P2 uses sqlc generate with sqlc.yaml and goose -dir database/migrations on an identified disposable target. P3 uses buf lint and buf generate with buf.gen.yaml, Go plugins from the plugins stage and ES plugin from web dependencies. Connect Web uses generated service descriptors. P5 adds IdentityService over HTTPS.
 

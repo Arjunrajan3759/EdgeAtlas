@@ -1,6 +1,7 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import "./style.css";
+  import { SvelteURLSearchParams } from "svelte/reactivity";
   import { onMount, setContext } from "svelte";
   import { page } from "$app/state";
   import { QueryClient, QueryClientProvider } from "@tanstack/svelte-query";
@@ -18,6 +19,15 @@
     },
   });
   const tray = setContext("tray", new Tray());
+  let selectionMarket = $derived.by(() => {
+    const query = new SvelteURLSearchParams(
+      ["country", "currency", "bundle"].flatMap((key) => {
+        const value = page.url.searchParams.get(key);
+        return value ? [[key, value] as [string, string]] : [];
+      }),
+    );
+    return query.size ? "&" + query : "";
+  });
   const nav = [
     ["/", "Home"],
     ["/explore", "Explore"],
@@ -25,8 +35,39 @@
     ["/account", "Account"],
   ] as const;
   let dialog: Dialog;
+  let replace: Dialog;
+  $effect(() => {
+    if (tray.pending) replace.open();
+  });
+  $effect(() => {
+    if (loaded) {
+      try {
+        if (tray.products.length)
+          sessionStorage.setItem("publicTray", JSON.stringify(tray.products));
+        else sessionStorage.removeItem("publicTray");
+      } catch {
+        /*optional*/
+      }
+    }
+  });
+  let loaded = $state(false);
   let dark = $state(false);
   onMount(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("publicTray") ?? "[]");
+      if (
+        Array.isArray(saved) &&
+        saved.length <= 4 &&
+        new Set(saved.map((x) => x.id)).size === saved.length &&
+        saved.every(
+          (x) => typeof x.model === "string" && /^[a-f0-9-]{36}$/.test(x.id),
+        )
+      )
+        tray.products = saved;
+    } catch {
+      /*optional*/
+    }
+    loaded = true;
     dark = document.documentElement.dataset.theme === "dark";
     const updates = new BroadcastChannel("catalogue");
     updates.onmessage = () => {
@@ -88,7 +129,8 @@
         {#if dark}<Sun />{:else}<Moon />{/if}
       </button>
       <button class="tray" onclick={() => dialog.open()}>
-        <GitCompare size={18} />Compare <span>{tray.selected.length}</span>
+        <GitCompare size={18} />Compare
+        <span>{tray.products.length || tray.selected.length}</span>
       </button>
     </div>
   </div>
@@ -97,6 +139,36 @@
   <main class="wrap" id="content" tabindex="-1">{@render children()}</main>
 </QueryClientProvider>
 <Dialog title="Comparison tray" bind:this={dialog}>
+  {#if tray.products.length}
+    {#each tray.products as product (product.id)}
+      <div class="row item">
+        <a
+          href={resolve(`/explore?id=${product.id}`)}
+          onclick={() => dialog.close()}
+        >
+          {product.model}
+        </a>
+        <button
+          aria-label={"Remove " + product.model}
+          onclick={() => tray.choose(product)}
+        >
+          Remove
+        </button>
+      </div>
+    {/each}
+    {#if tray.products.length >= 2}
+      <a
+        class="button primary"
+        href={resolve(
+          `/explore?compare=${tray.products.map((p) => p.id).join(",")}${selectionMarket}`,
+        )}
+        onclick={() => dialog.close()}
+      >
+        Compare selected
+      </a>
+    {:else}<p>Choose at least two published variants.</p>{/if}
+    <button onclick={() => (tray.products = [])}>Clear selection</button>
+  {/if}
   {#if tray.selected.length}
     <p>Preview selection &middot; Up to four models</p>
     {#each tray.selected as i (i)}
@@ -121,7 +193,7 @@
     >
       Clear all
     </button>
-  {:else}<p>Select a sample model to add it here.</p>
+  {:else if !tray.products.length}<p>Select two to four published variants.</p>
     <a
       class="button primary"
       href={resolve("/explore")}
@@ -129,5 +201,21 @@
     >
       Explore boards
     </a>{/if}
+</Dialog>
+<Dialog title="Replace a board" bind:this={replace}>
+  {#if tray.pending}<p>
+      Choose which selection to replace with {tray.pending.model}.
+    </p>
+    {#each tray.products as p, i (p.id)}
+      <button
+        onclick={() => {
+          if (tray.pending) tray.products[i] = tray.pending;
+          tray.pending = null;
+          replace.close();
+        }}
+      >
+        Replace {p.model}
+      </button>
+    {/each}{/if}
 </Dialog>
 <div class="toast" role="status">{tray.message}</div>

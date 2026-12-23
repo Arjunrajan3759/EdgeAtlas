@@ -51,7 +51,7 @@ for (const [width, height] of [
           path: process.env.P4_CAPTURE + "/" + width + "-" + theme + ".png",
           fullPage: true,
         });
-      await page.getByRole("link", { name: "Explore boards" }).click();
+      await page.getByRole("link", { name: "Explore samples" }).click();
       await expect(page.locator(".sample")).toHaveCount(5);
       await fit(page);
       await page.getByRole("button", { name: "Filters" }).click();
@@ -82,7 +82,7 @@ for (const [width, height] of [
     });
   }
 test("P4-T02 keyboard", async ({ page }) => {
-  await page.goto("/explore");
+  await page.goto("/samples");
   await expect(page.locator(".sample")).toHaveCount(5);
   const key = (key: string) => page.keyboard.press(key);
   const tabTo = async (target: ReturnType<Page["locator"]>) => {

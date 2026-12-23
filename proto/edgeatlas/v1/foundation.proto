@@ -43,6 +43,59 @@ message Product {
   string model = 3;
   repeated Capacity memory = 4;
   Money price = 5;
+  Board board = 6;
+  repeated Mode modes = 7;
+  repeated string interfaces = 8;
+  repeated string software = 9;
+  repeated string dependencies = 10;
+  repeated Reference sources = 11;
+  string metric_state = 12;
+}
+message Reference { string url = 1; string title = 2; string date = 3; string path = 4; }
+message Mode {
+ string id = 1;
+ string name = 2;
+ string firmware = 3;
+ repeated Reading readings = 4;
+}
+message Reading {
+ string value = 1;
+ string unit = 2;
+ string scope = 3;
+ string statistic = 4;
+ string basis = 5;
+ string precision = 6;
+ string sparsity = 7;
+ string method = 8;
+ string workload = 9;
+ string state = 10;
+}
+service ComparisonService {
+ rpc Compare(CompareRequest) returns (CompareResponse);
+}
+message Selection {
+ string id = 1 [(buf.validate.field).string.uuid = true];
+ optional string profile_id = 2 [(buf.validate.field).string.uuid = true];
+}
+message CompareRequest {
+ repeated Selection selections = 1 [(buf.validate.field).repeated = {min_items: 2, max_items: 4}];
+ string release_id = 2;
+ string country = 3;
+ string currency = 4;
+ string bundle = 5;
+}
+message CompareResponse {
+ string release_id = 1;
+ repeated Product products = 2;
+ repeated string profiles = 3;
+ repeated string efficiencies = 4;
+ repeated string costs = 5;
+ string omission = 6;
+ string cost_omission = 7;
+}
+message Facet {
+ string name = 1;
+ uint32 count = 2;
 }
 
 message Page {
@@ -70,10 +123,26 @@ message ListVariantsRequest {
   optional uint64 maximum_bytes = 2;
   Page page = 3;
   optional string release_id = 4;
+  string query = 5;
+  repeated string makers = 6;
+  repeated string classes = 7;
+  repeated string interfaces = 8;
+  repeated string software = 9;
+  string budget = 10;
+  string minimum_fps = 11;
+  string maximum_watts = 12;
+  string sort = 13;
+  bool standalone = 14;
+  string country = 15;
+  string currency = 16;
+  string bundle = 17;
+  optional string variant_id = 18 [(buf.validate.field).string.uuid = true];
 }
 message ListVariantsResponse {
   repeated Product products = 1;
   uint32 total = 2;
+  repeated Facet makers = 4;
+  repeated Facet classes = 5;
   string release_id = 3;
 }
 

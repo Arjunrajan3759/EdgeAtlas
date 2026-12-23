@@ -32,6 +32,7 @@ func Mount(r chi.Router, reader Reader, ready func(context.Context) bool, log *s
 	s := server{reader, ready}
 	opts := []connect.HandlerOption{connect.WithReadMaxBytes(64 << 10), connect.WithInterceptors(boundary(log))}
 	r.Mount(rpc.NewHealthServiceHandler(s, opts...))
+	r.Mount(rpc.NewComparisonServiceHandler(s, opts...))
 	r.Mount(rpc.NewCatalogueServiceHandler(s, opts...))
 	r.Mount(rpc.NewWorkspaceServiceHandler(s, opts...))
 }
@@ -96,13 +97,6 @@ func (s server) Ready(ctx context.Context, _ *connect.Request[v1.ReadyRequest]) 
 }
 func (server) Save(context.Context, *connect.Request[v1.SaveRequest]) (*connect.Response[v1.SaveResponse], error) {
 	return nil, failure(connect.CodeUnauthenticated)
-}
-func (server) ListVariants(_ context.Context, req *connect.Request[v1.ListVariantsRequest]) (*connect.Response[v1.ListVariantsResponse], error) {
-	m := req.Msg
-	if m.MinimumBytes != nil && m.MaximumBytes != nil && *m.MinimumBytes > *m.MaximumBytes {
-		return nil, failure(connect.CodeInvalidArgument)
-	}
-	return nil, failure(connect.CodeUnimplemented)
 }
 func (s server) GetVariant(ctx context.Context, req *connect.Request[v1.GetVariantRequest]) (*connect.Response[v1.GetVariantResponse], error) {
 	id, err := uuid.Parse(req.Msg.Id)

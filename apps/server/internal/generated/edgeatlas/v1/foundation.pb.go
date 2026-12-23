@@ -354,6 +354,13 @@ type Product struct {
 	Model         string                 `protobuf:"bytes,3,opt,name=model,proto3" json:"model,omitempty"`
 	Memory        []*Capacity            `protobuf:"bytes,4,rep,name=memory,proto3" json:"memory,omitempty"`
 	Price         *Money                 `protobuf:"bytes,5,opt,name=price,proto3" json:"price,omitempty"`
+	Board         *Board                 `protobuf:"bytes,6,opt,name=board,proto3" json:"board,omitempty"`
+	Modes         []*Mode                `protobuf:"bytes,7,rep,name=modes,proto3" json:"modes,omitempty"`
+	Interfaces    []string               `protobuf:"bytes,8,rep,name=interfaces,proto3" json:"interfaces,omitempty"`
+	Software      []string               `protobuf:"bytes,9,rep,name=software,proto3" json:"software,omitempty"`
+	Dependencies  []string               `protobuf:"bytes,10,rep,name=dependencies,proto3" json:"dependencies,omitempty"`
+	Sources       []*Reference           `protobuf:"bytes,11,rep,name=sources,proto3" json:"sources,omitempty"`
+	MetricState   string                 `protobuf:"bytes,12,opt,name=metric_state,json=metricState,proto3" json:"metric_state,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -423,6 +430,579 @@ func (x *Product) GetPrice() *Money {
 	return nil
 }
 
+func (x *Product) GetBoard() *Board {
+	if x != nil {
+		return x.Board
+	}
+	return nil
+}
+
+func (x *Product) GetModes() []*Mode {
+	if x != nil {
+		return x.Modes
+	}
+	return nil
+}
+
+func (x *Product) GetInterfaces() []string {
+	if x != nil {
+		return x.Interfaces
+	}
+	return nil
+}
+
+func (x *Product) GetSoftware() []string {
+	if x != nil {
+		return x.Software
+	}
+	return nil
+}
+
+func (x *Product) GetDependencies() []string {
+	if x != nil {
+		return x.Dependencies
+	}
+	return nil
+}
+
+func (x *Product) GetSources() []*Reference {
+	if x != nil {
+		return x.Sources
+	}
+	return nil
+}
+
+func (x *Product) GetMetricState() string {
+	if x != nil {
+		return x.MetricState
+	}
+	return ""
+}
+
+type Reference struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Url           string                 `protobuf:"bytes,1,opt,name=url,proto3" json:"url,omitempty"`
+	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Date          string                 `protobuf:"bytes,3,opt,name=date,proto3" json:"date,omitempty"`
+	Path          string                 `protobuf:"bytes,4,opt,name=path,proto3" json:"path,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Reference) Reset() {
+	*x = Reference{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Reference) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Reference) ProtoMessage() {}
+
+func (x *Reference) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Reference.ProtoReflect.Descriptor instead.
+func (*Reference) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *Reference) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *Reference) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *Reference) GetDate() string {
+	if x != nil {
+		return x.Date
+	}
+	return ""
+}
+
+func (x *Reference) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+type Mode struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Firmware      string                 `protobuf:"bytes,3,opt,name=firmware,proto3" json:"firmware,omitempty"`
+	Readings      []*Reading             `protobuf:"bytes,4,rep,name=readings,proto3" json:"readings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Mode) Reset() {
+	*x = Mode{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Mode) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Mode) ProtoMessage() {}
+
+func (x *Mode) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Mode.ProtoReflect.Descriptor instead.
+func (*Mode) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *Mode) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Mode) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Mode) GetFirmware() string {
+	if x != nil {
+		return x.Firmware
+	}
+	return ""
+}
+
+func (x *Mode) GetReadings() []*Reading {
+	if x != nil {
+		return x.Readings
+	}
+	return nil
+}
+
+type Reading struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Value         string                 `protobuf:"bytes,1,opt,name=value,proto3" json:"value,omitempty"`
+	Unit          string                 `protobuf:"bytes,2,opt,name=unit,proto3" json:"unit,omitempty"`
+	Scope         string                 `protobuf:"bytes,3,opt,name=scope,proto3" json:"scope,omitempty"`
+	Statistic     string                 `protobuf:"bytes,4,opt,name=statistic,proto3" json:"statistic,omitempty"`
+	Basis         string                 `protobuf:"bytes,5,opt,name=basis,proto3" json:"basis,omitempty"`
+	Precision     string                 `protobuf:"bytes,6,opt,name=precision,proto3" json:"precision,omitempty"`
+	Sparsity      string                 `protobuf:"bytes,7,opt,name=sparsity,proto3" json:"sparsity,omitempty"`
+	Method        string                 `protobuf:"bytes,8,opt,name=method,proto3" json:"method,omitempty"`
+	Workload      string                 `protobuf:"bytes,9,opt,name=workload,proto3" json:"workload,omitempty"`
+	State         string                 `protobuf:"bytes,10,opt,name=state,proto3" json:"state,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Reading) Reset() {
+	*x = Reading{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Reading) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Reading) ProtoMessage() {}
+
+func (x *Reading) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Reading.ProtoReflect.Descriptor instead.
+func (*Reading) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *Reading) GetValue() string {
+	if x != nil {
+		return x.Value
+	}
+	return ""
+}
+
+func (x *Reading) GetUnit() string {
+	if x != nil {
+		return x.Unit
+	}
+	return ""
+}
+
+func (x *Reading) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *Reading) GetStatistic() string {
+	if x != nil {
+		return x.Statistic
+	}
+	return ""
+}
+
+func (x *Reading) GetBasis() string {
+	if x != nil {
+		return x.Basis
+	}
+	return ""
+}
+
+func (x *Reading) GetPrecision() string {
+	if x != nil {
+		return x.Precision
+	}
+	return ""
+}
+
+func (x *Reading) GetSparsity() string {
+	if x != nil {
+		return x.Sparsity
+	}
+	return ""
+}
+
+func (x *Reading) GetMethod() string {
+	if x != nil {
+		return x.Method
+	}
+	return ""
+}
+
+func (x *Reading) GetWorkload() string {
+	if x != nil {
+		return x.Workload
+	}
+	return ""
+}
+
+func (x *Reading) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+type Selection struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ProfileId     *string                `protobuf:"bytes,2,opt,name=profile_id,json=profileId,proto3,oneof" json:"profile_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Selection) Reset() {
+	*x = Selection{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Selection) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Selection) ProtoMessage() {}
+
+func (x *Selection) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Selection.ProtoReflect.Descriptor instead.
+func (*Selection) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *Selection) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Selection) GetProfileId() string {
+	if x != nil && x.ProfileId != nil {
+		return *x.ProfileId
+	}
+	return ""
+}
+
+type CompareRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Selections    []*Selection           `protobuf:"bytes,1,rep,name=selections,proto3" json:"selections,omitempty"`
+	ReleaseId     string                 `protobuf:"bytes,2,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
+	Country       string                 `protobuf:"bytes,3,opt,name=country,proto3" json:"country,omitempty"`
+	Currency      string                 `protobuf:"bytes,4,opt,name=currency,proto3" json:"currency,omitempty"`
+	Bundle        string                 `protobuf:"bytes,5,opt,name=bundle,proto3" json:"bundle,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompareRequest) Reset() {
+	*x = CompareRequest{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompareRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompareRequest) ProtoMessage() {}
+
+func (x *CompareRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompareRequest.ProtoReflect.Descriptor instead.
+func (*CompareRequest) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *CompareRequest) GetSelections() []*Selection {
+	if x != nil {
+		return x.Selections
+	}
+	return nil
+}
+
+func (x *CompareRequest) GetReleaseId() string {
+	if x != nil {
+		return x.ReleaseId
+	}
+	return ""
+}
+
+func (x *CompareRequest) GetCountry() string {
+	if x != nil {
+		return x.Country
+	}
+	return ""
+}
+
+func (x *CompareRequest) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *CompareRequest) GetBundle() string {
+	if x != nil {
+		return x.Bundle
+	}
+	return ""
+}
+
+type CompareResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ReleaseId     string                 `protobuf:"bytes,1,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
+	Products      []*Product             `protobuf:"bytes,2,rep,name=products,proto3" json:"products,omitempty"`
+	Profiles      []string               `protobuf:"bytes,3,rep,name=profiles,proto3" json:"profiles,omitempty"`
+	Efficiencies  []string               `protobuf:"bytes,4,rep,name=efficiencies,proto3" json:"efficiencies,omitempty"`
+	Costs         []string               `protobuf:"bytes,5,rep,name=costs,proto3" json:"costs,omitempty"`
+	Omission      string                 `protobuf:"bytes,6,opt,name=omission,proto3" json:"omission,omitempty"`
+	CostOmission  string                 `protobuf:"bytes,7,opt,name=cost_omission,json=costOmission,proto3" json:"cost_omission,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompareResponse) Reset() {
+	*x = CompareResponse{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompareResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompareResponse) ProtoMessage() {}
+
+func (x *CompareResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompareResponse.ProtoReflect.Descriptor instead.
+func (*CompareResponse) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *CompareResponse) GetReleaseId() string {
+	if x != nil {
+		return x.ReleaseId
+	}
+	return ""
+}
+
+func (x *CompareResponse) GetProducts() []*Product {
+	if x != nil {
+		return x.Products
+	}
+	return nil
+}
+
+func (x *CompareResponse) GetProfiles() []string {
+	if x != nil {
+		return x.Profiles
+	}
+	return nil
+}
+
+func (x *CompareResponse) GetEfficiencies() []string {
+	if x != nil {
+		return x.Efficiencies
+	}
+	return nil
+}
+
+func (x *CompareResponse) GetCosts() []string {
+	if x != nil {
+		return x.Costs
+	}
+	return nil
+}
+
+func (x *CompareResponse) GetOmission() string {
+	if x != nil {
+		return x.Omission
+	}
+	return ""
+}
+
+func (x *CompareResponse) GetCostOmission() string {
+	if x != nil {
+		return x.CostOmission
+	}
+	return ""
+}
+
+type Facet struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Count         uint32                 `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Facet) Reset() {
+	*x = Facet{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Facet) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Facet) ProtoMessage() {}
+
+func (x *Facet) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Facet.ProtoReflect.Descriptor instead.
+func (*Facet) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *Facet) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Facet) GetCount() uint32 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
 type Page struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Number        *uint32                `protobuf:"varint,1,opt,name=number,proto3,oneof" json:"number,omitempty"`
@@ -433,7 +1013,7 @@ type Page struct {
 
 func (x *Page) Reset() {
 	*x = Page{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[8]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -445,7 +1025,7 @@ func (x *Page) String() string {
 func (*Page) ProtoMessage() {}
 
 func (x *Page) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[8]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -458,7 +1038,7 @@ func (x *Page) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Page.ProtoReflect.Descriptor instead.
 func (*Page) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{8}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *Page) GetNumber() uint32 {
@@ -485,7 +1065,7 @@ type GetVariantRequest struct {
 
 func (x *GetVariantRequest) Reset() {
 	*x = GetVariantRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[9]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -497,7 +1077,7 @@ func (x *GetVariantRequest) String() string {
 func (*GetVariantRequest) ProtoMessage() {}
 
 func (x *GetVariantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[9]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -510,7 +1090,7 @@ func (x *GetVariantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVariantRequest.ProtoReflect.Descriptor instead.
 func (*GetVariantRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{9}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GetVariantRequest) GetId() string {
@@ -537,7 +1117,7 @@ type GetVariantResponse struct {
 
 func (x *GetVariantResponse) Reset() {
 	*x = GetVariantResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[10]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -549,7 +1129,7 @@ func (x *GetVariantResponse) String() string {
 func (*GetVariantResponse) ProtoMessage() {}
 
 func (x *GetVariantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[10]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -562,7 +1142,7 @@ func (x *GetVariantResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVariantResponse.ProtoReflect.Descriptor instead.
 func (*GetVariantResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{10}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GetVariantResponse) GetProduct() *Product {
@@ -585,13 +1165,27 @@ type ListVariantsRequest struct {
 	MaximumBytes  *uint64                `protobuf:"varint,2,opt,name=maximum_bytes,json=maximumBytes,proto3,oneof" json:"maximum_bytes,omitempty"`
 	Page          *Page                  `protobuf:"bytes,3,opt,name=page,proto3" json:"page,omitempty"`
 	ReleaseId     *string                `protobuf:"bytes,4,opt,name=release_id,json=releaseId,proto3,oneof" json:"release_id,omitempty"`
+	Query         string                 `protobuf:"bytes,5,opt,name=query,proto3" json:"query,omitempty"`
+	Makers        []string               `protobuf:"bytes,6,rep,name=makers,proto3" json:"makers,omitempty"`
+	Classes       []string               `protobuf:"bytes,7,rep,name=classes,proto3" json:"classes,omitempty"`
+	Interfaces    []string               `protobuf:"bytes,8,rep,name=interfaces,proto3" json:"interfaces,omitempty"`
+	Software      []string               `protobuf:"bytes,9,rep,name=software,proto3" json:"software,omitempty"`
+	Budget        string                 `protobuf:"bytes,10,opt,name=budget,proto3" json:"budget,omitempty"`
+	MinimumFps    string                 `protobuf:"bytes,11,opt,name=minimum_fps,json=minimumFps,proto3" json:"minimum_fps,omitempty"`
+	MaximumWatts  string                 `protobuf:"bytes,12,opt,name=maximum_watts,json=maximumWatts,proto3" json:"maximum_watts,omitempty"`
+	Sort          string                 `protobuf:"bytes,13,opt,name=sort,proto3" json:"sort,omitempty"`
+	Standalone    bool                   `protobuf:"varint,14,opt,name=standalone,proto3" json:"standalone,omitempty"`
+	Country       string                 `protobuf:"bytes,15,opt,name=country,proto3" json:"country,omitempty"`
+	Currency      string                 `protobuf:"bytes,16,opt,name=currency,proto3" json:"currency,omitempty"`
+	Bundle        string                 `protobuf:"bytes,17,opt,name=bundle,proto3" json:"bundle,omitempty"`
+	VariantId     *string                `protobuf:"bytes,18,opt,name=variant_id,json=variantId,proto3,oneof" json:"variant_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListVariantsRequest) Reset() {
 	*x = ListVariantsRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[11]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -603,7 +1197,7 @@ func (x *ListVariantsRequest) String() string {
 func (*ListVariantsRequest) ProtoMessage() {}
 
 func (x *ListVariantsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[11]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -616,7 +1210,7 @@ func (x *ListVariantsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVariantsRequest.ProtoReflect.Descriptor instead.
 func (*ListVariantsRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{11}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ListVariantsRequest) GetMinimumBytes() uint64 {
@@ -647,10 +1241,110 @@ func (x *ListVariantsRequest) GetReleaseId() string {
 	return ""
 }
 
+func (x *ListVariantsRequest) GetQuery() string {
+	if x != nil {
+		return x.Query
+	}
+	return ""
+}
+
+func (x *ListVariantsRequest) GetMakers() []string {
+	if x != nil {
+		return x.Makers
+	}
+	return nil
+}
+
+func (x *ListVariantsRequest) GetClasses() []string {
+	if x != nil {
+		return x.Classes
+	}
+	return nil
+}
+
+func (x *ListVariantsRequest) GetInterfaces() []string {
+	if x != nil {
+		return x.Interfaces
+	}
+	return nil
+}
+
+func (x *ListVariantsRequest) GetSoftware() []string {
+	if x != nil {
+		return x.Software
+	}
+	return nil
+}
+
+func (x *ListVariantsRequest) GetBudget() string {
+	if x != nil {
+		return x.Budget
+	}
+	return ""
+}
+
+func (x *ListVariantsRequest) GetMinimumFps() string {
+	if x != nil {
+		return x.MinimumFps
+	}
+	return ""
+}
+
+func (x *ListVariantsRequest) GetMaximumWatts() string {
+	if x != nil {
+		return x.MaximumWatts
+	}
+	return ""
+}
+
+func (x *ListVariantsRequest) GetSort() string {
+	if x != nil {
+		return x.Sort
+	}
+	return ""
+}
+
+func (x *ListVariantsRequest) GetStandalone() bool {
+	if x != nil {
+		return x.Standalone
+	}
+	return false
+}
+
+func (x *ListVariantsRequest) GetCountry() string {
+	if x != nil {
+		return x.Country
+	}
+	return ""
+}
+
+func (x *ListVariantsRequest) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *ListVariantsRequest) GetBundle() string {
+	if x != nil {
+		return x.Bundle
+	}
+	return ""
+}
+
+func (x *ListVariantsRequest) GetVariantId() string {
+	if x != nil && x.VariantId != nil {
+		return *x.VariantId
+	}
+	return ""
+}
+
 type ListVariantsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Products      []*Product             `protobuf:"bytes,1,rep,name=products,proto3" json:"products,omitempty"`
 	Total         uint32                 `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	Makers        []*Facet               `protobuf:"bytes,4,rep,name=makers,proto3" json:"makers,omitempty"`
+	Classes       []*Facet               `protobuf:"bytes,5,rep,name=classes,proto3" json:"classes,omitempty"`
 	ReleaseId     string                 `protobuf:"bytes,3,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -658,7 +1352,7 @@ type ListVariantsResponse struct {
 
 func (x *ListVariantsResponse) Reset() {
 	*x = ListVariantsResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[12]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -670,7 +1364,7 @@ func (x *ListVariantsResponse) String() string {
 func (*ListVariantsResponse) ProtoMessage() {}
 
 func (x *ListVariantsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[12]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -683,7 +1377,7 @@ func (x *ListVariantsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVariantsResponse.ProtoReflect.Descriptor instead.
 func (*ListVariantsResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{12}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ListVariantsResponse) GetProducts() []*Product {
@@ -698,6 +1392,20 @@ func (x *ListVariantsResponse) GetTotal() uint32 {
 		return x.Total
 	}
 	return 0
+}
+
+func (x *ListVariantsResponse) GetMakers() []*Facet {
+	if x != nil {
+		return x.Makers
+	}
+	return nil
+}
+
+func (x *ListVariantsResponse) GetClasses() []*Facet {
+	if x != nil {
+		return x.Classes
+	}
+	return nil
 }
 
 func (x *ListVariantsResponse) GetReleaseId() string {
@@ -721,7 +1429,7 @@ type SaveRequest struct {
 
 func (x *SaveRequest) Reset() {
 	*x = SaveRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[13]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -733,7 +1441,7 @@ func (x *SaveRequest) String() string {
 func (*SaveRequest) ProtoMessage() {}
 
 func (x *SaveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[13]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -746,7 +1454,7 @@ func (x *SaveRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveRequest.ProtoReflect.Descriptor instead.
 func (*SaveRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{13}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *SaveRequest) GetKind() string {
@@ -801,7 +1509,7 @@ type SaveResponse struct {
 
 func (x *SaveResponse) Reset() {
 	*x = SaveResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[14]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -813,7 +1521,7 @@ func (x *SaveResponse) String() string {
 func (*SaveResponse) ProtoMessage() {}
 
 func (x *SaveResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[14]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -826,7 +1534,7 @@ func (x *SaveResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveResponse.ProtoReflect.Descriptor instead.
 func (*SaveResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{14}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *SaveResponse) GetId() string {
@@ -857,7 +1565,7 @@ type SafeUser struct {
 
 func (x *SafeUser) Reset() {
 	*x = SafeUser{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[15]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -869,7 +1577,7 @@ func (x *SafeUser) String() string {
 func (*SafeUser) ProtoMessage() {}
 
 func (x *SafeUser) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[15]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -882,7 +1590,7 @@ func (x *SafeUser) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SafeUser.ProtoReflect.Descriptor instead.
 func (*SafeUser) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{15}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *SafeUser) GetId() string {
@@ -935,7 +1643,7 @@ type CurrentUserRequest struct {
 
 func (x *CurrentUserRequest) Reset() {
 	*x = CurrentUserRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[16]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -947,7 +1655,7 @@ func (x *CurrentUserRequest) String() string {
 func (*CurrentUserRequest) ProtoMessage() {}
 
 func (x *CurrentUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[16]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -960,7 +1668,7 @@ func (x *CurrentUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CurrentUserRequest.ProtoReflect.Descriptor instead.
 func (*CurrentUserRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{16}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{23}
 }
 
 type CurrentUserResponse struct {
@@ -973,7 +1681,7 @@ type CurrentUserResponse struct {
 
 func (x *CurrentUserResponse) Reset() {
 	*x = CurrentUserResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[17]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -985,7 +1693,7 @@ func (x *CurrentUserResponse) String() string {
 func (*CurrentUserResponse) ProtoMessage() {}
 
 func (x *CurrentUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[17]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -998,7 +1706,7 @@ func (x *CurrentUserResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CurrentUserResponse.ProtoReflect.Descriptor instead.
 func (*CurrentUserResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{17}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *CurrentUserResponse) GetUser() *SafeUser {
@@ -1025,7 +1733,7 @@ type RegisterRequest struct {
 
 func (x *RegisterRequest) Reset() {
 	*x = RegisterRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[18]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1037,7 +1745,7 @@ func (x *RegisterRequest) String() string {
 func (*RegisterRequest) ProtoMessage() {}
 
 func (x *RegisterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[18]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1050,7 +1758,7 @@ func (x *RegisterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterRequest.ProtoReflect.Descriptor instead.
 func (*RegisterRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{18}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *RegisterRequest) GetEmail() string {
@@ -1076,7 +1784,7 @@ type RegisterResponse struct {
 
 func (x *RegisterResponse) Reset() {
 	*x = RegisterResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[19]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1088,7 +1796,7 @@ func (x *RegisterResponse) String() string {
 func (*RegisterResponse) ProtoMessage() {}
 
 func (x *RegisterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[19]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1101,7 +1809,7 @@ func (x *RegisterResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterResponse.ProtoReflect.Descriptor instead.
 func (*RegisterResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{19}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *RegisterResponse) GetAccepted() bool {
@@ -1120,7 +1828,7 @@ type VerifyRequest struct {
 
 func (x *VerifyRequest) Reset() {
 	*x = VerifyRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[20]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1132,7 +1840,7 @@ func (x *VerifyRequest) String() string {
 func (*VerifyRequest) ProtoMessage() {}
 
 func (x *VerifyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[20]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1145,7 +1853,7 @@ func (x *VerifyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyRequest.ProtoReflect.Descriptor instead.
 func (*VerifyRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{20}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *VerifyRequest) GetToken() string {
@@ -1164,7 +1872,7 @@ type VerifyResponse struct {
 
 func (x *VerifyResponse) Reset() {
 	*x = VerifyResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[21]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1176,7 +1884,7 @@ func (x *VerifyResponse) String() string {
 func (*VerifyResponse) ProtoMessage() {}
 
 func (x *VerifyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[21]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1189,7 +1897,7 @@ func (x *VerifyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VerifyResponse.ProtoReflect.Descriptor instead.
 func (*VerifyResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{21}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *VerifyResponse) GetVerified() bool {
@@ -1209,7 +1917,7 @@ type SignInRequest struct {
 
 func (x *SignInRequest) Reset() {
 	*x = SignInRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[22]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1221,7 +1929,7 @@ func (x *SignInRequest) String() string {
 func (*SignInRequest) ProtoMessage() {}
 
 func (x *SignInRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[22]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1234,7 +1942,7 @@ func (x *SignInRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignInRequest.ProtoReflect.Descriptor instead.
 func (*SignInRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{22}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *SignInRequest) GetEmail() string {
@@ -1261,7 +1969,7 @@ type SignInResponse struct {
 
 func (x *SignInResponse) Reset() {
 	*x = SignInResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[23]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1273,7 +1981,7 @@ func (x *SignInResponse) String() string {
 func (*SignInResponse) ProtoMessage() {}
 
 func (x *SignInResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[23]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1286,7 +1994,7 @@ func (x *SignInResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignInResponse.ProtoReflect.Descriptor instead.
 func (*SignInResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{23}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *SignInResponse) GetUser() *SafeUser {
@@ -1311,7 +2019,7 @@ type SignOutRequest struct {
 
 func (x *SignOutRequest) Reset() {
 	*x = SignOutRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[24]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1323,7 +2031,7 @@ func (x *SignOutRequest) String() string {
 func (*SignOutRequest) ProtoMessage() {}
 
 func (x *SignOutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[24]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1336,7 +2044,7 @@ func (x *SignOutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignOutRequest.ProtoReflect.Descriptor instead.
 func (*SignOutRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{24}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{31}
 }
 
 type SignOutResponse struct {
@@ -1348,7 +2056,7 @@ type SignOutResponse struct {
 
 func (x *SignOutResponse) Reset() {
 	*x = SignOutResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[25]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1360,7 +2068,7 @@ func (x *SignOutResponse) String() string {
 func (*SignOutResponse) ProtoMessage() {}
 
 func (x *SignOutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[25]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1373,7 +2081,7 @@ func (x *SignOutResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignOutResponse.ProtoReflect.Descriptor instead.
 func (*SignOutResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{25}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *SignOutResponse) GetCleared() bool {
@@ -1392,7 +2100,7 @@ type RequestResetRequest struct {
 
 func (x *RequestResetRequest) Reset() {
 	*x = RequestResetRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[26]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1404,7 +2112,7 @@ func (x *RequestResetRequest) String() string {
 func (*RequestResetRequest) ProtoMessage() {}
 
 func (x *RequestResetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[26]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1417,7 +2125,7 @@ func (x *RequestResetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RequestResetRequest.ProtoReflect.Descriptor instead.
 func (*RequestResetRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{26}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *RequestResetRequest) GetEmail() string {
@@ -1436,7 +2144,7 @@ type RequestResetResponse struct {
 
 func (x *RequestResetResponse) Reset() {
 	*x = RequestResetResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[27]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1448,7 +2156,7 @@ func (x *RequestResetResponse) String() string {
 func (*RequestResetResponse) ProtoMessage() {}
 
 func (x *RequestResetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[27]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1461,7 +2169,7 @@ func (x *RequestResetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RequestResetResponse.ProtoReflect.Descriptor instead.
 func (*RequestResetResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{27}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *RequestResetResponse) GetAccepted() bool {
@@ -1481,7 +2189,7 @@ type CompleteResetRequest struct {
 
 func (x *CompleteResetRequest) Reset() {
 	*x = CompleteResetRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[28]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1493,7 +2201,7 @@ func (x *CompleteResetRequest) String() string {
 func (*CompleteResetRequest) ProtoMessage() {}
 
 func (x *CompleteResetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[28]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1506,7 +2214,7 @@ func (x *CompleteResetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteResetRequest.ProtoReflect.Descriptor instead.
 func (*CompleteResetRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{28}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *CompleteResetRequest) GetToken() string {
@@ -1532,7 +2240,7 @@ type CompleteResetResponse struct {
 
 func (x *CompleteResetResponse) Reset() {
 	*x = CompleteResetResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[29]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1544,7 +2252,7 @@ func (x *CompleteResetResponse) String() string {
 func (*CompleteResetResponse) ProtoMessage() {}
 
 func (x *CompleteResetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[29]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1557,7 +2265,7 @@ func (x *CompleteResetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteResetResponse.ProtoReflect.Descriptor instead.
 func (*CompleteResetResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{29}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *CompleteResetResponse) GetReset_() bool {
@@ -1578,7 +2286,7 @@ type UpdateSettingsRequest struct {
 
 func (x *UpdateSettingsRequest) Reset() {
 	*x = UpdateSettingsRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[30]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1590,7 +2298,7 @@ func (x *UpdateSettingsRequest) String() string {
 func (*UpdateSettingsRequest) ProtoMessage() {}
 
 func (x *UpdateSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[30]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1603,7 +2311,7 @@ func (x *UpdateSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSettingsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{30}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *UpdateSettingsRequest) GetTheme() string {
@@ -1637,7 +2345,7 @@ type UpdateSettingsResponse struct {
 
 func (x *UpdateSettingsResponse) Reset() {
 	*x = UpdateSettingsResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[31]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1649,7 +2357,7 @@ func (x *UpdateSettingsResponse) String() string {
 func (*UpdateSettingsResponse) ProtoMessage() {}
 
 func (x *UpdateSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[31]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1662,7 +2370,7 @@ func (x *UpdateSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSettingsResponse.ProtoReflect.Descriptor instead.
 func (*UpdateSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{31}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *UpdateSettingsResponse) GetUser() *SafeUser {
@@ -1687,7 +2395,7 @@ type RevokeSessionsRequest struct {
 
 func (x *RevokeSessionsRequest) Reset() {
 	*x = RevokeSessionsRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[32]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1699,7 +2407,7 @@ func (x *RevokeSessionsRequest) String() string {
 func (*RevokeSessionsRequest) ProtoMessage() {}
 
 func (x *RevokeSessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[32]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1712,7 +2420,7 @@ func (x *RevokeSessionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeSessionsRequest.ProtoReflect.Descriptor instead.
 func (*RevokeSessionsRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{32}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{39}
 }
 
 type RevokeSessionsResponse struct {
@@ -1724,7 +2432,7 @@ type RevokeSessionsResponse struct {
 
 func (x *RevokeSessionsResponse) Reset() {
 	*x = RevokeSessionsResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[33]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1736,7 +2444,7 @@ func (x *RevokeSessionsResponse) String() string {
 func (*RevokeSessionsResponse) ProtoMessage() {}
 
 func (x *RevokeSessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[33]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1749,7 +2457,7 @@ func (x *RevokeSessionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeSessionsResponse.ProtoReflect.Descriptor instead.
 func (*RevokeSessionsResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{33}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *RevokeSessionsResponse) GetRevoked() bool {
@@ -1772,7 +2480,7 @@ type SetAccountStatusRequest struct {
 
 func (x *SetAccountStatusRequest) Reset() {
 	*x = SetAccountStatusRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[34]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1784,7 +2492,7 @@ func (x *SetAccountStatusRequest) String() string {
 func (*SetAccountStatusRequest) ProtoMessage() {}
 
 func (x *SetAccountStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[34]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1797,7 +2505,7 @@ func (x *SetAccountStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAccountStatusRequest.ProtoReflect.Descriptor instead.
 func (*SetAccountStatusRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{34}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *SetAccountStatusRequest) GetId() string {
@@ -1844,7 +2552,7 @@ type SetAccountStatusResponse struct {
 
 func (x *SetAccountStatusResponse) Reset() {
 	*x = SetAccountStatusResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[35]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1856,7 +2564,7 @@ func (x *SetAccountStatusResponse) String() string {
 func (*SetAccountStatusResponse) ProtoMessage() {}
 
 func (x *SetAccountStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[35]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1869,7 +2577,7 @@ func (x *SetAccountStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAccountStatusResponse.ProtoReflect.Descriptor instead.
 func (*SetAccountStatusResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{35}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *SetAccountStatusResponse) GetVersion() uint32 {
@@ -1919,7 +2627,7 @@ type Board struct {
 
 func (x *Board) Reset() {
 	*x = Board{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[36]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1931,7 +2639,7 @@ func (x *Board) String() string {
 func (*Board) ProtoMessage() {}
 
 func (x *Board) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[36]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1944,7 +2652,7 @@ func (x *Board) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Board.ProtoReflect.Descriptor instead.
 func (*Board) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{36}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *Board) GetMaker() string {
@@ -2186,7 +2894,7 @@ type Editorial struct {
 
 func (x *Editorial) Reset() {
 	*x = Editorial{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[37]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2198,7 +2906,7 @@ func (x *Editorial) String() string {
 func (*Editorial) ProtoMessage() {}
 
 func (x *Editorial) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[37]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2211,7 +2919,7 @@ func (x *Editorial) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Editorial.ProtoReflect.Descriptor instead.
 func (*Editorial) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{37}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *Editorial) GetId() string {
@@ -2277,7 +2985,7 @@ type Event struct {
 
 func (x *Event) Reset() {
 	*x = Event{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[38]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2289,7 +2997,7 @@ func (x *Event) String() string {
 func (*Event) ProtoMessage() {}
 
 func (x *Event) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[38]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2302,7 +3010,7 @@ func (x *Event) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Event.ProtoReflect.Descriptor instead.
 func (*Event) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{38}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *Event) GetActor() string {
@@ -2360,7 +3068,7 @@ type DraftRequest struct {
 
 func (x *DraftRequest) Reset() {
 	*x = DraftRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[39]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2372,7 +3080,7 @@ func (x *DraftRequest) String() string {
 func (*DraftRequest) ProtoMessage() {}
 
 func (x *DraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[39]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2385,7 +3093,7 @@ func (x *DraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DraftRequest.ProtoReflect.Descriptor instead.
 func (*DraftRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{39}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *DraftRequest) GetBoard() *Board {
@@ -2432,7 +3140,7 @@ type DraftResponse struct {
 
 func (x *DraftResponse) Reset() {
 	*x = DraftResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[40]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2444,7 +3152,7 @@ func (x *DraftResponse) String() string {
 func (*DraftResponse) ProtoMessage() {}
 
 func (x *DraftResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[40]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2457,7 +3165,7 @@ func (x *DraftResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DraftResponse.ProtoReflect.Descriptor instead.
 func (*DraftResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{40}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *DraftResponse) GetEdit() *Editorial {
@@ -2476,7 +3184,7 @@ type PreviewImportRequest struct {
 
 func (x *PreviewImportRequest) Reset() {
 	*x = PreviewImportRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[41]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2488,7 +3196,7 @@ func (x *PreviewImportRequest) String() string {
 func (*PreviewImportRequest) ProtoMessage() {}
 
 func (x *PreviewImportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[41]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2501,7 +3209,7 @@ func (x *PreviewImportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewImportRequest.ProtoReflect.Descriptor instead.
 func (*PreviewImportRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{41}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *PreviewImportRequest) GetCsv() string {
@@ -2520,7 +3228,7 @@ type PreviewImportResponse struct {
 
 func (x *PreviewImportResponse) Reset() {
 	*x = PreviewImportResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[42]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2532,7 +3240,7 @@ func (x *PreviewImportResponse) String() string {
 func (*PreviewImportResponse) ProtoMessage() {}
 
 func (x *PreviewImportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[42]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2545,7 +3253,7 @@ func (x *PreviewImportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewImportResponse.ProtoReflect.Descriptor instead.
 func (*PreviewImportResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{42}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *PreviewImportResponse) GetEdit() *Editorial {
@@ -2567,7 +3275,7 @@ type ConfirmImportRequest struct {
 
 func (x *ConfirmImportRequest) Reset() {
 	*x = ConfirmImportRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[43]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2579,7 +3287,7 @@ func (x *ConfirmImportRequest) String() string {
 func (*ConfirmImportRequest) ProtoMessage() {}
 
 func (x *ConfirmImportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[43]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2592,7 +3300,7 @@ func (x *ConfirmImportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmImportRequest.ProtoReflect.Descriptor instead.
 func (*ConfirmImportRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{43}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ConfirmImportRequest) GetId() string {
@@ -2632,7 +3340,7 @@ type ConfirmImportResponse struct {
 
 func (x *ConfirmImportResponse) Reset() {
 	*x = ConfirmImportResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[44]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2644,7 +3352,7 @@ func (x *ConfirmImportResponse) String() string {
 func (*ConfirmImportResponse) ProtoMessage() {}
 
 func (x *ConfirmImportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[44]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2657,7 +3365,7 @@ func (x *ConfirmImportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmImportResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmImportResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{44}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *ConfirmImportResponse) GetEdit() *Editorial {
@@ -2678,7 +3386,7 @@ type ReviewRequest struct {
 
 func (x *ReviewRequest) Reset() {
 	*x = ReviewRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[45]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2690,7 +3398,7 @@ func (x *ReviewRequest) String() string {
 func (*ReviewRequest) ProtoMessage() {}
 
 func (x *ReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[45]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2703,7 +3411,7 @@ func (x *ReviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewRequest.ProtoReflect.Descriptor instead.
 func (*ReviewRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{45}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ReviewRequest) GetId() string {
@@ -2736,7 +3444,7 @@ type ReviewResponse struct {
 
 func (x *ReviewResponse) Reset() {
 	*x = ReviewResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[46]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2748,7 +3456,7 @@ func (x *ReviewResponse) String() string {
 func (*ReviewResponse) ProtoMessage() {}
 
 func (x *ReviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[46]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2761,7 +3469,7 @@ func (x *ReviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReviewResponse.ProtoReflect.Descriptor instead.
 func (*ReviewResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{46}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *ReviewResponse) GetEdit() *Editorial {
@@ -2782,7 +3490,7 @@ type PublishRequest struct {
 
 func (x *PublishRequest) Reset() {
 	*x = PublishRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[47]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2794,7 +3502,7 @@ func (x *PublishRequest) String() string {
 func (*PublishRequest) ProtoMessage() {}
 
 func (x *PublishRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[47]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2807,7 +3515,7 @@ func (x *PublishRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishRequest.ProtoReflect.Descriptor instead.
 func (*PublishRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{47}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *PublishRequest) GetId() string {
@@ -2840,7 +3548,7 @@ type PublishResponse struct {
 
 func (x *PublishResponse) Reset() {
 	*x = PublishResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[48]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2852,7 +3560,7 @@ func (x *PublishResponse) String() string {
 func (*PublishResponse) ProtoMessage() {}
 
 func (x *PublishResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[48]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2865,7 +3573,7 @@ func (x *PublishResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishResponse.ProtoReflect.Descriptor instead.
 func (*PublishResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{48}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *PublishResponse) GetEdit() *Editorial {
@@ -2886,7 +3594,7 @@ type ArchiveRequest struct {
 
 func (x *ArchiveRequest) Reset() {
 	*x = ArchiveRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[49]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2898,7 +3606,7 @@ func (x *ArchiveRequest) String() string {
 func (*ArchiveRequest) ProtoMessage() {}
 
 func (x *ArchiveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[49]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2911,7 +3619,7 @@ func (x *ArchiveRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArchiveRequest.ProtoReflect.Descriptor instead.
 func (*ArchiveRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{49}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ArchiveRequest) GetId() string {
@@ -2944,7 +3652,7 @@ type ArchiveResponse struct {
 
 func (x *ArchiveResponse) Reset() {
 	*x = ArchiveResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[50]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2956,7 +3664,7 @@ func (x *ArchiveResponse) String() string {
 func (*ArchiveResponse) ProtoMessage() {}
 
 func (x *ArchiveResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[50]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2969,7 +3677,7 @@ func (x *ArchiveResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArchiveResponse.ProtoReflect.Descriptor instead.
 func (*ArchiveResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{50}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ArchiveResponse) GetEdit() *Editorial {
@@ -2989,7 +3697,7 @@ type AuditRequest struct {
 
 func (x *AuditRequest) Reset() {
 	*x = AuditRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[51]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3001,7 +3709,7 @@ func (x *AuditRequest) String() string {
 func (*AuditRequest) ProtoMessage() {}
 
 func (x *AuditRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[51]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3014,7 +3722,7 @@ func (x *AuditRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuditRequest.ProtoReflect.Descriptor instead.
 func (*AuditRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{51}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *AuditRequest) GetId() string {
@@ -3043,7 +3751,7 @@ type AuditResponse struct {
 
 func (x *AuditResponse) Reset() {
 	*x = AuditResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[52]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3055,7 +3763,7 @@ func (x *AuditResponse) String() string {
 func (*AuditResponse) ProtoMessage() {}
 
 func (x *AuditResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[52]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3068,7 +3776,7 @@ func (x *AuditResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuditResponse.ProtoReflect.Descriptor instead.
 func (*AuditResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{52}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *AuditResponse) GetEdit() *Editorial {
@@ -3111,7 +3819,7 @@ type ReleasedRequest struct {
 
 func (x *ReleasedRequest) Reset() {
 	*x = ReleasedRequest{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[53]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3123,7 +3831,7 @@ func (x *ReleasedRequest) String() string {
 func (*ReleasedRequest) ProtoMessage() {}
 
 func (x *ReleasedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[53]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3136,7 +3844,7 @@ func (x *ReleasedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleasedRequest.ProtoReflect.Descriptor instead.
 func (*ReleasedRequest) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{53}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *ReleasedRequest) GetCountry() string {
@@ -3182,7 +3890,7 @@ type ReleasedBoard struct {
 
 func (x *ReleasedBoard) Reset() {
 	*x = ReleasedBoard{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[54]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3194,7 +3902,7 @@ func (x *ReleasedBoard) String() string {
 func (*ReleasedBoard) ProtoMessage() {}
 
 func (x *ReleasedBoard) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[54]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3207,7 +3915,7 @@ func (x *ReleasedBoard) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleasedBoard.ProtoReflect.Descriptor instead.
 func (*ReleasedBoard) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{54}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ReleasedBoard) GetBoard() *Board {
@@ -3270,7 +3978,7 @@ type ReleasedResponse struct {
 
 func (x *ReleasedResponse) Reset() {
 	*x = ReleasedResponse{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[55]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3282,7 +3990,7 @@ func (x *ReleasedResponse) String() string {
 func (*ReleasedResponse) ProtoMessage() {}
 
 func (x *ReleasedResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[55]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3295,7 +4003,7 @@ func (x *ReleasedResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleasedResponse.ProtoReflect.Descriptor instead.
 func (*ReleasedResponse) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{55}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *ReleasedResponse) GetRelease() string {
@@ -3332,7 +4040,7 @@ type ManagedAccount struct {
 
 func (x *ManagedAccount) Reset() {
 	*x = ManagedAccount{}
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[56]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3344,7 +4052,7 @@ func (x *ManagedAccount) String() string {
 func (*ManagedAccount) ProtoMessage() {}
 
 func (x *ManagedAccount) ProtoReflect() protoreflect.Message {
-	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[56]
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3357,7 +4065,7 @@ func (x *ManagedAccount) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManagedAccount.ProtoReflect.Descriptor instead.
 func (*ManagedAccount) Descriptor() ([]byte, []int) {
-	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{56}
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ManagedAccount) GetId() string {
@@ -3418,14 +4126,73 @@ const file_edgeatlas_v1_foundation_proto_rawDesc = "" +
 	"\bCapacity\x12\x19\n" +
 	"\x05value\x18\x01 \x01(\x04H\x00R\x05value\x88\x01\x01\x12\x12\n" +
 	"\x04unit\x18\x02 \x01(\tR\x04unitB\b\n" +
-	"\x06_value\"\xab\x01\n" +
+	"\x06_value\"\xb6\x03\n" +
 	"\aProduct\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\vrevision_id\x18\x02 \x01(\tR\n" +
 	"revisionId\x12\x14\n" +
 	"\x05model\x18\x03 \x01(\tR\x05model\x12.\n" +
 	"\x06memory\x18\x04 \x03(\v2\x16.edgeatlas.v1.CapacityR\x06memory\x12)\n" +
-	"\x05price\x18\x05 \x01(\v2\x13.edgeatlas.v1.MoneyR\x05price\"d\n" +
+	"\x05price\x18\x05 \x01(\v2\x13.edgeatlas.v1.MoneyR\x05price\x12)\n" +
+	"\x05board\x18\x06 \x01(\v2\x13.edgeatlas.v1.BoardR\x05board\x12(\n" +
+	"\x05modes\x18\a \x03(\v2\x12.edgeatlas.v1.ModeR\x05modes\x12\x1e\n" +
+	"\n" +
+	"interfaces\x18\b \x03(\tR\n" +
+	"interfaces\x12\x1a\n" +
+	"\bsoftware\x18\t \x03(\tR\bsoftware\x12\"\n" +
+	"\fdependencies\x18\n" +
+	" \x03(\tR\fdependencies\x121\n" +
+	"\asources\x18\v \x03(\v2\x17.edgeatlas.v1.ReferenceR\asources\x12!\n" +
+	"\fmetric_state\x18\f \x01(\tR\vmetricState\"[\n" +
+	"\tReference\x12\x10\n" +
+	"\x03url\x18\x01 \x01(\tR\x03url\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
+	"\x04date\x18\x03 \x01(\tR\x04date\x12\x12\n" +
+	"\x04path\x18\x04 \x01(\tR\x04path\"y\n" +
+	"\x04Mode\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
+	"\bfirmware\x18\x03 \x01(\tR\bfirmware\x121\n" +
+	"\breadings\x18\x04 \x03(\v2\x15.edgeatlas.v1.ReadingR\breadings\"\x81\x02\n" +
+	"\aReading\x12\x14\n" +
+	"\x05value\x18\x01 \x01(\tR\x05value\x12\x12\n" +
+	"\x04unit\x18\x02 \x01(\tR\x04unit\x12\x14\n" +
+	"\x05scope\x18\x03 \x01(\tR\x05scope\x12\x1c\n" +
+	"\tstatistic\x18\x04 \x01(\tR\tstatistic\x12\x14\n" +
+	"\x05basis\x18\x05 \x01(\tR\x05basis\x12\x1c\n" +
+	"\tprecision\x18\x06 \x01(\tR\tprecision\x12\x1a\n" +
+	"\bsparsity\x18\a \x01(\tR\bsparsity\x12\x16\n" +
+	"\x06method\x18\b \x01(\tR\x06method\x12\x1a\n" +
+	"\bworkload\x18\t \x01(\tR\bworkload\x12\x14\n" +
+	"\x05state\x18\n" +
+	" \x01(\tR\x05state\"b\n" +
+	"\tSelection\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x12,\n" +
+	"\n" +
+	"profile_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\tprofileId\x88\x01\x01B\r\n" +
+	"\v_profile_id\"\xc2\x01\n" +
+	"\x0eCompareRequest\x12C\n" +
+	"\n" +
+	"selections\x18\x01 \x03(\v2\x17.edgeatlas.v1.SelectionB\n" +
+	"\xbaH\a\x92\x01\x04\b\x02\x10\x04R\n" +
+	"selections\x12\x1d\n" +
+	"\n" +
+	"release_id\x18\x02 \x01(\tR\treleaseId\x12\x18\n" +
+	"\acountry\x18\x03 \x01(\tR\acountry\x12\x1a\n" +
+	"\bcurrency\x18\x04 \x01(\tR\bcurrency\x12\x16\n" +
+	"\x06bundle\x18\x05 \x01(\tR\x06bundle\"\xfa\x01\n" +
+	"\x0fCompareResponse\x12\x1d\n" +
+	"\n" +
+	"release_id\x18\x01 \x01(\tR\treleaseId\x121\n" +
+	"\bproducts\x18\x02 \x03(\v2\x15.edgeatlas.v1.ProductR\bproducts\x12\x1a\n" +
+	"\bprofiles\x18\x03 \x03(\tR\bprofiles\x12\"\n" +
+	"\fefficiencies\x18\x04 \x03(\tR\fefficiencies\x12\x14\n" +
+	"\x05costs\x18\x05 \x03(\tR\x05costs\x12\x1a\n" +
+	"\bomission\x18\x06 \x01(\tR\bomission\x12#\n" +
+	"\rcost_omission\x18\a \x01(\tR\fcostOmission\"1\n" +
+	"\x05Facet\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\rR\x05count\"d\n" +
 	"\x04Page\x12$\n" +
 	"\x06number\x18\x01 \x01(\rB\a\xbaH\x04*\x02 \x00H\x00R\x06number\x88\x01\x01\x12\"\n" +
 	"\x04size\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x01H\x01R\x04size\x88\x01\x01B\t\n" +
@@ -3439,19 +4206,43 @@ const file_edgeatlas_v1_foundation_proto_rawDesc = "" +
 	"\x12GetVariantResponse\x12/\n" +
 	"\aproduct\x18\x01 \x01(\v2\x15.edgeatlas.v1.ProductR\aproduct\x12\x1d\n" +
 	"\n" +
-	"release_id\x18\x02 \x01(\tR\treleaseId\"\xe8\x01\n" +
+	"release_id\x18\x02 \x01(\tR\treleaseId\"\x89\x05\n" +
 	"\x13ListVariantsRequest\x12(\n" +
 	"\rminimum_bytes\x18\x01 \x01(\x04H\x00R\fminimumBytes\x88\x01\x01\x12(\n" +
 	"\rmaximum_bytes\x18\x02 \x01(\x04H\x01R\fmaximumBytes\x88\x01\x01\x12&\n" +
 	"\x04page\x18\x03 \x01(\v2\x12.edgeatlas.v1.PageR\x04page\x12\"\n" +
 	"\n" +
-	"release_id\x18\x04 \x01(\tH\x02R\treleaseId\x88\x01\x01B\x10\n" +
+	"release_id\x18\x04 \x01(\tH\x02R\treleaseId\x88\x01\x01\x12\x14\n" +
+	"\x05query\x18\x05 \x01(\tR\x05query\x12\x16\n" +
+	"\x06makers\x18\x06 \x03(\tR\x06makers\x12\x18\n" +
+	"\aclasses\x18\a \x03(\tR\aclasses\x12\x1e\n" +
+	"\n" +
+	"interfaces\x18\b \x03(\tR\n" +
+	"interfaces\x12\x1a\n" +
+	"\bsoftware\x18\t \x03(\tR\bsoftware\x12\x16\n" +
+	"\x06budget\x18\n" +
+	" \x01(\tR\x06budget\x12\x1f\n" +
+	"\vminimum_fps\x18\v \x01(\tR\n" +
+	"minimumFps\x12#\n" +
+	"\rmaximum_watts\x18\f \x01(\tR\fmaximumWatts\x12\x12\n" +
+	"\x04sort\x18\r \x01(\tR\x04sort\x12\x1e\n" +
+	"\n" +
+	"standalone\x18\x0e \x01(\bR\n" +
+	"standalone\x12\x18\n" +
+	"\acountry\x18\x0f \x01(\tR\acountry\x12\x1a\n" +
+	"\bcurrency\x18\x10 \x01(\tR\bcurrency\x12\x16\n" +
+	"\x06bundle\x18\x11 \x01(\tR\x06bundle\x12,\n" +
+	"\n" +
+	"variant_id\x18\x12 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x03R\tvariantId\x88\x01\x01B\x10\n" +
 	"\x0e_minimum_bytesB\x10\n" +
 	"\x0e_maximum_bytesB\r\n" +
-	"\v_release_id\"~\n" +
+	"\v_release_idB\r\n" +
+	"\v_variant_id\"\xda\x01\n" +
 	"\x14ListVariantsResponse\x121\n" +
 	"\bproducts\x18\x01 \x03(\v2\x15.edgeatlas.v1.ProductR\bproducts\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\rR\x05total\x12\x1d\n" +
+	"\x05total\x18\x02 \x01(\rR\x05total\x12+\n" +
+	"\x06makers\x18\x04 \x03(\v2\x13.edgeatlas.v1.FacetR\x06makers\x12-\n" +
+	"\aclasses\x18\x05 \x03(\v2\x13.edgeatlas.v1.FacetR\aclasses\x12\x1d\n" +
 	"\n" +
 	"release_id\x18\x03 \x01(\tR\treleaseId\"\xc5\x01\n" +
 	"\vSaveRequest\x12\x12\n" +
@@ -3643,7 +4434,9 @@ const file_edgeatlas_v1_foundation_proto_rawDesc = "" +
 	"\aversion\x18\x05 \x01(\rR\aversion2\x90\x01\n" +
 	"\rHealthService\x12=\n" +
 	"\x04Live\x12\x19.edgeatlas.v1.LiveRequest\x1a\x1a.edgeatlas.v1.LiveResponse\x12@\n" +
-	"\x05Ready\x12\x1a.edgeatlas.v1.ReadyRequest\x1a\x1b.edgeatlas.v1.ReadyResponse2\xba\x01\n" +
+	"\x05Ready\x12\x1a.edgeatlas.v1.ReadyRequest\x1a\x1b.edgeatlas.v1.ReadyResponse2[\n" +
+	"\x11ComparisonService\x12F\n" +
+	"\aCompare\x12\x1c.edgeatlas.v1.CompareRequest\x1a\x1d.edgeatlas.v1.CompareResponse2\xba\x01\n" +
 	"\x10CatalogueService\x12O\n" +
 	"\n" +
 	"GetVariant\x12\x1f.edgeatlas.v1.GetVariantRequest\x1a .edgeatlas.v1.GetVariantResponse\x12U\n" +
@@ -3683,7 +4476,7 @@ func file_edgeatlas_v1_foundation_proto_rawDescGZIP() []byte {
 	return file_edgeatlas_v1_foundation_proto_rawDescData
 }
 
-var file_edgeatlas_v1_foundation_proto_msgTypes = make([]protoimpl.MessageInfo, 57)
+var file_edgeatlas_v1_foundation_proto_msgTypes = make([]protoimpl.MessageInfo, 64)
 var file_edgeatlas_v1_foundation_proto_goTypes = []any{
 	(*LiveRequest)(nil),              // 0: edgeatlas.v1.LiveRequest
 	(*LiveResponse)(nil),             // 1: edgeatlas.v1.LiveResponse
@@ -3693,132 +4486,149 @@ var file_edgeatlas_v1_foundation_proto_goTypes = []any{
 	(*Money)(nil),                    // 5: edgeatlas.v1.Money
 	(*Capacity)(nil),                 // 6: edgeatlas.v1.Capacity
 	(*Product)(nil),                  // 7: edgeatlas.v1.Product
-	(*Page)(nil),                     // 8: edgeatlas.v1.Page
-	(*GetVariantRequest)(nil),        // 9: edgeatlas.v1.GetVariantRequest
-	(*GetVariantResponse)(nil),       // 10: edgeatlas.v1.GetVariantResponse
-	(*ListVariantsRequest)(nil),      // 11: edgeatlas.v1.ListVariantsRequest
-	(*ListVariantsResponse)(nil),     // 12: edgeatlas.v1.ListVariantsResponse
-	(*SaveRequest)(nil),              // 13: edgeatlas.v1.SaveRequest
-	(*SaveResponse)(nil),             // 14: edgeatlas.v1.SaveResponse
-	(*SafeUser)(nil),                 // 15: edgeatlas.v1.SafeUser
-	(*CurrentUserRequest)(nil),       // 16: edgeatlas.v1.CurrentUserRequest
-	(*CurrentUserResponse)(nil),      // 17: edgeatlas.v1.CurrentUserResponse
-	(*RegisterRequest)(nil),          // 18: edgeatlas.v1.RegisterRequest
-	(*RegisterResponse)(nil),         // 19: edgeatlas.v1.RegisterResponse
-	(*VerifyRequest)(nil),            // 20: edgeatlas.v1.VerifyRequest
-	(*VerifyResponse)(nil),           // 21: edgeatlas.v1.VerifyResponse
-	(*SignInRequest)(nil),            // 22: edgeatlas.v1.SignInRequest
-	(*SignInResponse)(nil),           // 23: edgeatlas.v1.SignInResponse
-	(*SignOutRequest)(nil),           // 24: edgeatlas.v1.SignOutRequest
-	(*SignOutResponse)(nil),          // 25: edgeatlas.v1.SignOutResponse
-	(*RequestResetRequest)(nil),      // 26: edgeatlas.v1.RequestResetRequest
-	(*RequestResetResponse)(nil),     // 27: edgeatlas.v1.RequestResetResponse
-	(*CompleteResetRequest)(nil),     // 28: edgeatlas.v1.CompleteResetRequest
-	(*CompleteResetResponse)(nil),    // 29: edgeatlas.v1.CompleteResetResponse
-	(*UpdateSettingsRequest)(nil),    // 30: edgeatlas.v1.UpdateSettingsRequest
-	(*UpdateSettingsResponse)(nil),   // 31: edgeatlas.v1.UpdateSettingsResponse
-	(*RevokeSessionsRequest)(nil),    // 32: edgeatlas.v1.RevokeSessionsRequest
-	(*RevokeSessionsResponse)(nil),   // 33: edgeatlas.v1.RevokeSessionsResponse
-	(*SetAccountStatusRequest)(nil),  // 34: edgeatlas.v1.SetAccountStatusRequest
-	(*SetAccountStatusResponse)(nil), // 35: edgeatlas.v1.SetAccountStatusResponse
-	(*Board)(nil),                    // 36: edgeatlas.v1.Board
-	(*Editorial)(nil),                // 37: edgeatlas.v1.Editorial
-	(*Event)(nil),                    // 38: edgeatlas.v1.Event
-	(*DraftRequest)(nil),             // 39: edgeatlas.v1.DraftRequest
-	(*DraftResponse)(nil),            // 40: edgeatlas.v1.DraftResponse
-	(*PreviewImportRequest)(nil),     // 41: edgeatlas.v1.PreviewImportRequest
-	(*PreviewImportResponse)(nil),    // 42: edgeatlas.v1.PreviewImportResponse
-	(*ConfirmImportRequest)(nil),     // 43: edgeatlas.v1.ConfirmImportRequest
-	(*ConfirmImportResponse)(nil),    // 44: edgeatlas.v1.ConfirmImportResponse
-	(*ReviewRequest)(nil),            // 45: edgeatlas.v1.ReviewRequest
-	(*ReviewResponse)(nil),           // 46: edgeatlas.v1.ReviewResponse
-	(*PublishRequest)(nil),           // 47: edgeatlas.v1.PublishRequest
-	(*PublishResponse)(nil),          // 48: edgeatlas.v1.PublishResponse
-	(*ArchiveRequest)(nil),           // 49: edgeatlas.v1.ArchiveRequest
-	(*ArchiveResponse)(nil),          // 50: edgeatlas.v1.ArchiveResponse
-	(*AuditRequest)(nil),             // 51: edgeatlas.v1.AuditRequest
-	(*AuditResponse)(nil),            // 52: edgeatlas.v1.AuditResponse
-	(*ReleasedRequest)(nil),          // 53: edgeatlas.v1.ReleasedRequest
-	(*ReleasedBoard)(nil),            // 54: edgeatlas.v1.ReleasedBoard
-	(*ReleasedResponse)(nil),         // 55: edgeatlas.v1.ReleasedResponse
-	(*ManagedAccount)(nil),           // 56: edgeatlas.v1.ManagedAccount
-	(*timestamppb.Timestamp)(nil),    // 57: google.protobuf.Timestamp
+	(*Reference)(nil),                // 8: edgeatlas.v1.Reference
+	(*Mode)(nil),                     // 9: edgeatlas.v1.Mode
+	(*Reading)(nil),                  // 10: edgeatlas.v1.Reading
+	(*Selection)(nil),                // 11: edgeatlas.v1.Selection
+	(*CompareRequest)(nil),           // 12: edgeatlas.v1.CompareRequest
+	(*CompareResponse)(nil),          // 13: edgeatlas.v1.CompareResponse
+	(*Facet)(nil),                    // 14: edgeatlas.v1.Facet
+	(*Page)(nil),                     // 15: edgeatlas.v1.Page
+	(*GetVariantRequest)(nil),        // 16: edgeatlas.v1.GetVariantRequest
+	(*GetVariantResponse)(nil),       // 17: edgeatlas.v1.GetVariantResponse
+	(*ListVariantsRequest)(nil),      // 18: edgeatlas.v1.ListVariantsRequest
+	(*ListVariantsResponse)(nil),     // 19: edgeatlas.v1.ListVariantsResponse
+	(*SaveRequest)(nil),              // 20: edgeatlas.v1.SaveRequest
+	(*SaveResponse)(nil),             // 21: edgeatlas.v1.SaveResponse
+	(*SafeUser)(nil),                 // 22: edgeatlas.v1.SafeUser
+	(*CurrentUserRequest)(nil),       // 23: edgeatlas.v1.CurrentUserRequest
+	(*CurrentUserResponse)(nil),      // 24: edgeatlas.v1.CurrentUserResponse
+	(*RegisterRequest)(nil),          // 25: edgeatlas.v1.RegisterRequest
+	(*RegisterResponse)(nil),         // 26: edgeatlas.v1.RegisterResponse
+	(*VerifyRequest)(nil),            // 27: edgeatlas.v1.VerifyRequest
+	(*VerifyResponse)(nil),           // 28: edgeatlas.v1.VerifyResponse
+	(*SignInRequest)(nil),            // 29: edgeatlas.v1.SignInRequest
+	(*SignInResponse)(nil),           // 30: edgeatlas.v1.SignInResponse
+	(*SignOutRequest)(nil),           // 31: edgeatlas.v1.SignOutRequest
+	(*SignOutResponse)(nil),          // 32: edgeatlas.v1.SignOutResponse
+	(*RequestResetRequest)(nil),      // 33: edgeatlas.v1.RequestResetRequest
+	(*RequestResetResponse)(nil),     // 34: edgeatlas.v1.RequestResetResponse
+	(*CompleteResetRequest)(nil),     // 35: edgeatlas.v1.CompleteResetRequest
+	(*CompleteResetResponse)(nil),    // 36: edgeatlas.v1.CompleteResetResponse
+	(*UpdateSettingsRequest)(nil),    // 37: edgeatlas.v1.UpdateSettingsRequest
+	(*UpdateSettingsResponse)(nil),   // 38: edgeatlas.v1.UpdateSettingsResponse
+	(*RevokeSessionsRequest)(nil),    // 39: edgeatlas.v1.RevokeSessionsRequest
+	(*RevokeSessionsResponse)(nil),   // 40: edgeatlas.v1.RevokeSessionsResponse
+	(*SetAccountStatusRequest)(nil),  // 41: edgeatlas.v1.SetAccountStatusRequest
+	(*SetAccountStatusResponse)(nil), // 42: edgeatlas.v1.SetAccountStatusResponse
+	(*Board)(nil),                    // 43: edgeatlas.v1.Board
+	(*Editorial)(nil),                // 44: edgeatlas.v1.Editorial
+	(*Event)(nil),                    // 45: edgeatlas.v1.Event
+	(*DraftRequest)(nil),             // 46: edgeatlas.v1.DraftRequest
+	(*DraftResponse)(nil),            // 47: edgeatlas.v1.DraftResponse
+	(*PreviewImportRequest)(nil),     // 48: edgeatlas.v1.PreviewImportRequest
+	(*PreviewImportResponse)(nil),    // 49: edgeatlas.v1.PreviewImportResponse
+	(*ConfirmImportRequest)(nil),     // 50: edgeatlas.v1.ConfirmImportRequest
+	(*ConfirmImportResponse)(nil),    // 51: edgeatlas.v1.ConfirmImportResponse
+	(*ReviewRequest)(nil),            // 52: edgeatlas.v1.ReviewRequest
+	(*ReviewResponse)(nil),           // 53: edgeatlas.v1.ReviewResponse
+	(*PublishRequest)(nil),           // 54: edgeatlas.v1.PublishRequest
+	(*PublishResponse)(nil),          // 55: edgeatlas.v1.PublishResponse
+	(*ArchiveRequest)(nil),           // 56: edgeatlas.v1.ArchiveRequest
+	(*ArchiveResponse)(nil),          // 57: edgeatlas.v1.ArchiveResponse
+	(*AuditRequest)(nil),             // 58: edgeatlas.v1.AuditRequest
+	(*AuditResponse)(nil),            // 59: edgeatlas.v1.AuditResponse
+	(*ReleasedRequest)(nil),          // 60: edgeatlas.v1.ReleasedRequest
+	(*ReleasedBoard)(nil),            // 61: edgeatlas.v1.ReleasedBoard
+	(*ReleasedResponse)(nil),         // 62: edgeatlas.v1.ReleasedResponse
+	(*ManagedAccount)(nil),           // 63: edgeatlas.v1.ManagedAccount
+	(*timestamppb.Timestamp)(nil),    // 64: google.protobuf.Timestamp
 }
 var file_edgeatlas_v1_foundation_proto_depIdxs = []int32{
-	57, // 0: edgeatlas.v1.Money.observed_at:type_name -> google.protobuf.Timestamp
+	64, // 0: edgeatlas.v1.Money.observed_at:type_name -> google.protobuf.Timestamp
 	6,  // 1: edgeatlas.v1.Product.memory:type_name -> edgeatlas.v1.Capacity
 	5,  // 2: edgeatlas.v1.Product.price:type_name -> edgeatlas.v1.Money
-	7,  // 3: edgeatlas.v1.GetVariantResponse.product:type_name -> edgeatlas.v1.Product
-	8,  // 4: edgeatlas.v1.ListVariantsRequest.page:type_name -> edgeatlas.v1.Page
-	7,  // 5: edgeatlas.v1.ListVariantsResponse.products:type_name -> edgeatlas.v1.Product
-	15, // 6: edgeatlas.v1.CurrentUserResponse.user:type_name -> edgeatlas.v1.SafeUser
-	15, // 7: edgeatlas.v1.SignInResponse.user:type_name -> edgeatlas.v1.SafeUser
-	15, // 8: edgeatlas.v1.UpdateSettingsResponse.user:type_name -> edgeatlas.v1.SafeUser
-	36, // 9: edgeatlas.v1.Editorial.boards:type_name -> edgeatlas.v1.Board
-	36, // 10: edgeatlas.v1.DraftRequest.board:type_name -> edgeatlas.v1.Board
-	37, // 11: edgeatlas.v1.DraftResponse.edit:type_name -> edgeatlas.v1.Editorial
-	37, // 12: edgeatlas.v1.PreviewImportResponse.edit:type_name -> edgeatlas.v1.Editorial
-	37, // 13: edgeatlas.v1.ConfirmImportResponse.edit:type_name -> edgeatlas.v1.Editorial
-	37, // 14: edgeatlas.v1.ReviewResponse.edit:type_name -> edgeatlas.v1.Editorial
-	37, // 15: edgeatlas.v1.PublishResponse.edit:type_name -> edgeatlas.v1.Editorial
-	37, // 16: edgeatlas.v1.ArchiveResponse.edit:type_name -> edgeatlas.v1.Editorial
-	37, // 17: edgeatlas.v1.AuditResponse.edit:type_name -> edgeatlas.v1.Editorial
-	38, // 18: edgeatlas.v1.AuditResponse.events:type_name -> edgeatlas.v1.Event
-	37, // 19: edgeatlas.v1.AuditResponse.history:type_name -> edgeatlas.v1.Editorial
-	56, // 20: edgeatlas.v1.AuditResponse.accounts:type_name -> edgeatlas.v1.ManagedAccount
-	36, // 21: edgeatlas.v1.ReleasedBoard.board:type_name -> edgeatlas.v1.Board
-	54, // 22: edgeatlas.v1.ReleasedResponse.items:type_name -> edgeatlas.v1.ReleasedBoard
-	0,  // 23: edgeatlas.v1.HealthService.Live:input_type -> edgeatlas.v1.LiveRequest
-	2,  // 24: edgeatlas.v1.HealthService.Ready:input_type -> edgeatlas.v1.ReadyRequest
-	9,  // 25: edgeatlas.v1.CatalogueService.GetVariant:input_type -> edgeatlas.v1.GetVariantRequest
-	11, // 26: edgeatlas.v1.CatalogueService.ListVariants:input_type -> edgeatlas.v1.ListVariantsRequest
-	13, // 27: edgeatlas.v1.WorkspaceService.Save:input_type -> edgeatlas.v1.SaveRequest
-	16, // 28: edgeatlas.v1.IdentityService.CurrentUser:input_type -> edgeatlas.v1.CurrentUserRequest
-	18, // 29: edgeatlas.v1.IdentityService.Register:input_type -> edgeatlas.v1.RegisterRequest
-	20, // 30: edgeatlas.v1.IdentityService.Verify:input_type -> edgeatlas.v1.VerifyRequest
-	22, // 31: edgeatlas.v1.IdentityService.SignIn:input_type -> edgeatlas.v1.SignInRequest
-	24, // 32: edgeatlas.v1.IdentityService.SignOut:input_type -> edgeatlas.v1.SignOutRequest
-	26, // 33: edgeatlas.v1.IdentityService.RequestReset:input_type -> edgeatlas.v1.RequestResetRequest
-	28, // 34: edgeatlas.v1.IdentityService.CompleteReset:input_type -> edgeatlas.v1.CompleteResetRequest
-	30, // 35: edgeatlas.v1.IdentityService.UpdateSettings:input_type -> edgeatlas.v1.UpdateSettingsRequest
-	32, // 36: edgeatlas.v1.IdentityService.RevokeSessions:input_type -> edgeatlas.v1.RevokeSessionsRequest
-	34, // 37: edgeatlas.v1.IdentityService.SetAccountStatus:input_type -> edgeatlas.v1.SetAccountStatusRequest
-	39, // 38: edgeatlas.v1.AdministrationService.Draft:input_type -> edgeatlas.v1.DraftRequest
-	41, // 39: edgeatlas.v1.AdministrationService.PreviewImport:input_type -> edgeatlas.v1.PreviewImportRequest
-	43, // 40: edgeatlas.v1.AdministrationService.ConfirmImport:input_type -> edgeatlas.v1.ConfirmImportRequest
-	45, // 41: edgeatlas.v1.AdministrationService.Review:input_type -> edgeatlas.v1.ReviewRequest
-	47, // 42: edgeatlas.v1.AdministrationService.Publish:input_type -> edgeatlas.v1.PublishRequest
-	49, // 43: edgeatlas.v1.AdministrationService.Archive:input_type -> edgeatlas.v1.ArchiveRequest
-	51, // 44: edgeatlas.v1.AdministrationService.Audit:input_type -> edgeatlas.v1.AuditRequest
-	53, // 45: edgeatlas.v1.AdministrationService.Released:input_type -> edgeatlas.v1.ReleasedRequest
-	1,  // 46: edgeatlas.v1.HealthService.Live:output_type -> edgeatlas.v1.LiveResponse
-	3,  // 47: edgeatlas.v1.HealthService.Ready:output_type -> edgeatlas.v1.ReadyResponse
-	10, // 48: edgeatlas.v1.CatalogueService.GetVariant:output_type -> edgeatlas.v1.GetVariantResponse
-	12, // 49: edgeatlas.v1.CatalogueService.ListVariants:output_type -> edgeatlas.v1.ListVariantsResponse
-	14, // 50: edgeatlas.v1.WorkspaceService.Save:output_type -> edgeatlas.v1.SaveResponse
-	17, // 51: edgeatlas.v1.IdentityService.CurrentUser:output_type -> edgeatlas.v1.CurrentUserResponse
-	19, // 52: edgeatlas.v1.IdentityService.Register:output_type -> edgeatlas.v1.RegisterResponse
-	21, // 53: edgeatlas.v1.IdentityService.Verify:output_type -> edgeatlas.v1.VerifyResponse
-	23, // 54: edgeatlas.v1.IdentityService.SignIn:output_type -> edgeatlas.v1.SignInResponse
-	25, // 55: edgeatlas.v1.IdentityService.SignOut:output_type -> edgeatlas.v1.SignOutResponse
-	27, // 56: edgeatlas.v1.IdentityService.RequestReset:output_type -> edgeatlas.v1.RequestResetResponse
-	29, // 57: edgeatlas.v1.IdentityService.CompleteReset:output_type -> edgeatlas.v1.CompleteResetResponse
-	31, // 58: edgeatlas.v1.IdentityService.UpdateSettings:output_type -> edgeatlas.v1.UpdateSettingsResponse
-	33, // 59: edgeatlas.v1.IdentityService.RevokeSessions:output_type -> edgeatlas.v1.RevokeSessionsResponse
-	35, // 60: edgeatlas.v1.IdentityService.SetAccountStatus:output_type -> edgeatlas.v1.SetAccountStatusResponse
-	40, // 61: edgeatlas.v1.AdministrationService.Draft:output_type -> edgeatlas.v1.DraftResponse
-	42, // 62: edgeatlas.v1.AdministrationService.PreviewImport:output_type -> edgeatlas.v1.PreviewImportResponse
-	44, // 63: edgeatlas.v1.AdministrationService.ConfirmImport:output_type -> edgeatlas.v1.ConfirmImportResponse
-	46, // 64: edgeatlas.v1.AdministrationService.Review:output_type -> edgeatlas.v1.ReviewResponse
-	48, // 65: edgeatlas.v1.AdministrationService.Publish:output_type -> edgeatlas.v1.PublishResponse
-	50, // 66: edgeatlas.v1.AdministrationService.Archive:output_type -> edgeatlas.v1.ArchiveResponse
-	52, // 67: edgeatlas.v1.AdministrationService.Audit:output_type -> edgeatlas.v1.AuditResponse
-	55, // 68: edgeatlas.v1.AdministrationService.Released:output_type -> edgeatlas.v1.ReleasedResponse
-	46, // [46:69] is the sub-list for method output_type
-	23, // [23:46] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	43, // 3: edgeatlas.v1.Product.board:type_name -> edgeatlas.v1.Board
+	9,  // 4: edgeatlas.v1.Product.modes:type_name -> edgeatlas.v1.Mode
+	8,  // 5: edgeatlas.v1.Product.sources:type_name -> edgeatlas.v1.Reference
+	10, // 6: edgeatlas.v1.Mode.readings:type_name -> edgeatlas.v1.Reading
+	11, // 7: edgeatlas.v1.CompareRequest.selections:type_name -> edgeatlas.v1.Selection
+	7,  // 8: edgeatlas.v1.CompareResponse.products:type_name -> edgeatlas.v1.Product
+	7,  // 9: edgeatlas.v1.GetVariantResponse.product:type_name -> edgeatlas.v1.Product
+	15, // 10: edgeatlas.v1.ListVariantsRequest.page:type_name -> edgeatlas.v1.Page
+	7,  // 11: edgeatlas.v1.ListVariantsResponse.products:type_name -> edgeatlas.v1.Product
+	14, // 12: edgeatlas.v1.ListVariantsResponse.makers:type_name -> edgeatlas.v1.Facet
+	14, // 13: edgeatlas.v1.ListVariantsResponse.classes:type_name -> edgeatlas.v1.Facet
+	22, // 14: edgeatlas.v1.CurrentUserResponse.user:type_name -> edgeatlas.v1.SafeUser
+	22, // 15: edgeatlas.v1.SignInResponse.user:type_name -> edgeatlas.v1.SafeUser
+	22, // 16: edgeatlas.v1.UpdateSettingsResponse.user:type_name -> edgeatlas.v1.SafeUser
+	43, // 17: edgeatlas.v1.Editorial.boards:type_name -> edgeatlas.v1.Board
+	43, // 18: edgeatlas.v1.DraftRequest.board:type_name -> edgeatlas.v1.Board
+	44, // 19: edgeatlas.v1.DraftResponse.edit:type_name -> edgeatlas.v1.Editorial
+	44, // 20: edgeatlas.v1.PreviewImportResponse.edit:type_name -> edgeatlas.v1.Editorial
+	44, // 21: edgeatlas.v1.ConfirmImportResponse.edit:type_name -> edgeatlas.v1.Editorial
+	44, // 22: edgeatlas.v1.ReviewResponse.edit:type_name -> edgeatlas.v1.Editorial
+	44, // 23: edgeatlas.v1.PublishResponse.edit:type_name -> edgeatlas.v1.Editorial
+	44, // 24: edgeatlas.v1.ArchiveResponse.edit:type_name -> edgeatlas.v1.Editorial
+	44, // 25: edgeatlas.v1.AuditResponse.edit:type_name -> edgeatlas.v1.Editorial
+	45, // 26: edgeatlas.v1.AuditResponse.events:type_name -> edgeatlas.v1.Event
+	44, // 27: edgeatlas.v1.AuditResponse.history:type_name -> edgeatlas.v1.Editorial
+	63, // 28: edgeatlas.v1.AuditResponse.accounts:type_name -> edgeatlas.v1.ManagedAccount
+	43, // 29: edgeatlas.v1.ReleasedBoard.board:type_name -> edgeatlas.v1.Board
+	61, // 30: edgeatlas.v1.ReleasedResponse.items:type_name -> edgeatlas.v1.ReleasedBoard
+	0,  // 31: edgeatlas.v1.HealthService.Live:input_type -> edgeatlas.v1.LiveRequest
+	2,  // 32: edgeatlas.v1.HealthService.Ready:input_type -> edgeatlas.v1.ReadyRequest
+	12, // 33: edgeatlas.v1.ComparisonService.Compare:input_type -> edgeatlas.v1.CompareRequest
+	16, // 34: edgeatlas.v1.CatalogueService.GetVariant:input_type -> edgeatlas.v1.GetVariantRequest
+	18, // 35: edgeatlas.v1.CatalogueService.ListVariants:input_type -> edgeatlas.v1.ListVariantsRequest
+	20, // 36: edgeatlas.v1.WorkspaceService.Save:input_type -> edgeatlas.v1.SaveRequest
+	23, // 37: edgeatlas.v1.IdentityService.CurrentUser:input_type -> edgeatlas.v1.CurrentUserRequest
+	25, // 38: edgeatlas.v1.IdentityService.Register:input_type -> edgeatlas.v1.RegisterRequest
+	27, // 39: edgeatlas.v1.IdentityService.Verify:input_type -> edgeatlas.v1.VerifyRequest
+	29, // 40: edgeatlas.v1.IdentityService.SignIn:input_type -> edgeatlas.v1.SignInRequest
+	31, // 41: edgeatlas.v1.IdentityService.SignOut:input_type -> edgeatlas.v1.SignOutRequest
+	33, // 42: edgeatlas.v1.IdentityService.RequestReset:input_type -> edgeatlas.v1.RequestResetRequest
+	35, // 43: edgeatlas.v1.IdentityService.CompleteReset:input_type -> edgeatlas.v1.CompleteResetRequest
+	37, // 44: edgeatlas.v1.IdentityService.UpdateSettings:input_type -> edgeatlas.v1.UpdateSettingsRequest
+	39, // 45: edgeatlas.v1.IdentityService.RevokeSessions:input_type -> edgeatlas.v1.RevokeSessionsRequest
+	41, // 46: edgeatlas.v1.IdentityService.SetAccountStatus:input_type -> edgeatlas.v1.SetAccountStatusRequest
+	46, // 47: edgeatlas.v1.AdministrationService.Draft:input_type -> edgeatlas.v1.DraftRequest
+	48, // 48: edgeatlas.v1.AdministrationService.PreviewImport:input_type -> edgeatlas.v1.PreviewImportRequest
+	50, // 49: edgeatlas.v1.AdministrationService.ConfirmImport:input_type -> edgeatlas.v1.ConfirmImportRequest
+	52, // 50: edgeatlas.v1.AdministrationService.Review:input_type -> edgeatlas.v1.ReviewRequest
+	54, // 51: edgeatlas.v1.AdministrationService.Publish:input_type -> edgeatlas.v1.PublishRequest
+	56, // 52: edgeatlas.v1.AdministrationService.Archive:input_type -> edgeatlas.v1.ArchiveRequest
+	58, // 53: edgeatlas.v1.AdministrationService.Audit:input_type -> edgeatlas.v1.AuditRequest
+	60, // 54: edgeatlas.v1.AdministrationService.Released:input_type -> edgeatlas.v1.ReleasedRequest
+	1,  // 55: edgeatlas.v1.HealthService.Live:output_type -> edgeatlas.v1.LiveResponse
+	3,  // 56: edgeatlas.v1.HealthService.Ready:output_type -> edgeatlas.v1.ReadyResponse
+	13, // 57: edgeatlas.v1.ComparisonService.Compare:output_type -> edgeatlas.v1.CompareResponse
+	17, // 58: edgeatlas.v1.CatalogueService.GetVariant:output_type -> edgeatlas.v1.GetVariantResponse
+	19, // 59: edgeatlas.v1.CatalogueService.ListVariants:output_type -> edgeatlas.v1.ListVariantsResponse
+	21, // 60: edgeatlas.v1.WorkspaceService.Save:output_type -> edgeatlas.v1.SaveResponse
+	24, // 61: edgeatlas.v1.IdentityService.CurrentUser:output_type -> edgeatlas.v1.CurrentUserResponse
+	26, // 62: edgeatlas.v1.IdentityService.Register:output_type -> edgeatlas.v1.RegisterResponse
+	28, // 63: edgeatlas.v1.IdentityService.Verify:output_type -> edgeatlas.v1.VerifyResponse
+	30, // 64: edgeatlas.v1.IdentityService.SignIn:output_type -> edgeatlas.v1.SignInResponse
+	32, // 65: edgeatlas.v1.IdentityService.SignOut:output_type -> edgeatlas.v1.SignOutResponse
+	34, // 66: edgeatlas.v1.IdentityService.RequestReset:output_type -> edgeatlas.v1.RequestResetResponse
+	36, // 67: edgeatlas.v1.IdentityService.CompleteReset:output_type -> edgeatlas.v1.CompleteResetResponse
+	38, // 68: edgeatlas.v1.IdentityService.UpdateSettings:output_type -> edgeatlas.v1.UpdateSettingsResponse
+	40, // 69: edgeatlas.v1.IdentityService.RevokeSessions:output_type -> edgeatlas.v1.RevokeSessionsResponse
+	42, // 70: edgeatlas.v1.IdentityService.SetAccountStatus:output_type -> edgeatlas.v1.SetAccountStatusResponse
+	47, // 71: edgeatlas.v1.AdministrationService.Draft:output_type -> edgeatlas.v1.DraftResponse
+	49, // 72: edgeatlas.v1.AdministrationService.PreviewImport:output_type -> edgeatlas.v1.PreviewImportResponse
+	51, // 73: edgeatlas.v1.AdministrationService.ConfirmImport:output_type -> edgeatlas.v1.ConfirmImportResponse
+	53, // 74: edgeatlas.v1.AdministrationService.Review:output_type -> edgeatlas.v1.ReviewResponse
+	55, // 75: edgeatlas.v1.AdministrationService.Publish:output_type -> edgeatlas.v1.PublishResponse
+	57, // 76: edgeatlas.v1.AdministrationService.Archive:output_type -> edgeatlas.v1.ArchiveResponse
+	59, // 77: edgeatlas.v1.AdministrationService.Audit:output_type -> edgeatlas.v1.AuditResponse
+	62, // 78: edgeatlas.v1.AdministrationService.Released:output_type -> edgeatlas.v1.ReleasedResponse
+	55, // [55:79] is the sub-list for method output_type
+	31, // [31:55] is the sub-list for method input_type
+	31, // [31:31] is the sub-list for extension type_name
+	31, // [31:31] is the sub-list for extension extendee
+	0,  // [0:31] is the sub-list for field type_name
 }
 
 func init() { file_edgeatlas_v1_foundation_proto_init() }
@@ -3827,18 +4637,19 @@ func file_edgeatlas_v1_foundation_proto_init() {
 		return
 	}
 	file_edgeatlas_v1_foundation_proto_msgTypes[6].OneofWrappers = []any{}
-	file_edgeatlas_v1_foundation_proto_msgTypes[8].OneofWrappers = []any{}
-	file_edgeatlas_v1_foundation_proto_msgTypes[9].OneofWrappers = []any{}
 	file_edgeatlas_v1_foundation_proto_msgTypes[11].OneofWrappers = []any{}
+	file_edgeatlas_v1_foundation_proto_msgTypes[15].OneofWrappers = []any{}
+	file_edgeatlas_v1_foundation_proto_msgTypes[16].OneofWrappers = []any{}
+	file_edgeatlas_v1_foundation_proto_msgTypes[18].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_edgeatlas_v1_foundation_proto_rawDesc), len(file_edgeatlas_v1_foundation_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   57,
+			NumMessages:   64,
 			NumExtensions: 0,
-			NumServices:   5,
+			NumServices:   6,
 		},
 		GoTypes:           file_edgeatlas_v1_foundation_proto_goTypes,
 		DependencyIndexes: file_edgeatlas_v1_foundation_proto_depIdxs,

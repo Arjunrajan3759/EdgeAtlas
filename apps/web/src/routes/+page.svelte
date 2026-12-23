@@ -23,6 +23,13 @@
         <SlidersHorizontal size={17} />Find a board
       </a>
     </div>
+    <a class="inline-flex underline" href={resolve("/explore?directory=1")}>
+      Manufacturers
+    </a>
+    ·
+    <a class="inline-flex underline" href={resolve("/samples")}>
+      Explore samples
+    </a>
   </div>
   <Board />
 </section>

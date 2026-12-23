@@ -58,6 +58,6 @@ for line in text.splitlines():
     assert row["request_id"] and row["method"] and row["duration_us"]>=0
     if row["outcome"] not in seen: print(line)
     seen.add(row["outcome"])
-assert {"ok","invalid_argument","unauthenticated","unimplemented","unavailable","not_found"} <= seen
+assert {"ok","invalid_argument","unauthenticated","failed_precondition","unavailable","not_found"} <= seen
 '
 echo 'RPC round trip, validation, access, outage and diagnostic checks passed'

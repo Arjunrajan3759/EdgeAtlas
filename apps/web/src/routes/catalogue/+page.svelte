@@ -29,7 +29,7 @@
         {#each item.board ? [item.board] : [] as b (b.model)}
           <article>
             <p class="eyebrow">{b.maker} / {b.category}</p>
-            <h2>{b.model}</h2>
+            <h2><a href={resolve(`/explore?id=${item.id}`)}>{b.model}</a></h2>
             <p>{b.ai} - {b.profile}</p>
             {#if item.metricState === "disputed"}<strong>
                 Disputed AI peak

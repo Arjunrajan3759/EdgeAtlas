@@ -23,6 +23,8 @@ const _ = connect.IsAtLeastVersion1_13_0
 const (
 	// HealthServiceName is the fully-qualified name of the HealthService service.
 	HealthServiceName = "edgeatlas.v1.HealthService"
+	// ComparisonServiceName is the fully-qualified name of the ComparisonService service.
+	ComparisonServiceName = "edgeatlas.v1.ComparisonService"
 	// CatalogueServiceName is the fully-qualified name of the CatalogueService service.
 	CatalogueServiceName = "edgeatlas.v1.CatalogueService"
 	// WorkspaceServiceName is the fully-qualified name of the WorkspaceService service.
@@ -45,6 +47,9 @@ const (
 	HealthServiceLiveProcedure = "/edgeatlas.v1.HealthService/Live"
 	// HealthServiceReadyProcedure is the fully-qualified name of the HealthService's Ready RPC.
 	HealthServiceReadyProcedure = "/edgeatlas.v1.HealthService/Ready"
+	// ComparisonServiceCompareProcedure is the fully-qualified name of the ComparisonService's Compare
+	// RPC.
+	ComparisonServiceCompareProcedure = "/edgeatlas.v1.ComparisonService/Compare"
 	// CatalogueServiceGetVariantProcedure is the fully-qualified name of the CatalogueService's
 	// GetVariant RPC.
 	CatalogueServiceGetVariantProcedure = "/edgeatlas.v1.CatalogueService/GetVariant"
@@ -200,6 +205,76 @@ func (UnimplementedHealthServiceHandler) Live(context.Context, *connect.Request[
 
 func (UnimplementedHealthServiceHandler) Ready(context.Context, *connect.Request[v1.ReadyRequest]) (*connect.Response[v1.ReadyResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.HealthService.Ready is not implemented"))
+}
+
+// ComparisonServiceClient is a client for the edgeatlas.v1.ComparisonService service.
+type ComparisonServiceClient interface {
+	Compare(context.Context, *connect.Request[v1.CompareRequest]) (*connect.Response[v1.CompareResponse], error)
+}
+
+// NewComparisonServiceClient constructs a client for the edgeatlas.v1.ComparisonService service. By
+// default, it uses the Connect protocol with the binary Protobuf Codec, asks for gzipped responses,
+// and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply the
+// connect.WithGRPC() or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewComparisonServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) ComparisonServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	comparisonServiceMethods := v1.File_edgeatlas_v1_foundation_proto.Services().ByName("ComparisonService").Methods()
+	return &comparisonServiceClient{
+		compare: connect.NewClient[v1.CompareRequest, v1.CompareResponse](
+			httpClient,
+			baseURL+ComparisonServiceCompareProcedure,
+			connect.WithSchema(comparisonServiceMethods.ByName("Compare")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// comparisonServiceClient implements ComparisonServiceClient.
+type comparisonServiceClient struct {
+	compare *connect.Client[v1.CompareRequest, v1.CompareResponse]
+}
+
+// Compare calls edgeatlas.v1.ComparisonService.Compare.
+func (c *comparisonServiceClient) Compare(ctx context.Context, req *connect.Request[v1.CompareRequest]) (*connect.Response[v1.CompareResponse], error) {
+	return c.compare.CallUnary(ctx, req)
+}
+
+// ComparisonServiceHandler is an implementation of the edgeatlas.v1.ComparisonService service.
+type ComparisonServiceHandler interface {
+	Compare(context.Context, *connect.Request[v1.CompareRequest]) (*connect.Response[v1.CompareResponse], error)
+}
+
+// NewComparisonServiceHandler builds an HTTP handler from the service implementation. It returns
+// the path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewComparisonServiceHandler(svc ComparisonServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	comparisonServiceMethods := v1.File_edgeatlas_v1_foundation_proto.Services().ByName("ComparisonService").Methods()
+	comparisonServiceCompareHandler := connect.NewUnaryHandler(
+		ComparisonServiceCompareProcedure,
+		svc.Compare,
+		connect.WithSchema(comparisonServiceMethods.ByName("Compare")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/edgeatlas.v1.ComparisonService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case ComparisonServiceCompareProcedure:
+			comparisonServiceCompareHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedComparisonServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedComparisonServiceHandler struct{}
+
+func (UnimplementedComparisonServiceHandler) Compare(context.Context, *connect.Request[v1.CompareRequest]) (*connect.Response[v1.CompareResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.ComparisonService.Compare is not implemented"))
 }
 
 // CatalogueServiceClient is a client for the edgeatlas.v1.CatalogueService service.

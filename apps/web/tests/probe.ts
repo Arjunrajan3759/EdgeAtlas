@@ -62,9 +62,12 @@ export async function probe(base = "/rpc") {
     }),
   );
   await denied(Code.Unauthenticated, workspace.save({ name: "P3_CANARY" }));
+  const list = await catalogue.listVariants({ page: { size: 20 } });
+  if (list.releaseId !== releaseId || list.total !== list.products.length)
+    throw Error("unexpected publication");
   await denied(
-    Code.Unimplemented,
-    catalogue.listVariants({ page: { size: 20 } }),
+    Code.FailedPrecondition,
+    catalogue.listVariants({ releaseId: id }),
   );
   return JSON.stringify({ releaseId, product: p }, (_, v) =>
     typeof v === "bigint" ? v.toString() : v,

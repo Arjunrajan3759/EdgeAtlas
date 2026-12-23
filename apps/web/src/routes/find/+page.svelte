@@ -9,7 +9,7 @@
   <p class="eyebrow">Hardware guide</p>
   <h1>Find a board</h1>
   <p class="intro">
-    Choose the closest use case to explore a sample of that hardware class.
+    Choose the closest use case to explore published hardware in that class.
   </p>
   {#each classes as item (item.id)}
     <a class="guide item" href={resolve(`/explore?class=${item.slug}`)}>

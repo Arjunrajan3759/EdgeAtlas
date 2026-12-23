@@ -1,5 +1,19 @@
 import { getContext } from "svelte";
 export class Tray {
+  products = $state<{ id: string; model: string }[]>([]);
+  pending = $state<{ id: string; model: string } | null>(null);
+  choose(p: { id: string; model: string }) {
+    const item = { id: p.id, model: p.model };
+    if (this.products.some((x) => x.id === p.id)) {
+      this.products = this.products.filter((x) => x.id !== p.id);
+      this.notify(p.model + " removed");
+    } else if (this.products.length === 4) {
+      this.pending = item;
+    } else {
+      this.products.push(item);
+      this.notify(p.model + " added to comparison");
+    }
+  }
   selected = $state<number[]>([]);
   message = $state("");
   timer: ReturnType<typeof setTimeout> | undefined;

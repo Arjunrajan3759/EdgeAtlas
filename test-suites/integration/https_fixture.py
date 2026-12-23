@@ -1,7 +1,7 @@
 """Only run through scripts/p5 or scripts/p6 with disposable Compose resources."""
 import base64, concurrent.futures, copy, hmac, http.client, json, os, secrets, ssl, subprocess, time
 project = os.environ["COMPOSE_PROJECT_NAME"]
-assert project.startswith(("eap5","eap6")) and len(project) == 16
+assert project.startswith(("eap5","eap6","eap7")) and len(project) == 16
 port = int(os.environ["P5_PORT"])
 origin = f"https://localhost:{port}"
 password, replacement = secrets.token_urlsafe(24), secrets.token_urlsafe(24)
