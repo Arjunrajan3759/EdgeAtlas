@@ -150,6 +150,9 @@
     <fieldset disabled={busy}>
       {#if user}
         <h2>{user.email}</h2>
+        {#if user.role === "admin"}<a href={resolve("/admin")}>
+            Catalogue administration
+          </a>{/if}
         <label>
           Preferred theme<select bind:value={theme}>
             <option>light</option><option>dark</option>

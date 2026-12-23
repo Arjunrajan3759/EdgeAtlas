@@ -44,6 +44,8 @@ LEFT JOIN LATERAL (
  JOIN fact f ON f.id=offer.fact_id
  WHERE offer.revision_id=r.id AND f.state='known' AND offer.stock='in'
  AND offer.country='IN' AND offer.currency='INR'
+ AND offer.observed BETWEEN now()-interval '720 hours' AND now() AND offer.bundle='board'
+ AND EXISTS (SELECT FROM evidence e WHERE e.fact_id=f.id)
  ORDER BY offer.amount,offer.observed DESC,offer.id LIMIT 1
 ) o ON true
 WHERE l.variant_id=$1 AND r.state='published'

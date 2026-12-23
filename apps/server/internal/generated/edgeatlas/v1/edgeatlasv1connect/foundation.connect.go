@@ -29,6 +29,8 @@ const (
 	WorkspaceServiceName = "edgeatlas.v1.WorkspaceService"
 	// IdentityServiceName is the fully-qualified name of the IdentityService service.
 	IdentityServiceName = "edgeatlas.v1.IdentityService"
+	// AdministrationServiceName is the fully-qualified name of the AdministrationService service.
+	AdministrationServiceName = "edgeatlas.v1.AdministrationService"
 )
 
 // These constants are the fully-qualified names of the RPCs defined in this package. They're
@@ -78,6 +80,30 @@ const (
 	// IdentityServiceSetAccountStatusProcedure is the fully-qualified name of the IdentityService's
 	// SetAccountStatus RPC.
 	IdentityServiceSetAccountStatusProcedure = "/edgeatlas.v1.IdentityService/SetAccountStatus"
+	// AdministrationServiceDraftProcedure is the fully-qualified name of the AdministrationService's
+	// Draft RPC.
+	AdministrationServiceDraftProcedure = "/edgeatlas.v1.AdministrationService/Draft"
+	// AdministrationServicePreviewImportProcedure is the fully-qualified name of the
+	// AdministrationService's PreviewImport RPC.
+	AdministrationServicePreviewImportProcedure = "/edgeatlas.v1.AdministrationService/PreviewImport"
+	// AdministrationServiceConfirmImportProcedure is the fully-qualified name of the
+	// AdministrationService's ConfirmImport RPC.
+	AdministrationServiceConfirmImportProcedure = "/edgeatlas.v1.AdministrationService/ConfirmImport"
+	// AdministrationServiceReviewProcedure is the fully-qualified name of the AdministrationService's
+	// Review RPC.
+	AdministrationServiceReviewProcedure = "/edgeatlas.v1.AdministrationService/Review"
+	// AdministrationServicePublishProcedure is the fully-qualified name of the AdministrationService's
+	// Publish RPC.
+	AdministrationServicePublishProcedure = "/edgeatlas.v1.AdministrationService/Publish"
+	// AdministrationServiceArchiveProcedure is the fully-qualified name of the AdministrationService's
+	// Archive RPC.
+	AdministrationServiceArchiveProcedure = "/edgeatlas.v1.AdministrationService/Archive"
+	// AdministrationServiceAuditProcedure is the fully-qualified name of the AdministrationService's
+	// Audit RPC.
+	AdministrationServiceAuditProcedure = "/edgeatlas.v1.AdministrationService/Audit"
+	// AdministrationServiceReleasedProcedure is the fully-qualified name of the AdministrationService's
+	// Released RPC.
+	AdministrationServiceReleasedProcedure = "/edgeatlas.v1.AdministrationService/Released"
 )
 
 // HealthServiceClient is a client for the edgeatlas.v1.HealthService service.
@@ -644,4 +670,257 @@ func (UnimplementedIdentityServiceHandler) RevokeSessions(context.Context, *conn
 
 func (UnimplementedIdentityServiceHandler) SetAccountStatus(context.Context, *connect.Request[v1.SetAccountStatusRequest]) (*connect.Response[v1.SetAccountStatusResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.IdentityService.SetAccountStatus is not implemented"))
+}
+
+// AdministrationServiceClient is a client for the edgeatlas.v1.AdministrationService service.
+type AdministrationServiceClient interface {
+	Draft(context.Context, *connect.Request[v1.DraftRequest]) (*connect.Response[v1.DraftResponse], error)
+	PreviewImport(context.Context, *connect.Request[v1.PreviewImportRequest]) (*connect.Response[v1.PreviewImportResponse], error)
+	ConfirmImport(context.Context, *connect.Request[v1.ConfirmImportRequest]) (*connect.Response[v1.ConfirmImportResponse], error)
+	Review(context.Context, *connect.Request[v1.ReviewRequest]) (*connect.Response[v1.ReviewResponse], error)
+	Publish(context.Context, *connect.Request[v1.PublishRequest]) (*connect.Response[v1.PublishResponse], error)
+	Archive(context.Context, *connect.Request[v1.ArchiveRequest]) (*connect.Response[v1.ArchiveResponse], error)
+	Audit(context.Context, *connect.Request[v1.AuditRequest]) (*connect.Response[v1.AuditResponse], error)
+	Released(context.Context, *connect.Request[v1.ReleasedRequest]) (*connect.Response[v1.ReleasedResponse], error)
+}
+
+// NewAdministrationServiceClient constructs a client for the edgeatlas.v1.AdministrationService
+// service. By default, it uses the Connect protocol with the binary Protobuf Codec, asks for
+// gzipped responses, and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply
+// the connect.WithGRPC() or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewAdministrationServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) AdministrationServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	administrationServiceMethods := v1.File_edgeatlas_v1_foundation_proto.Services().ByName("AdministrationService").Methods()
+	return &administrationServiceClient{
+		draft: connect.NewClient[v1.DraftRequest, v1.DraftResponse](
+			httpClient,
+			baseURL+AdministrationServiceDraftProcedure,
+			connect.WithSchema(administrationServiceMethods.ByName("Draft")),
+			connect.WithClientOptions(opts...),
+		),
+		previewImport: connect.NewClient[v1.PreviewImportRequest, v1.PreviewImportResponse](
+			httpClient,
+			baseURL+AdministrationServicePreviewImportProcedure,
+			connect.WithSchema(administrationServiceMethods.ByName("PreviewImport")),
+			connect.WithClientOptions(opts...),
+		),
+		confirmImport: connect.NewClient[v1.ConfirmImportRequest, v1.ConfirmImportResponse](
+			httpClient,
+			baseURL+AdministrationServiceConfirmImportProcedure,
+			connect.WithSchema(administrationServiceMethods.ByName("ConfirmImport")),
+			connect.WithClientOptions(opts...),
+		),
+		review: connect.NewClient[v1.ReviewRequest, v1.ReviewResponse](
+			httpClient,
+			baseURL+AdministrationServiceReviewProcedure,
+			connect.WithSchema(administrationServiceMethods.ByName("Review")),
+			connect.WithClientOptions(opts...),
+		),
+		publish: connect.NewClient[v1.PublishRequest, v1.PublishResponse](
+			httpClient,
+			baseURL+AdministrationServicePublishProcedure,
+			connect.WithSchema(administrationServiceMethods.ByName("Publish")),
+			connect.WithClientOptions(opts...),
+		),
+		archive: connect.NewClient[v1.ArchiveRequest, v1.ArchiveResponse](
+			httpClient,
+			baseURL+AdministrationServiceArchiveProcedure,
+			connect.WithSchema(administrationServiceMethods.ByName("Archive")),
+			connect.WithClientOptions(opts...),
+		),
+		audit: connect.NewClient[v1.AuditRequest, v1.AuditResponse](
+			httpClient,
+			baseURL+AdministrationServiceAuditProcedure,
+			connect.WithSchema(administrationServiceMethods.ByName("Audit")),
+			connect.WithClientOptions(opts...),
+		),
+		released: connect.NewClient[v1.ReleasedRequest, v1.ReleasedResponse](
+			httpClient,
+			baseURL+AdministrationServiceReleasedProcedure,
+			connect.WithSchema(administrationServiceMethods.ByName("Released")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// administrationServiceClient implements AdministrationServiceClient.
+type administrationServiceClient struct {
+	draft         *connect.Client[v1.DraftRequest, v1.DraftResponse]
+	previewImport *connect.Client[v1.PreviewImportRequest, v1.PreviewImportResponse]
+	confirmImport *connect.Client[v1.ConfirmImportRequest, v1.ConfirmImportResponse]
+	review        *connect.Client[v1.ReviewRequest, v1.ReviewResponse]
+	publish       *connect.Client[v1.PublishRequest, v1.PublishResponse]
+	archive       *connect.Client[v1.ArchiveRequest, v1.ArchiveResponse]
+	audit         *connect.Client[v1.AuditRequest, v1.AuditResponse]
+	released      *connect.Client[v1.ReleasedRequest, v1.ReleasedResponse]
+}
+
+// Draft calls edgeatlas.v1.AdministrationService.Draft.
+func (c *administrationServiceClient) Draft(ctx context.Context, req *connect.Request[v1.DraftRequest]) (*connect.Response[v1.DraftResponse], error) {
+	return c.draft.CallUnary(ctx, req)
+}
+
+// PreviewImport calls edgeatlas.v1.AdministrationService.PreviewImport.
+func (c *administrationServiceClient) PreviewImport(ctx context.Context, req *connect.Request[v1.PreviewImportRequest]) (*connect.Response[v1.PreviewImportResponse], error) {
+	return c.previewImport.CallUnary(ctx, req)
+}
+
+// ConfirmImport calls edgeatlas.v1.AdministrationService.ConfirmImport.
+func (c *administrationServiceClient) ConfirmImport(ctx context.Context, req *connect.Request[v1.ConfirmImportRequest]) (*connect.Response[v1.ConfirmImportResponse], error) {
+	return c.confirmImport.CallUnary(ctx, req)
+}
+
+// Review calls edgeatlas.v1.AdministrationService.Review.
+func (c *administrationServiceClient) Review(ctx context.Context, req *connect.Request[v1.ReviewRequest]) (*connect.Response[v1.ReviewResponse], error) {
+	return c.review.CallUnary(ctx, req)
+}
+
+// Publish calls edgeatlas.v1.AdministrationService.Publish.
+func (c *administrationServiceClient) Publish(ctx context.Context, req *connect.Request[v1.PublishRequest]) (*connect.Response[v1.PublishResponse], error) {
+	return c.publish.CallUnary(ctx, req)
+}
+
+// Archive calls edgeatlas.v1.AdministrationService.Archive.
+func (c *administrationServiceClient) Archive(ctx context.Context, req *connect.Request[v1.ArchiveRequest]) (*connect.Response[v1.ArchiveResponse], error) {
+	return c.archive.CallUnary(ctx, req)
+}
+
+// Audit calls edgeatlas.v1.AdministrationService.Audit.
+func (c *administrationServiceClient) Audit(ctx context.Context, req *connect.Request[v1.AuditRequest]) (*connect.Response[v1.AuditResponse], error) {
+	return c.audit.CallUnary(ctx, req)
+}
+
+// Released calls edgeatlas.v1.AdministrationService.Released.
+func (c *administrationServiceClient) Released(ctx context.Context, req *connect.Request[v1.ReleasedRequest]) (*connect.Response[v1.ReleasedResponse], error) {
+	return c.released.CallUnary(ctx, req)
+}
+
+// AdministrationServiceHandler is an implementation of the edgeatlas.v1.AdministrationService
+// service.
+type AdministrationServiceHandler interface {
+	Draft(context.Context, *connect.Request[v1.DraftRequest]) (*connect.Response[v1.DraftResponse], error)
+	PreviewImport(context.Context, *connect.Request[v1.PreviewImportRequest]) (*connect.Response[v1.PreviewImportResponse], error)
+	ConfirmImport(context.Context, *connect.Request[v1.ConfirmImportRequest]) (*connect.Response[v1.ConfirmImportResponse], error)
+	Review(context.Context, *connect.Request[v1.ReviewRequest]) (*connect.Response[v1.ReviewResponse], error)
+	Publish(context.Context, *connect.Request[v1.PublishRequest]) (*connect.Response[v1.PublishResponse], error)
+	Archive(context.Context, *connect.Request[v1.ArchiveRequest]) (*connect.Response[v1.ArchiveResponse], error)
+	Audit(context.Context, *connect.Request[v1.AuditRequest]) (*connect.Response[v1.AuditResponse], error)
+	Released(context.Context, *connect.Request[v1.ReleasedRequest]) (*connect.Response[v1.ReleasedResponse], error)
+}
+
+// NewAdministrationServiceHandler builds an HTTP handler from the service implementation. It
+// returns the path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewAdministrationServiceHandler(svc AdministrationServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	administrationServiceMethods := v1.File_edgeatlas_v1_foundation_proto.Services().ByName("AdministrationService").Methods()
+	administrationServiceDraftHandler := connect.NewUnaryHandler(
+		AdministrationServiceDraftProcedure,
+		svc.Draft,
+		connect.WithSchema(administrationServiceMethods.ByName("Draft")),
+		connect.WithHandlerOptions(opts...),
+	)
+	administrationServicePreviewImportHandler := connect.NewUnaryHandler(
+		AdministrationServicePreviewImportProcedure,
+		svc.PreviewImport,
+		connect.WithSchema(administrationServiceMethods.ByName("PreviewImport")),
+		connect.WithHandlerOptions(opts...),
+	)
+	administrationServiceConfirmImportHandler := connect.NewUnaryHandler(
+		AdministrationServiceConfirmImportProcedure,
+		svc.ConfirmImport,
+		connect.WithSchema(administrationServiceMethods.ByName("ConfirmImport")),
+		connect.WithHandlerOptions(opts...),
+	)
+	administrationServiceReviewHandler := connect.NewUnaryHandler(
+		AdministrationServiceReviewProcedure,
+		svc.Review,
+		connect.WithSchema(administrationServiceMethods.ByName("Review")),
+		connect.WithHandlerOptions(opts...),
+	)
+	administrationServicePublishHandler := connect.NewUnaryHandler(
+		AdministrationServicePublishProcedure,
+		svc.Publish,
+		connect.WithSchema(administrationServiceMethods.ByName("Publish")),
+		connect.WithHandlerOptions(opts...),
+	)
+	administrationServiceArchiveHandler := connect.NewUnaryHandler(
+		AdministrationServiceArchiveProcedure,
+		svc.Archive,
+		connect.WithSchema(administrationServiceMethods.ByName("Archive")),
+		connect.WithHandlerOptions(opts...),
+	)
+	administrationServiceAuditHandler := connect.NewUnaryHandler(
+		AdministrationServiceAuditProcedure,
+		svc.Audit,
+		connect.WithSchema(administrationServiceMethods.ByName("Audit")),
+		connect.WithHandlerOptions(opts...),
+	)
+	administrationServiceReleasedHandler := connect.NewUnaryHandler(
+		AdministrationServiceReleasedProcedure,
+		svc.Released,
+		connect.WithSchema(administrationServiceMethods.ByName("Released")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/edgeatlas.v1.AdministrationService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case AdministrationServiceDraftProcedure:
+			administrationServiceDraftHandler.ServeHTTP(w, r)
+		case AdministrationServicePreviewImportProcedure:
+			administrationServicePreviewImportHandler.ServeHTTP(w, r)
+		case AdministrationServiceConfirmImportProcedure:
+			administrationServiceConfirmImportHandler.ServeHTTP(w, r)
+		case AdministrationServiceReviewProcedure:
+			administrationServiceReviewHandler.ServeHTTP(w, r)
+		case AdministrationServicePublishProcedure:
+			administrationServicePublishHandler.ServeHTTP(w, r)
+		case AdministrationServiceArchiveProcedure:
+			administrationServiceArchiveHandler.ServeHTTP(w, r)
+		case AdministrationServiceAuditProcedure:
+			administrationServiceAuditHandler.ServeHTTP(w, r)
+		case AdministrationServiceReleasedProcedure:
+			administrationServiceReleasedHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedAdministrationServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedAdministrationServiceHandler struct{}
+
+func (UnimplementedAdministrationServiceHandler) Draft(context.Context, *connect.Request[v1.DraftRequest]) (*connect.Response[v1.DraftResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.AdministrationService.Draft is not implemented"))
+}
+
+func (UnimplementedAdministrationServiceHandler) PreviewImport(context.Context, *connect.Request[v1.PreviewImportRequest]) (*connect.Response[v1.PreviewImportResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.AdministrationService.PreviewImport is not implemented"))
+}
+
+func (UnimplementedAdministrationServiceHandler) ConfirmImport(context.Context, *connect.Request[v1.ConfirmImportRequest]) (*connect.Response[v1.ConfirmImportResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.AdministrationService.ConfirmImport is not implemented"))
+}
+
+func (UnimplementedAdministrationServiceHandler) Review(context.Context, *connect.Request[v1.ReviewRequest]) (*connect.Response[v1.ReviewResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.AdministrationService.Review is not implemented"))
+}
+
+func (UnimplementedAdministrationServiceHandler) Publish(context.Context, *connect.Request[v1.PublishRequest]) (*connect.Response[v1.PublishResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.AdministrationService.Publish is not implemented"))
+}
+
+func (UnimplementedAdministrationServiceHandler) Archive(context.Context, *connect.Request[v1.ArchiveRequest]) (*connect.Response[v1.ArchiveResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.AdministrationService.Archive is not implemented"))
+}
+
+func (UnimplementedAdministrationServiceHandler) Audit(context.Context, *connect.Request[v1.AuditRequest]) (*connect.Response[v1.AuditResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.AdministrationService.Audit is not implemented"))
+}
+
+func (UnimplementedAdministrationServiceHandler) Released(context.Context, *connect.Request[v1.ReleasedRequest]) (*connect.Response[v1.ReleasedResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.AdministrationService.Released is not implemented"))
 }

@@ -126,3 +126,95 @@ message RevokeSessionsRequest {  }
 message RevokeSessionsResponse { bool revoked = 1; }
 message SetAccountStatusRequest { string id = 1; bool active = 2; string role = 3; uint32 version = 4; string reason = 5; }
 message SetAccountStatusResponse { uint32 version = 1; }
+
+service AdministrationService {
+  rpc Draft(DraftRequest) returns (DraftResponse);
+  rpc PreviewImport(PreviewImportRequest) returns (PreviewImportResponse);
+  rpc ConfirmImport(ConfirmImportRequest) returns (ConfirmImportResponse);
+  rpc Review(ReviewRequest) returns (ReviewResponse);
+  rpc Publish(PublishRequest) returns (PublishResponse);
+  rpc Archive(ArchiveRequest) returns (ArchiveResponse);
+  rpc Audit(AuditRequest) returns (AuditResponse);
+  rpc Released(ReleasedRequest) returns (ReleasedResponse);
+}
+message Board {
+  string maker = 1;
+  string family = 2;
+  string model = 3;
+  string part = 4;
+  string category = 5;
+  string host = 6;
+  string lifecycle = 7;
+  string profile = 8;
+  string compatibility = 9;
+  string ai = 10;
+  string value = 11;
+  string unit = 12;
+  string scope = 13;
+  string url = 14;
+  string title = 15;
+  string section = 16;
+  string retrieved = 17;
+  string lifecycle_url = 18;
+  string lifecycle_date = 19;
+  string compatibility_url = 20;
+  string compatibility_date = 21;
+  string other_value = 22;
+  string other_url = 23;
+  string other_date = 24;
+  string seller = 25;
+  string amount = 26;
+  string country = 27;
+  string currency = 28;
+  string stock = 29;
+  string observed = 30;
+  string offer_url = 31;
+  string bundle = 32;
+}
+message Editorial {
+  string id = 1;
+  uint32 version = 2;
+  string state = 3;
+  repeated Board boards = 4;
+  repeated string issues = 5;
+  string release = 6;
+  string job_id = 7;
+}
+message Event {
+  string actor = 1;
+  string occurred = 2;
+  string action = 3;
+  string target = 4;
+  string reason = 5;
+  string changes = 6;
+}
+message DraftRequest { Board board = 1; string id = 2; uint32 version = 3; string reason = 4; string key = 5; }
+message DraftResponse { Editorial edit = 1;  }
+message PreviewImportRequest { string csv = 1; }
+message PreviewImportResponse { Editorial edit = 1;  }
+message ConfirmImportRequest { string id = 1; uint32 version = 2; string reason = 3; string key = 4; }
+message ConfirmImportResponse { Editorial edit = 1;  }
+message ReviewRequest { string id = 1; uint32 version = 2; string reason = 3; }
+message ReviewResponse { Editorial edit = 1;  }
+message PublishRequest { string id = 1; uint32 version = 2; string reason = 3; }
+message PublishResponse { Editorial edit = 1;  }
+message ArchiveRequest { string id = 1; uint32 version = 2; string reason = 3; }
+message ArchiveResponse { Editorial edit = 1;  }
+message AuditRequest { string id = 1; uint32 version = 2; }
+message AuditResponse { Editorial edit = 1; repeated Event events = 2; repeated Editorial history = 3; repeated ManagedAccount accounts = 4; }
+message ReleasedRequest { string country = 1; string currency = 2; string bundle = 3; uint32 page = 4; }
+message ReleasedBoard {
+  Board board = 1;
+  string id = 2;
+  string revision = 3;
+  string metric_state = 4;
+  bool stale = 5;
+  bool eligible_offer = 6;
+  uint32 version = 7;
+}
+message ReleasedResponse {
+  string release = 1;
+  repeated ReleasedBoard items = 2;
+  uint32 total = 3;
+}
+message ManagedAccount { string id = 1; string email = 2; string role = 3; bool active = 4; uint32 version = 5; }

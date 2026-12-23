@@ -20,6 +20,7 @@ sql(){ "${dc[@]}" exec -T postgres psql -X -v ON_ERROR_STOP=1 -U edge -d edge -A
 test "$(echo 'select count(*) from manufacturer' | sql)" = 0
 echo "INSERT INTO manufacturer(id,slug,name) VALUES(md5('maker')::uuid,'test','Test');" | sql
 sql <database/fixtures/p2.sql
+sql <database/fixtures/preview.sql
 docker run -d --rm --network "${COMPOSE_PROJECT_NAME}_default" --name "$vite" edgeatlas-web-tools sh -ec 'node tests/build-probe.mjs; pnpm dev --host 0.0.0.0' >/dev/null
 for i in {1..60};do
   if docker logs "$vite" 2>&1 | grep -q 'ready in';then break;fi

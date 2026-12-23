@@ -13,7 +13,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file edgeatlas/v1/foundation.proto.
  */
 export const file_edgeatlas_v1_foundation: GenFile = /*@__PURE__*/
-  fileDesc("Ch1lZGdlYXRsYXMvdjEvZm91bmRhdGlvbi5wcm90bxIMZWRnZWF0bGFzLnYxIg0KC0xpdmVSZXF1ZXN0IhwKDExpdmVSZXNwb25zZRIMCgRsaXZlGAEgASgIIg4KDFJlYWR5UmVxdWVzdCIeCg1SZWFkeVJlc3BvbnNlEg0KBXJlYWR5GAEgASgIIjAKC0Vycm9yRGV0YWlsEhIKCnJlcXVlc3RfaWQYASABKAkSDQoFZmllbGQYAiABKAkiWgoFTW9uZXkSEAoIY3VycmVuY3kYASABKAkSDgoGYW1vdW50GAIgASgJEi8KC29ic2VydmVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCI2CghDYXBhY2l0eRISCgV2YWx1ZRgBIAEoBEgAiAEBEgwKBHVuaXQYAiABKAlCCAoGX3ZhbHVlIoUBCgdQcm9kdWN0EgoKAmlkGAEgASgJEhMKC3JldmlzaW9uX2lkGAIgASgJEg0KBW1vZGVsGAMgASgJEiYKBm1lbW9yeRgEIAMoCzIWLmVkZ2VhdGxhcy52MS5DYXBhY2l0eRIiCgVwcmljZRgFIAEoCzITLmVkZ2VhdGxhcy52MS5Nb25leSJWCgRQYWdlEhwKBm51bWJlchgBIAEoDUIHukgEKgIgAEgAiAEBEhwKBHNpemUYAiABKAVCCbpIBhoEGGQoAUgBiAEBQgkKB19udW1iZXJCBwoFX3NpemUiWwoRR2V0VmFyaWFudFJlcXVlc3QSFAoCaWQYASABKAlCCLpIBXIDsAEBEiEKCnJlbGVhc2VfaWQYAiABKAlCCLpIBXIDsAEBSACIAQFCDQoLX3JlbGVhc2VfaWQiUAoSR2V0VmFyaWFudFJlc3BvbnNlEiYKB3Byb2R1Y3QYASABKAsyFS5lZGdlYXRsYXMudjEuUHJvZHVjdBISCgpyZWxlYXNlX2lkGAIgASgJIrsBChNMaXN0VmFyaWFudHNSZXF1ZXN0EhoKDW1pbmltdW1fYnl0ZXMYASABKARIAIgBARIaCg1tYXhpbXVtX2J5dGVzGAIgASgESAGIAQESIAoEcGFnZRgDIAEoCzISLmVkZ2VhdGxhcy52MS5QYWdlEhcKCnJlbGVhc2VfaWQYBCABKAlIAogBAUIQCg5fbWluaW11bV9ieXRlc0IQCg5fbWF4aW11bV9ieXRlc0INCgtfcmVsZWFzZV9pZCJiChRMaXN0VmFyaWFudHNSZXNwb25zZRInCghwcm9kdWN0cxgBIAMoCzIVLmVkZ2VhdGxhcy52MS5Qcm9kdWN0Eg0KBXRvdGFsGAIgASgNEhIKCnJlbGVhc2VfaWQYAyABKAkigwEKC1NhdmVSZXF1ZXN0EgwKBGtpbmQYASABKAkSDAoEbmFtZRgCIAEoCRITCgt2YXJpYW50X2lkcxgDIAMoCRISCgpyZWxlYXNlX2lkGAQgASgJEhgKEGV4cGVjdGVkX3ZlcnNpb24YBSABKA0SFQoNb3BlcmF0aW9uX2tleRgGIAEoCSIrCgxTYXZlUmVzcG9uc2USCgoCaWQYASABKAkSDwoHdmVyc2lvbhgCIAEoDSJlCghTYWZlVXNlchIKCgJpZBgBIAEoCRIMCgRyb2xlGAIgASgJEhAKCHZlcmlmaWVkGAMgASgIEg0KBXRoZW1lGAQgASgJEg0KBWVtYWlsGAUgASgJEg8KB3ZlcnNpb24YBiABKA0iFAoSQ3VycmVudFVzZXJSZXF1ZXN0IkkKE0N1cnJlbnRVc2VyUmVzcG9uc2USJAoEdXNlchgBIAEoCzIWLmVkZ2VhdGxhcy52MS5TYWZlVXNlchIMCgRjc3JmGAIgASgJIjIKD1JlZ2lzdGVyUmVxdWVzdBINCgVlbWFpbBgBIAEoCRIQCghwYXNzd29yZBgCIAEoCSIkChBSZWdpc3RlclJlc3BvbnNlEhAKCGFjY2VwdGVkGAEgASgIIh4KDVZlcmlmeVJlcXVlc3QSDQoFdG9rZW4YASABKAkiIgoOVmVyaWZ5UmVzcG9uc2USEAoIdmVyaWZpZWQYASABKAgiMAoNU2lnbkluUmVxdWVzdBINCgVlbWFpbBgBIAEoCRIQCghwYXNzd29yZBgCIAEoCSJECg5TaWduSW5SZXNwb25zZRIkCgR1c2VyGAEgASgLMhYuZWRnZWF0bGFzLnYxLlNhZmVVc2VyEgwKBGNzcmYYAiABKAkiEAoOU2lnbk91dFJlcXVlc3QiIgoPU2lnbk91dFJlc3BvbnNlEg8KB2NsZWFyZWQYASABKAgiJAoTUmVxdWVzdFJlc2V0UmVxdWVzdBINCgVlbWFpbBgBIAEoCSIoChRSZXF1ZXN0UmVzZXRSZXNwb25zZRIQCghhY2NlcHRlZBgBIAEoCCI3ChRDb21wbGV0ZVJlc2V0UmVxdWVzdBINCgV0b2tlbhgBIAEoCRIQCghwYXNzd29yZBgCIAEoCSImChVDb21wbGV0ZVJlc2V0UmVzcG9uc2USDQoFcmVzZXQYASABKAgiVgoVVXBkYXRlU2V0dGluZ3NSZXF1ZXN0Eg0KBXRoZW1lGAEgASgJEhgKEGN1cnJlbnRfcGFzc3dvcmQYAiABKAkSFAoMbmV3X3Bhc3N3b3JkGAMgASgJIkwKFlVwZGF0ZVNldHRpbmdzUmVzcG9uc2USJAoEdXNlchgBIAEoCzIWLmVkZ2VhdGxhcy52MS5TYWZlVXNlchIMCgRjc3JmGAIgASgJIhcKFVJldm9rZVNlc3Npb25zUmVxdWVzdCIpChZSZXZva2VTZXNzaW9uc1Jlc3BvbnNlEg8KB3Jldm9rZWQYASABKAgiZAoXU2V0QWNjb3VudFN0YXR1c1JlcXVlc3QSCgoCaWQYASABKAkSDgoGYWN0aXZlGAIgASgIEgwKBHJvbGUYAyABKAkSDwoHdmVyc2lvbhgEIAEoDRIOCgZyZWFzb24YBSABKAkiKwoYU2V0QWNjb3VudFN0YXR1c1Jlc3BvbnNlEg8KB3ZlcnNpb24YASABKA0ykAEKDUhlYWx0aFNlcnZpY2USPQoETGl2ZRIZLmVkZ2VhdGxhcy52MS5MaXZlUmVxdWVzdBoaLmVkZ2VhdGxhcy52MS5MaXZlUmVzcG9uc2USQAoFUmVhZHkSGi5lZGdlYXRsYXMudjEuUmVhZHlSZXF1ZXN0GhsuZWRnZWF0bGFzLnYxLlJlYWR5UmVzcG9uc2UyugEKEENhdGFsb2d1ZVNlcnZpY2USTwoKR2V0VmFyaWFudBIfLmVkZ2VhdGxhcy52MS5HZXRWYXJpYW50UmVxdWVzdBogLmVkZ2VhdGxhcy52MS5HZXRWYXJpYW50UmVzcG9uc2USVQoMTGlzdFZhcmlhbnRzEiEuZWRnZWF0bGFzLnYxLkxpc3RWYXJpYW50c1JlcXVlc3QaIi5lZGdlYXRsYXMudjEuTGlzdFZhcmlhbnRzUmVzcG9uc2UyUQoQV29ya3NwYWNlU2VydmljZRI9CgRTYXZlEhkuZWRnZWF0bGFzLnYxLlNhdmVSZXF1ZXN0GhouZWRnZWF0bGFzLnYxLlNhdmVSZXNwb25zZTLQBgoPSWRlbnRpdHlTZXJ2aWNlElIKC0N1cnJlbnRVc2VyEiAuZWRnZWF0bGFzLnYxLkN1cnJlbnRVc2VyUmVxdWVzdBohLmVkZ2VhdGxhcy52MS5DdXJyZW50VXNlclJlc3BvbnNlEkkKCFJlZ2lzdGVyEh0uZWRnZWF0bGFzLnYxLlJlZ2lzdGVyUmVxdWVzdBoeLmVkZ2VhdGxhcy52MS5SZWdpc3RlclJlc3BvbnNlEkMKBlZlcmlmeRIbLmVkZ2VhdGxhcy52MS5WZXJpZnlSZXF1ZXN0GhwuZWRnZWF0bGFzLnYxLlZlcmlmeVJlc3BvbnNlEkMKBlNpZ25JbhIbLmVkZ2VhdGxhcy52MS5TaWduSW5SZXF1ZXN0GhwuZWRnZWF0bGFzLnYxLlNpZ25JblJlc3BvbnNlEkYKB1NpZ25PdXQSHC5lZGdlYXRsYXMudjEuU2lnbk91dFJlcXVlc3QaHS5lZGdlYXRsYXMudjEuU2lnbk91dFJlc3BvbnNlElUKDFJlcXVlc3RSZXNldBIhLmVkZ2VhdGxhcy52MS5SZXF1ZXN0UmVzZXRSZXF1ZXN0GiIuZWRnZWF0bGFzLnYxLlJlcXVlc3RSZXNldFJlc3BvbnNlElgKDUNvbXBsZXRlUmVzZXQSIi5lZGdlYXRsYXMudjEuQ29tcGxldGVSZXNldFJlcXVlc3QaIy5lZGdlYXRsYXMudjEuQ29tcGxldGVSZXNldFJlc3BvbnNlElsKDlVwZGF0ZVNldHRpbmdzEiMuZWRnZWF0bGFzLnYxLlVwZGF0ZVNldHRpbmdzUmVxdWVzdBokLmVkZ2VhdGxhcy52MS5VcGRhdGVTZXR0aW5nc1Jlc3BvbnNlElsKDlJldm9rZVNlc3Npb25zEiMuZWRnZWF0bGFzLnYxLlJldm9rZVNlc3Npb25zUmVxdWVzdBokLmVkZ2VhdGxhcy52MS5SZXZva2VTZXNzaW9uc1Jlc3BvbnNlEmEKEFNldEFjY291bnRTdGF0dXMSJS5lZGdlYXRsYXMudjEuU2V0QWNjb3VudFN0YXR1c1JlcXVlc3QaJi5lZGdlYXRsYXMudjEuU2V0QWNjb3VudFN0YXR1c1Jlc3BvbnNlQl1aW2dpdGh1Yi5jb20vQXJqdW5yYWphbjM3NTkvRWRnZUF0bGFzL2FwcHMvc2VydmVyL2ludGVybmFsL2dlbmVyYXRlZC9lZGdlYXRsYXMvdjE7ZWRnZWF0bGFzdjFiBnByb3RvMw", [file_buf_validate_validate, file_google_protobuf_timestamp]);
+  fileDesc("Ch1lZGdlYXRsYXMvdjEvZm91bmRhdGlvbi5wcm90bxIMZWRnZWF0bGFzLnYxIg0KC0xpdmVSZXF1ZXN0IhwKDExpdmVSZXNwb25zZRIMCgRsaXZlGAEgASgIIg4KDFJlYWR5UmVxdWVzdCIeCg1SZWFkeVJlc3BvbnNlEg0KBXJlYWR5GAEgASgIIjAKC0Vycm9yRGV0YWlsEhIKCnJlcXVlc3RfaWQYASABKAkSDQoFZmllbGQYAiABKAkiWgoFTW9uZXkSEAoIY3VycmVuY3kYASABKAkSDgoGYW1vdW50GAIgASgJEi8KC29ic2VydmVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCI2CghDYXBhY2l0eRISCgV2YWx1ZRgBIAEoBEgAiAEBEgwKBHVuaXQYAiABKAlCCAoGX3ZhbHVlIoUBCgdQcm9kdWN0EgoKAmlkGAEgASgJEhMKC3JldmlzaW9uX2lkGAIgASgJEg0KBW1vZGVsGAMgASgJEiYKBm1lbW9yeRgEIAMoCzIWLmVkZ2VhdGxhcy52MS5DYXBhY2l0eRIiCgVwcmljZRgFIAEoCzITLmVkZ2VhdGxhcy52MS5Nb25leSJWCgRQYWdlEhwKBm51bWJlchgBIAEoDUIHukgEKgIgAEgAiAEBEhwKBHNpemUYAiABKAVCCbpIBhoEGGQoAUgBiAEBQgkKB19udW1iZXJCBwoFX3NpemUiWwoRR2V0VmFyaWFudFJlcXVlc3QSFAoCaWQYASABKAlCCLpIBXIDsAEBEiEKCnJlbGVhc2VfaWQYAiABKAlCCLpIBXIDsAEBSACIAQFCDQoLX3JlbGVhc2VfaWQiUAoSR2V0VmFyaWFudFJlc3BvbnNlEiYKB3Byb2R1Y3QYASABKAsyFS5lZGdlYXRsYXMudjEuUHJvZHVjdBISCgpyZWxlYXNlX2lkGAIgASgJIrsBChNMaXN0VmFyaWFudHNSZXF1ZXN0EhoKDW1pbmltdW1fYnl0ZXMYASABKARIAIgBARIaCg1tYXhpbXVtX2J5dGVzGAIgASgESAGIAQESIAoEcGFnZRgDIAEoCzISLmVkZ2VhdGxhcy52MS5QYWdlEhcKCnJlbGVhc2VfaWQYBCABKAlIAogBAUIQCg5fbWluaW11bV9ieXRlc0IQCg5fbWF4aW11bV9ieXRlc0INCgtfcmVsZWFzZV9pZCJiChRMaXN0VmFyaWFudHNSZXNwb25zZRInCghwcm9kdWN0cxgBIAMoCzIVLmVkZ2VhdGxhcy52MS5Qcm9kdWN0Eg0KBXRvdGFsGAIgASgNEhIKCnJlbGVhc2VfaWQYAyABKAkigwEKC1NhdmVSZXF1ZXN0EgwKBGtpbmQYASABKAkSDAoEbmFtZRgCIAEoCRITCgt2YXJpYW50X2lkcxgDIAMoCRISCgpyZWxlYXNlX2lkGAQgASgJEhgKEGV4cGVjdGVkX3ZlcnNpb24YBSABKA0SFQoNb3BlcmF0aW9uX2tleRgGIAEoCSIrCgxTYXZlUmVzcG9uc2USCgoCaWQYASABKAkSDwoHdmVyc2lvbhgCIAEoDSJlCghTYWZlVXNlchIKCgJpZBgBIAEoCRIMCgRyb2xlGAIgASgJEhAKCHZlcmlmaWVkGAMgASgIEg0KBXRoZW1lGAQgASgJEg0KBWVtYWlsGAUgASgJEg8KB3ZlcnNpb24YBiABKA0iFAoSQ3VycmVudFVzZXJSZXF1ZXN0IkkKE0N1cnJlbnRVc2VyUmVzcG9uc2USJAoEdXNlchgBIAEoCzIWLmVkZ2VhdGxhcy52MS5TYWZlVXNlchIMCgRjc3JmGAIgASgJIjIKD1JlZ2lzdGVyUmVxdWVzdBINCgVlbWFpbBgBIAEoCRIQCghwYXNzd29yZBgCIAEoCSIkChBSZWdpc3RlclJlc3BvbnNlEhAKCGFjY2VwdGVkGAEgASgIIh4KDVZlcmlmeVJlcXVlc3QSDQoFdG9rZW4YASABKAkiIgoOVmVyaWZ5UmVzcG9uc2USEAoIdmVyaWZpZWQYASABKAgiMAoNU2lnbkluUmVxdWVzdBINCgVlbWFpbBgBIAEoCRIQCghwYXNzd29yZBgCIAEoCSJECg5TaWduSW5SZXNwb25zZRIkCgR1c2VyGAEgASgLMhYuZWRnZWF0bGFzLnYxLlNhZmVVc2VyEgwKBGNzcmYYAiABKAkiEAoOU2lnbk91dFJlcXVlc3QiIgoPU2lnbk91dFJlc3BvbnNlEg8KB2NsZWFyZWQYASABKAgiJAoTUmVxdWVzdFJlc2V0UmVxdWVzdBINCgVlbWFpbBgBIAEoCSIoChRSZXF1ZXN0UmVzZXRSZXNwb25zZRIQCghhY2NlcHRlZBgBIAEoCCI3ChRDb21wbGV0ZVJlc2V0UmVxdWVzdBINCgV0b2tlbhgBIAEoCRIQCghwYXNzd29yZBgCIAEoCSImChVDb21wbGV0ZVJlc2V0UmVzcG9uc2USDQoFcmVzZXQYASABKAgiVgoVVXBkYXRlU2V0dGluZ3NSZXF1ZXN0Eg0KBXRoZW1lGAEgASgJEhgKEGN1cnJlbnRfcGFzc3dvcmQYAiABKAkSFAoMbmV3X3Bhc3N3b3JkGAMgASgJIkwKFlVwZGF0ZVNldHRpbmdzUmVzcG9uc2USJAoEdXNlchgBIAEoCzIWLmVkZ2VhdGxhcy52MS5TYWZlVXNlchIMCgRjc3JmGAIgASgJIhcKFVJldm9rZVNlc3Npb25zUmVxdWVzdCIpChZSZXZva2VTZXNzaW9uc1Jlc3BvbnNlEg8KB3Jldm9rZWQYASABKAgiZAoXU2V0QWNjb3VudFN0YXR1c1JlcXVlc3QSCgoCaWQYASABKAkSDgoGYWN0aXZlGAIgASgIEgwKBHJvbGUYAyABKAkSDwoHdmVyc2lvbhgEIAEoDRIOCgZyZWFzb24YBSABKAkiKwoYU2V0QWNjb3VudFN0YXR1c1Jlc3BvbnNlEg8KB3ZlcnNpb24YASABKA0ivwQKBUJvYXJkEg0KBW1ha2VyGAEgASgJEg4KBmZhbWlseRgCIAEoCRINCgVtb2RlbBgDIAEoCRIMCgRwYXJ0GAQgASgJEhAKCGNhdGVnb3J5GAUgASgJEgwKBGhvc3QYBiABKAkSEQoJbGlmZWN5Y2xlGAcgASgJEg8KB3Byb2ZpbGUYCCABKAkSFQoNY29tcGF0aWJpbGl0eRgJIAEoCRIKCgJhaRgKIAEoCRINCgV2YWx1ZRgLIAEoCRIMCgR1bml0GAwgASgJEg0KBXNjb3BlGA0gASgJEgsKA3VybBgOIAEoCRINCgV0aXRsZRgPIAEoCRIPCgdzZWN0aW9uGBAgASgJEhEKCXJldHJpZXZlZBgRIAEoCRIVCg1saWZlY3ljbGVfdXJsGBIgASgJEhYKDmxpZmVjeWNsZV9kYXRlGBMgASgJEhkKEWNvbXBhdGliaWxpdHlfdXJsGBQgASgJEhoKEmNvbXBhdGliaWxpdHlfZGF0ZRgVIAEoCRITCgtvdGhlcl92YWx1ZRgWIAEoCRIRCglvdGhlcl91cmwYFyABKAkSEgoKb3RoZXJfZGF0ZRgYIAEoCRIOCgZzZWxsZXIYGSABKAkSDgoGYW1vdW50GBogASgJEg8KB2NvdW50cnkYGyABKAkSEAoIY3VycmVuY3kYHCABKAkSDQoFc3RvY2sYHSABKAkSEAoIb2JzZXJ2ZWQYHiABKAkSEQoJb2ZmZXJfdXJsGB8gASgJEg4KBmJ1bmRsZRggIAEoCSKNAQoJRWRpdG9yaWFsEgoKAmlkGAEgASgJEg8KB3ZlcnNpb24YAiABKA0SDQoFc3RhdGUYAyABKAkSIwoGYm9hcmRzGAQgAygLMhMuZWRnZWF0bGFzLnYxLkJvYXJkEg4KBmlzc3VlcxgFIAMoCRIPCgdyZWxlYXNlGAYgASgJEg4KBmpvYl9pZBgHIAEoCSJpCgVFdmVudBINCgVhY3RvchgBIAEoCRIQCghvY2N1cnJlZBgCIAEoCRIOCgZhY3Rpb24YAyABKAkSDgoGdGFyZ2V0GAQgASgJEg4KBnJlYXNvbhgFIAEoCRIPCgdjaGFuZ2VzGAYgASgJImwKDERyYWZ0UmVxdWVzdBIiCgVib2FyZBgBIAEoCzITLmVkZ2VhdGxhcy52MS5Cb2FyZBIKCgJpZBgCIAEoCRIPCgd2ZXJzaW9uGAMgASgNEg4KBnJlYXNvbhgEIAEoCRILCgNrZXkYBSABKAkiNgoNRHJhZnRSZXNwb25zZRIlCgRlZGl0GAEgASgLMhcuZWRnZWF0bGFzLnYxLkVkaXRvcmlhbCIjChRQcmV2aWV3SW1wb3J0UmVxdWVzdBILCgNjc3YYASABKAkiPgoVUHJldmlld0ltcG9ydFJlc3BvbnNlEiUKBGVkaXQYASABKAsyFy5lZGdlYXRsYXMudjEuRWRpdG9yaWFsIlAKFENvbmZpcm1JbXBvcnRSZXF1ZXN0EgoKAmlkGAEgASgJEg8KB3ZlcnNpb24YAiABKA0SDgoGcmVhc29uGAMgASgJEgsKA2tleRgEIAEoCSI+ChVDb25maXJtSW1wb3J0UmVzcG9uc2USJQoEZWRpdBgBIAEoCzIXLmVkZ2VhdGxhcy52MS5FZGl0b3JpYWwiPAoNUmV2aWV3UmVxdWVzdBIKCgJpZBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgNEg4KBnJlYXNvbhgDIAEoCSI3Cg5SZXZpZXdSZXNwb25zZRIlCgRlZGl0GAEgASgLMhcuZWRnZWF0bGFzLnYxLkVkaXRvcmlhbCI9Cg5QdWJsaXNoUmVxdWVzdBIKCgJpZBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgNEg4KBnJlYXNvbhgDIAEoCSI4Cg9QdWJsaXNoUmVzcG9uc2USJQoEZWRpdBgBIAEoCzIXLmVkZ2VhdGxhcy52MS5FZGl0b3JpYWwiPQoOQXJjaGl2ZVJlcXVlc3QSCgoCaWQYASABKAkSDwoHdmVyc2lvbhgCIAEoDRIOCgZyZWFzb24YAyABKAkiOAoPQXJjaGl2ZVJlc3BvbnNlEiUKBGVkaXQYASABKAsyFy5lZGdlYXRsYXMudjEuRWRpdG9yaWFsIisKDEF1ZGl0UmVxdWVzdBIKCgJpZBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgNIrUBCg1BdWRpdFJlc3BvbnNlEiUKBGVkaXQYASABKAsyFy5lZGdlYXRsYXMudjEuRWRpdG9yaWFsEiMKBmV2ZW50cxgCIAMoCzITLmVkZ2VhdGxhcy52MS5FdmVudBIoCgdoaXN0b3J5GAMgAygLMhcuZWRnZWF0bGFzLnYxLkVkaXRvcmlhbBIuCghhY2NvdW50cxgEIAMoCzIcLmVkZ2VhdGxhcy52MS5NYW5hZ2VkQWNjb3VudCJSCg9SZWxlYXNlZFJlcXVlc3QSDwoHY291bnRyeRgBIAEoCRIQCghjdXJyZW5jeRgCIAEoCRIOCgZidW5kbGUYAyABKAkSDAoEcGFnZRgEIAEoDSKfAQoNUmVsZWFzZWRCb2FyZBIiCgVib2FyZBgBIAEoCzITLmVkZ2VhdGxhcy52MS5Cb2FyZBIKCgJpZBgCIAEoCRIQCghyZXZpc2lvbhgDIAEoCRIUCgxtZXRyaWNfc3RhdGUYBCABKAkSDQoFc3RhbGUYBSABKAgSFgoOZWxpZ2libGVfb2ZmZXIYBiABKAgSDwoHdmVyc2lvbhgHIAEoDSJeChBSZWxlYXNlZFJlc3BvbnNlEg8KB3JlbGVhc2UYASABKAkSKgoFaXRlbXMYAiADKAsyGy5lZGdlYXRsYXMudjEuUmVsZWFzZWRCb2FyZBINCgV0b3RhbBgDIAEoDSJaCg5NYW5hZ2VkQWNjb3VudBIKCgJpZBgBIAEoCRINCgVlbWFpbBgCIAEoCRIMCgRyb2xlGAMgASgJEg4KBmFjdGl2ZRgEIAEoCBIPCgd2ZXJzaW9uGAUgASgNMpABCg1IZWFsdGhTZXJ2aWNlEj0KBExpdmUSGS5lZGdlYXRsYXMudjEuTGl2ZVJlcXVlc3QaGi5lZGdlYXRsYXMudjEuTGl2ZVJlc3BvbnNlEkAKBVJlYWR5EhouZWRnZWF0bGFzLnYxLlJlYWR5UmVxdWVzdBobLmVkZ2VhdGxhcy52MS5SZWFkeVJlc3BvbnNlMroBChBDYXRhbG9ndWVTZXJ2aWNlEk8KCkdldFZhcmlhbnQSHy5lZGdlYXRsYXMudjEuR2V0VmFyaWFudFJlcXVlc3QaIC5lZGdlYXRsYXMudjEuR2V0VmFyaWFudFJlc3BvbnNlElUKDExpc3RWYXJpYW50cxIhLmVkZ2VhdGxhcy52MS5MaXN0VmFyaWFudHNSZXF1ZXN0GiIuZWRnZWF0bGFzLnYxLkxpc3RWYXJpYW50c1Jlc3BvbnNlMlEKEFdvcmtzcGFjZVNlcnZpY2USPQoEU2F2ZRIZLmVkZ2VhdGxhcy52MS5TYXZlUmVxdWVzdBoaLmVkZ2VhdGxhcy52MS5TYXZlUmVzcG9uc2Uy0AYKD0lkZW50aXR5U2VydmljZRJSCgtDdXJyZW50VXNlchIgLmVkZ2VhdGxhcy52MS5DdXJyZW50VXNlclJlcXVlc3QaIS5lZGdlYXRsYXMudjEuQ3VycmVudFVzZXJSZXNwb25zZRJJCghSZWdpc3RlchIdLmVkZ2VhdGxhcy52MS5SZWdpc3RlclJlcXVlc3QaHi5lZGdlYXRsYXMudjEuUmVnaXN0ZXJSZXNwb25zZRJDCgZWZXJpZnkSGy5lZGdlYXRsYXMudjEuVmVyaWZ5UmVxdWVzdBocLmVkZ2VhdGxhcy52MS5WZXJpZnlSZXNwb25zZRJDCgZTaWduSW4SGy5lZGdlYXRsYXMudjEuU2lnbkluUmVxdWVzdBocLmVkZ2VhdGxhcy52MS5TaWduSW5SZXNwb25zZRJGCgdTaWduT3V0EhwuZWRnZWF0bGFzLnYxLlNpZ25PdXRSZXF1ZXN0Gh0uZWRnZWF0bGFzLnYxLlNpZ25PdXRSZXNwb25zZRJVCgxSZXF1ZXN0UmVzZXQSIS5lZGdlYXRsYXMudjEuUmVxdWVzdFJlc2V0UmVxdWVzdBoiLmVkZ2VhdGxhcy52MS5SZXF1ZXN0UmVzZXRSZXNwb25zZRJYCg1Db21wbGV0ZVJlc2V0EiIuZWRnZWF0bGFzLnYxLkNvbXBsZXRlUmVzZXRSZXF1ZXN0GiMuZWRnZWF0bGFzLnYxLkNvbXBsZXRlUmVzZXRSZXNwb25zZRJbCg5VcGRhdGVTZXR0aW5ncxIjLmVkZ2VhdGxhcy52MS5VcGRhdGVTZXR0aW5nc1JlcXVlc3QaJC5lZGdlYXRsYXMudjEuVXBkYXRlU2V0dGluZ3NSZXNwb25zZRJbCg5SZXZva2VTZXNzaW9ucxIjLmVkZ2VhdGxhcy52MS5SZXZva2VTZXNzaW9uc1JlcXVlc3QaJC5lZGdlYXRsYXMudjEuUmV2b2tlU2Vzc2lvbnNSZXNwb25zZRJhChBTZXRBY2NvdW50U3RhdHVzEiUuZWRnZWF0bGFzLnYxLlNldEFjY291bnRTdGF0dXNSZXF1ZXN0GiYuZWRnZWF0bGFzLnYxLlNldEFjY291bnRTdGF0dXNSZXNwb25zZTLvBAoVQWRtaW5pc3RyYXRpb25TZXJ2aWNlEkAKBURyYWZ0EhouZWRnZWF0bGFzLnYxLkRyYWZ0UmVxdWVzdBobLmVkZ2VhdGxhcy52MS5EcmFmdFJlc3BvbnNlElgKDVByZXZpZXdJbXBvcnQSIi5lZGdlYXRsYXMudjEuUHJldmlld0ltcG9ydFJlcXVlc3QaIy5lZGdlYXRsYXMudjEuUHJldmlld0ltcG9ydFJlc3BvbnNlElgKDUNvbmZpcm1JbXBvcnQSIi5lZGdlYXRsYXMudjEuQ29uZmlybUltcG9ydFJlcXVlc3QaIy5lZGdlYXRsYXMudjEuQ29uZmlybUltcG9ydFJlc3BvbnNlEkMKBlJldmlldxIbLmVkZ2VhdGxhcy52MS5SZXZpZXdSZXF1ZXN0GhwuZWRnZWF0bGFzLnYxLlJldmlld1Jlc3BvbnNlEkYKB1B1Ymxpc2gSHC5lZGdlYXRsYXMudjEuUHVibGlzaFJlcXVlc3QaHS5lZGdlYXRsYXMudjEuUHVibGlzaFJlc3BvbnNlEkYKB0FyY2hpdmUSHC5lZGdlYXRsYXMudjEuQXJjaGl2ZVJlcXVlc3QaHS5lZGdlYXRsYXMudjEuQXJjaGl2ZVJlc3BvbnNlEkAKBUF1ZGl0EhouZWRnZWF0bGFzLnYxLkF1ZGl0UmVxdWVzdBobLmVkZ2VhdGxhcy52MS5BdWRpdFJlc3BvbnNlEkkKCFJlbGVhc2VkEh0uZWRnZWF0bGFzLnYxLlJlbGVhc2VkUmVxdWVzdBoeLmVkZ2VhdGxhcy52MS5SZWxlYXNlZFJlc3BvbnNlQl1aW2dpdGh1Yi5jb20vQXJqdW5yYWphbjM3NTkvRWRnZUF0bGFzL2FwcHMvc2VydmVyL2ludGVybmFsL2dlbmVyYXRlZC9lZGdlYXRsYXMvdjE7ZWRnZWF0bGFzdjFiBnByb3RvMw", [file_buf_validate_validate, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message edgeatlas.v1.LiveRequest
@@ -803,6 +803,733 @@ export const SetAccountStatusResponseSchema: GenMessage<SetAccountStatusResponse
   messageDesc(file_edgeatlas_v1_foundation, 35);
 
 /**
+ * @generated from message edgeatlas.v1.Board
+ */
+export type Board = Message<"edgeatlas.v1.Board"> & {
+  /**
+   * @generated from field: string maker = 1;
+   */
+  maker: string;
+
+  /**
+   * @generated from field: string family = 2;
+   */
+  family: string;
+
+  /**
+   * @generated from field: string model = 3;
+   */
+  model: string;
+
+  /**
+   * @generated from field: string part = 4;
+   */
+  part: string;
+
+  /**
+   * @generated from field: string category = 5;
+   */
+  category: string;
+
+  /**
+   * @generated from field: string host = 6;
+   */
+  host: string;
+
+  /**
+   * @generated from field: string lifecycle = 7;
+   */
+  lifecycle: string;
+
+  /**
+   * @generated from field: string profile = 8;
+   */
+  profile: string;
+
+  /**
+   * @generated from field: string compatibility = 9;
+   */
+  compatibility: string;
+
+  /**
+   * @generated from field: string ai = 10;
+   */
+  ai: string;
+
+  /**
+   * @generated from field: string value = 11;
+   */
+  value: string;
+
+  /**
+   * @generated from field: string unit = 12;
+   */
+  unit: string;
+
+  /**
+   * @generated from field: string scope = 13;
+   */
+  scope: string;
+
+  /**
+   * @generated from field: string url = 14;
+   */
+  url: string;
+
+  /**
+   * @generated from field: string title = 15;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string section = 16;
+   */
+  section: string;
+
+  /**
+   * @generated from field: string retrieved = 17;
+   */
+  retrieved: string;
+
+  /**
+   * @generated from field: string lifecycle_url = 18;
+   */
+  lifecycleUrl: string;
+
+  /**
+   * @generated from field: string lifecycle_date = 19;
+   */
+  lifecycleDate: string;
+
+  /**
+   * @generated from field: string compatibility_url = 20;
+   */
+  compatibilityUrl: string;
+
+  /**
+   * @generated from field: string compatibility_date = 21;
+   */
+  compatibilityDate: string;
+
+  /**
+   * @generated from field: string other_value = 22;
+   */
+  otherValue: string;
+
+  /**
+   * @generated from field: string other_url = 23;
+   */
+  otherUrl: string;
+
+  /**
+   * @generated from field: string other_date = 24;
+   */
+  otherDate: string;
+
+  /**
+   * @generated from field: string seller = 25;
+   */
+  seller: string;
+
+  /**
+   * @generated from field: string amount = 26;
+   */
+  amount: string;
+
+  /**
+   * @generated from field: string country = 27;
+   */
+  country: string;
+
+  /**
+   * @generated from field: string currency = 28;
+   */
+  currency: string;
+
+  /**
+   * @generated from field: string stock = 29;
+   */
+  stock: string;
+
+  /**
+   * @generated from field: string observed = 30;
+   */
+  observed: string;
+
+  /**
+   * @generated from field: string offer_url = 31;
+   */
+  offerUrl: string;
+
+  /**
+   * @generated from field: string bundle = 32;
+   */
+  bundle: string;
+};
+
+/**
+ * Describes the message edgeatlas.v1.Board.
+ * Use `create(BoardSchema)` to create a new message.
+ */
+export const BoardSchema: GenMessage<Board> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 36);
+
+/**
+ * @generated from message edgeatlas.v1.Editorial
+ */
+export type Editorial = Message<"edgeatlas.v1.Editorial"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: uint32 version = 2;
+   */
+  version: number;
+
+  /**
+   * @generated from field: string state = 3;
+   */
+  state: string;
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.Board boards = 4;
+   */
+  boards: Board[];
+
+  /**
+   * @generated from field: repeated string issues = 5;
+   */
+  issues: string[];
+
+  /**
+   * @generated from field: string release = 6;
+   */
+  release: string;
+
+  /**
+   * @generated from field: string job_id = 7;
+   */
+  jobId: string;
+};
+
+/**
+ * Describes the message edgeatlas.v1.Editorial.
+ * Use `create(EditorialSchema)` to create a new message.
+ */
+export const EditorialSchema: GenMessage<Editorial> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 37);
+
+/**
+ * @generated from message edgeatlas.v1.Event
+ */
+export type Event = Message<"edgeatlas.v1.Event"> & {
+  /**
+   * @generated from field: string actor = 1;
+   */
+  actor: string;
+
+  /**
+   * @generated from field: string occurred = 2;
+   */
+  occurred: string;
+
+  /**
+   * @generated from field: string action = 3;
+   */
+  action: string;
+
+  /**
+   * @generated from field: string target = 4;
+   */
+  target: string;
+
+  /**
+   * @generated from field: string reason = 5;
+   */
+  reason: string;
+
+  /**
+   * @generated from field: string changes = 6;
+   */
+  changes: string;
+};
+
+/**
+ * Describes the message edgeatlas.v1.Event.
+ * Use `create(EventSchema)` to create a new message.
+ */
+export const EventSchema: GenMessage<Event> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 38);
+
+/**
+ * @generated from message edgeatlas.v1.DraftRequest
+ */
+export type DraftRequest = Message<"edgeatlas.v1.DraftRequest"> & {
+  /**
+   * @generated from field: edgeatlas.v1.Board board = 1;
+   */
+  board?: Board | undefined;
+
+  /**
+   * @generated from field: string id = 2;
+   */
+  id: string;
+
+  /**
+   * @generated from field: uint32 version = 3;
+   */
+  version: number;
+
+  /**
+   * @generated from field: string reason = 4;
+   */
+  reason: string;
+
+  /**
+   * @generated from field: string key = 5;
+   */
+  key: string;
+};
+
+/**
+ * Describes the message edgeatlas.v1.DraftRequest.
+ * Use `create(DraftRequestSchema)` to create a new message.
+ */
+export const DraftRequestSchema: GenMessage<DraftRequest> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 39);
+
+/**
+ * @generated from message edgeatlas.v1.DraftResponse
+ */
+export type DraftResponse = Message<"edgeatlas.v1.DraftResponse"> & {
+  /**
+   * @generated from field: edgeatlas.v1.Editorial edit = 1;
+   */
+  edit?: Editorial | undefined;
+};
+
+/**
+ * Describes the message edgeatlas.v1.DraftResponse.
+ * Use `create(DraftResponseSchema)` to create a new message.
+ */
+export const DraftResponseSchema: GenMessage<DraftResponse> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 40);
+
+/**
+ * @generated from message edgeatlas.v1.PreviewImportRequest
+ */
+export type PreviewImportRequest = Message<"edgeatlas.v1.PreviewImportRequest"> & {
+  /**
+   * @generated from field: string csv = 1;
+   */
+  csv: string;
+};
+
+/**
+ * Describes the message edgeatlas.v1.PreviewImportRequest.
+ * Use `create(PreviewImportRequestSchema)` to create a new message.
+ */
+export const PreviewImportRequestSchema: GenMessage<PreviewImportRequest> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 41);
+
+/**
+ * @generated from message edgeatlas.v1.PreviewImportResponse
+ */
+export type PreviewImportResponse = Message<"edgeatlas.v1.PreviewImportResponse"> & {
+  /**
+   * @generated from field: edgeatlas.v1.Editorial edit = 1;
+   */
+  edit?: Editorial | undefined;
+};
+
+/**
+ * Describes the message edgeatlas.v1.PreviewImportResponse.
+ * Use `create(PreviewImportResponseSchema)` to create a new message.
+ */
+export const PreviewImportResponseSchema: GenMessage<PreviewImportResponse> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 42);
+
+/**
+ * @generated from message edgeatlas.v1.ConfirmImportRequest
+ */
+export type ConfirmImportRequest = Message<"edgeatlas.v1.ConfirmImportRequest"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: uint32 version = 2;
+   */
+  version: number;
+
+  /**
+   * @generated from field: string reason = 3;
+   */
+  reason: string;
+
+  /**
+   * @generated from field: string key = 4;
+   */
+  key: string;
+};
+
+/**
+ * Describes the message edgeatlas.v1.ConfirmImportRequest.
+ * Use `create(ConfirmImportRequestSchema)` to create a new message.
+ */
+export const ConfirmImportRequestSchema: GenMessage<ConfirmImportRequest> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 43);
+
+/**
+ * @generated from message edgeatlas.v1.ConfirmImportResponse
+ */
+export type ConfirmImportResponse = Message<"edgeatlas.v1.ConfirmImportResponse"> & {
+  /**
+   * @generated from field: edgeatlas.v1.Editorial edit = 1;
+   */
+  edit?: Editorial | undefined;
+};
+
+/**
+ * Describes the message edgeatlas.v1.ConfirmImportResponse.
+ * Use `create(ConfirmImportResponseSchema)` to create a new message.
+ */
+export const ConfirmImportResponseSchema: GenMessage<ConfirmImportResponse> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 44);
+
+/**
+ * @generated from message edgeatlas.v1.ReviewRequest
+ */
+export type ReviewRequest = Message<"edgeatlas.v1.ReviewRequest"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: uint32 version = 2;
+   */
+  version: number;
+
+  /**
+   * @generated from field: string reason = 3;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message edgeatlas.v1.ReviewRequest.
+ * Use `create(ReviewRequestSchema)` to create a new message.
+ */
+export const ReviewRequestSchema: GenMessage<ReviewRequest> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 45);
+
+/**
+ * @generated from message edgeatlas.v1.ReviewResponse
+ */
+export type ReviewResponse = Message<"edgeatlas.v1.ReviewResponse"> & {
+  /**
+   * @generated from field: edgeatlas.v1.Editorial edit = 1;
+   */
+  edit?: Editorial | undefined;
+};
+
+/**
+ * Describes the message edgeatlas.v1.ReviewResponse.
+ * Use `create(ReviewResponseSchema)` to create a new message.
+ */
+export const ReviewResponseSchema: GenMessage<ReviewResponse> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 46);
+
+/**
+ * @generated from message edgeatlas.v1.PublishRequest
+ */
+export type PublishRequest = Message<"edgeatlas.v1.PublishRequest"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: uint32 version = 2;
+   */
+  version: number;
+
+  /**
+   * @generated from field: string reason = 3;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message edgeatlas.v1.PublishRequest.
+ * Use `create(PublishRequestSchema)` to create a new message.
+ */
+export const PublishRequestSchema: GenMessage<PublishRequest> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 47);
+
+/**
+ * @generated from message edgeatlas.v1.PublishResponse
+ */
+export type PublishResponse = Message<"edgeatlas.v1.PublishResponse"> & {
+  /**
+   * @generated from field: edgeatlas.v1.Editorial edit = 1;
+   */
+  edit?: Editorial | undefined;
+};
+
+/**
+ * Describes the message edgeatlas.v1.PublishResponse.
+ * Use `create(PublishResponseSchema)` to create a new message.
+ */
+export const PublishResponseSchema: GenMessage<PublishResponse> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 48);
+
+/**
+ * @generated from message edgeatlas.v1.ArchiveRequest
+ */
+export type ArchiveRequest = Message<"edgeatlas.v1.ArchiveRequest"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: uint32 version = 2;
+   */
+  version: number;
+
+  /**
+   * @generated from field: string reason = 3;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message edgeatlas.v1.ArchiveRequest.
+ * Use `create(ArchiveRequestSchema)` to create a new message.
+ */
+export const ArchiveRequestSchema: GenMessage<ArchiveRequest> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 49);
+
+/**
+ * @generated from message edgeatlas.v1.ArchiveResponse
+ */
+export type ArchiveResponse = Message<"edgeatlas.v1.ArchiveResponse"> & {
+  /**
+   * @generated from field: edgeatlas.v1.Editorial edit = 1;
+   */
+  edit?: Editorial | undefined;
+};
+
+/**
+ * Describes the message edgeatlas.v1.ArchiveResponse.
+ * Use `create(ArchiveResponseSchema)` to create a new message.
+ */
+export const ArchiveResponseSchema: GenMessage<ArchiveResponse> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 50);
+
+/**
+ * @generated from message edgeatlas.v1.AuditRequest
+ */
+export type AuditRequest = Message<"edgeatlas.v1.AuditRequest"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: uint32 version = 2;
+   */
+  version: number;
+};
+
+/**
+ * Describes the message edgeatlas.v1.AuditRequest.
+ * Use `create(AuditRequestSchema)` to create a new message.
+ */
+export const AuditRequestSchema: GenMessage<AuditRequest> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 51);
+
+/**
+ * @generated from message edgeatlas.v1.AuditResponse
+ */
+export type AuditResponse = Message<"edgeatlas.v1.AuditResponse"> & {
+  /**
+   * @generated from field: edgeatlas.v1.Editorial edit = 1;
+   */
+  edit?: Editorial | undefined;
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.Event events = 2;
+   */
+  events: Event[];
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.Editorial history = 3;
+   */
+  history: Editorial[];
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.ManagedAccount accounts = 4;
+   */
+  accounts: ManagedAccount[];
+};
+
+/**
+ * Describes the message edgeatlas.v1.AuditResponse.
+ * Use `create(AuditResponseSchema)` to create a new message.
+ */
+export const AuditResponseSchema: GenMessage<AuditResponse> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 52);
+
+/**
+ * @generated from message edgeatlas.v1.ReleasedRequest
+ */
+export type ReleasedRequest = Message<"edgeatlas.v1.ReleasedRequest"> & {
+  /**
+   * @generated from field: string country = 1;
+   */
+  country: string;
+
+  /**
+   * @generated from field: string currency = 2;
+   */
+  currency: string;
+
+  /**
+   * @generated from field: string bundle = 3;
+   */
+  bundle: string;
+
+  /**
+   * @generated from field: uint32 page = 4;
+   */
+  page: number;
+};
+
+/**
+ * Describes the message edgeatlas.v1.ReleasedRequest.
+ * Use `create(ReleasedRequestSchema)` to create a new message.
+ */
+export const ReleasedRequestSchema: GenMessage<ReleasedRequest> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 53);
+
+/**
+ * @generated from message edgeatlas.v1.ReleasedBoard
+ */
+export type ReleasedBoard = Message<"edgeatlas.v1.ReleasedBoard"> & {
+  /**
+   * @generated from field: edgeatlas.v1.Board board = 1;
+   */
+  board?: Board | undefined;
+
+  /**
+   * @generated from field: string id = 2;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string revision = 3;
+   */
+  revision: string;
+
+  /**
+   * @generated from field: string metric_state = 4;
+   */
+  metricState: string;
+
+  /**
+   * @generated from field: bool stale = 5;
+   */
+  stale: boolean;
+
+  /**
+   * @generated from field: bool eligible_offer = 6;
+   */
+  eligibleOffer: boolean;
+
+  /**
+   * @generated from field: uint32 version = 7;
+   */
+  version: number;
+};
+
+/**
+ * Describes the message edgeatlas.v1.ReleasedBoard.
+ * Use `create(ReleasedBoardSchema)` to create a new message.
+ */
+export const ReleasedBoardSchema: GenMessage<ReleasedBoard> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 54);
+
+/**
+ * @generated from message edgeatlas.v1.ReleasedResponse
+ */
+export type ReleasedResponse = Message<"edgeatlas.v1.ReleasedResponse"> & {
+  /**
+   * @generated from field: string release = 1;
+   */
+  release: string;
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.ReleasedBoard items = 2;
+   */
+  items: ReleasedBoard[];
+
+  /**
+   * @generated from field: uint32 total = 3;
+   */
+  total: number;
+};
+
+/**
+ * Describes the message edgeatlas.v1.ReleasedResponse.
+ * Use `create(ReleasedResponseSchema)` to create a new message.
+ */
+export const ReleasedResponseSchema: GenMessage<ReleasedResponse> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 55);
+
+/**
+ * @generated from message edgeatlas.v1.ManagedAccount
+ */
+export type ManagedAccount = Message<"edgeatlas.v1.ManagedAccount"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string email = 2;
+   */
+  email: string;
+
+  /**
+   * @generated from field: string role = 3;
+   */
+  role: string;
+
+  /**
+   * @generated from field: bool active = 4;
+   */
+  active: boolean;
+
+  /**
+   * @generated from field: uint32 version = 5;
+   */
+  version: number;
+};
+
+/**
+ * Describes the message edgeatlas.v1.ManagedAccount.
+ * Use `create(ManagedAccountSchema)` to create a new message.
+ */
+export const ManagedAccountSchema: GenMessage<ManagedAccount> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 56);
+
+/**
  * @generated from service edgeatlas.v1.HealthService
  */
 export const HealthService: GenService<{
@@ -949,4 +1676,75 @@ export const IdentityService: GenService<{
   },
 }> = /*@__PURE__*/
   serviceDesc(file_edgeatlas_v1_foundation, 3);
+
+/**
+ * @generated from service edgeatlas.v1.AdministrationService
+ */
+export const AdministrationService: GenService<{
+  /**
+   * @generated from rpc edgeatlas.v1.AdministrationService.Draft
+   */
+  draft: {
+    methodKind: "unary";
+    input: typeof DraftRequestSchema;
+    output: typeof DraftResponseSchema;
+  },
+  /**
+   * @generated from rpc edgeatlas.v1.AdministrationService.PreviewImport
+   */
+  previewImport: {
+    methodKind: "unary";
+    input: typeof PreviewImportRequestSchema;
+    output: typeof PreviewImportResponseSchema;
+  },
+  /**
+   * @generated from rpc edgeatlas.v1.AdministrationService.ConfirmImport
+   */
+  confirmImport: {
+    methodKind: "unary";
+    input: typeof ConfirmImportRequestSchema;
+    output: typeof ConfirmImportResponseSchema;
+  },
+  /**
+   * @generated from rpc edgeatlas.v1.AdministrationService.Review
+   */
+  review: {
+    methodKind: "unary";
+    input: typeof ReviewRequestSchema;
+    output: typeof ReviewResponseSchema;
+  },
+  /**
+   * @generated from rpc edgeatlas.v1.AdministrationService.Publish
+   */
+  publish: {
+    methodKind: "unary";
+    input: typeof PublishRequestSchema;
+    output: typeof PublishResponseSchema;
+  },
+  /**
+   * @generated from rpc edgeatlas.v1.AdministrationService.Archive
+   */
+  archive: {
+    methodKind: "unary";
+    input: typeof ArchiveRequestSchema;
+    output: typeof ArchiveResponseSchema;
+  },
+  /**
+   * @generated from rpc edgeatlas.v1.AdministrationService.Audit
+   */
+  audit: {
+    methodKind: "unary";
+    input: typeof AuditRequestSchema;
+    output: typeof AuditResponseSchema;
+  },
+  /**
+   * @generated from rpc edgeatlas.v1.AdministrationService.Released
+   */
+  released: {
+    methodKind: "unary";
+    input: typeof ReleasedRequestSchema;
+    output: typeof ReleasedResponseSchema;
+  },
+}> = /*@__PURE__*/
+  serviceDesc(file_edgeatlas_v1_foundation, 4);
 

@@ -28,7 +28,15 @@
   let dark = $state(false);
   onMount(() => {
     dark = document.documentElement.dataset.theme === "dark";
-    return () => clearTimeout(tray.timer);
+    const updates = new BroadcastChannel("catalogue");
+    updates.onmessage = () => {
+      void client.invalidateQueries({ queryKey: ["variant"] });
+      void client.invalidateQueries({ queryKey: ["released"] });
+    };
+    return () => {
+      updates.close();
+      clearTimeout(tray.timer);
+    };
   });
   function switchTheme() {
     dark = !dark;

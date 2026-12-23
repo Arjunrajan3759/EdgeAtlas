@@ -22,6 +22,7 @@ sql(){ docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U edge -d edg
 test "$(echo 'select count(*) from manufacturer' | sql)" = 0
 echo "INSERT INTO manufacturer(id,slug,name) VALUES(md5('maker')::uuid,'test','Test');" | sql
 sql <database/fixtures/p2.sql
+sql <database/fixtures/preview.sql
 docker compose up -d --wait --no-build caddy
 bash scripts/edge integration
 docker cp "$(docker compose ps -q caddy)":/srv/. "$assets"

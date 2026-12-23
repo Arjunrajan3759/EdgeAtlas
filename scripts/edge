@@ -50,5 +50,6 @@ case ${1:-help} in
   p3) bash scripts/p3 ;;
   p4) bash scripts/p4 ;;
   p5) bash scripts/p5 ;;
-  *) echo 'doctor init install up stop status logs build cross format frontend backend lint test integration ci generate migrate p2 contracts rpc-generate p3 p4 p5'; exit 2 ;;
+  p6) bash scripts/p6 ;;
+  *) echo 'doctor init install up stop status logs build cross format frontend backend lint test integration ci generate migrate p2 contracts rpc-generate p3 p4 p5 p6'; exit 2 ;;
 esac

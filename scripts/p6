@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export COMPOSE_PROJECT_NAME="eap6$(openssl rand -hex 6)"
+export COMPOSE_FILE=compose.yaml COMPOSE_DISABLE_ENV_FILE=1
+export DB_PASSWORD=$(openssl rand -hex 32) MAIL_KEY=$(openssl rand -hex 32)
+export DB_ADDR=postgres:5432 REDIS_ADDR=redis:6379 BIND=127.0.0.1 HTTP_PORT=0
+tmp=$(mktemp -d)
+trap 'docker stop "$COMPOSE_PROJECT_NAME-tls" || true; docker compose down; rm -f "$tmp/Caddyfile"; rmdir "$tmp"' EXIT
+sed '1c https://localhost:8443, https://caddy:8443 {\n    tls internal' infra/caddy/Caddyfile >"$tmp/Caddyfile"
+docker compose up --build -d --wait api
+bash scripts/migrate
+docker compose build caddy
+docker compose run --rm -d --no-deps --name "$COMPOSE_PROJECT_NAME-tls" --use-aliases -v "$tmp/Caddyfile:/etc/caddy/Caddyfile:ro" -p 127.0.0.1::8443 caddy
+export P5_PORT=$(docker port "$COMPOSE_PROJECT_NAME-tls" 8443 | cut -d: -f2)
+sleep 2
+docker build --target browser -t "$COMPOSE_PROJECT_NAME-browser" -f infra/docker/web.Dockerfile .
+python3 -B -u test-suites/integration/catalogue.py
+

@@ -14,5 +14,6 @@ jobs:
       - run: bash scripts/edge p3
       - run: bash scripts/edge p4
       - run: bash scripts/edge p5
+      - run: bash scripts/edge p6
       - if: always()
         run: bash scripts/edge stop

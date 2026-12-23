@@ -54,6 +54,13 @@ type Benchmark struct {
 	Conditions    string
 }
 
+type BoardSnapshot struct {
+	RevisionID  pgtype.UUID
+	EditID      pgtype.UUID
+	EditVersion int32
+	Display     []byte
+}
+
 type Bookmark struct {
 	ID        pgtype.UUID
 	OwnerID   pgtype.UUID
@@ -100,6 +107,20 @@ type Derivation struct {
 	ID     pgtype.UUID
 	Result pgtype.UUID
 	Input  pgtype.UUID
+}
+
+type Editorial struct {
+	ID          pgtype.UUID
+	Version     int32
+	State       string
+	Actor       pgtype.UUID
+	AtTime      pgtype.Timestamptz
+	Base        pgtype.UUID
+	Payload     []byte
+	OriginalCsv string
+	ReceiptKey  pgtype.Text
+	Fingerprint []byte
+	JobID       pgtype.UUID
 }
 
 type Evidence struct {

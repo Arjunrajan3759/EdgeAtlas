@@ -1,0 +1,87 @@
+P6 local UTC excerpts 2026-12-23. Synthetic identities and browser credentials omitted.
+Earlier isolated runs and failures
+front.log 2026-12-23 14:36:48.881222594 +0000 2026-12-23 14:36:57.137787708 +0000
+front2.log 2026-12-23 14:37:56.279213331 +0000 2026-12-23 14:38:12.483559430 +0000
+second.log 2026-12-23 14:38:51.297292568 +0000 2026-12-23 14:42:06.386176006 +0000
+reg-p4.log 2026-12-23 14:42:42.574828714 +0000 2026-12-23 14:44:34.113467074 +0000
+third.log 2026-12-23 14:42:34.284800832 +0000 2026-12-23 14:43:21.885852994 +0000
+#11 7.132 Error: Argument of type '{ $typeName?: "edgeatlas.v1.Board" | undefined; $unknown?: UnknownField[] | undefined; maker?: string | undefined; famil
+#11 13.39   50:20  error  Unexpected href link without resolve()  svelte/no-navigation-without-resolve
+Error expect(locator).toContainText(expected) failed [ '    at /web/catalogue.cjs:13:41' ]
+    +   "<a href=\"/catalogue\">View published catalogue</a>",
+  6 failed
+  16 passed (53.6s)
+Chromium HTTPS: guest denied, admin login, account selection, invalid preview, private draft, audit, published cards and evidence, 360px no overflow
+PASS
+Prior frontend candidates, then delivery digest
+12296f897016209b5106c3ef71ed306c74cf052faf89409965791ee055ac5e33  candidate
+bb975b99d90b3deb4689f3991a968b797641d0c41b8cfcb398b87db7fe2f5b69  candidate3
+a7db7362fc32b63db1868cf234b3a18d59f0531007f0a1363943af06bbf6d2ab  candidate4
+bash scripts/edge commands by suffix and execution window
+Wed Dec 23 14:39:12 UTC 2026
+backend PASS
+Wed Dec 23 14:40:42 UTC 2026
+p3 PASS
+Wed Dec 23 14:42:42 UTC 2026
+p4 FAIL
+Wed Dec 23 14:44:34 UTC 2026
+p5 PASS
+Wed Dec 23 14:46:27 UTC 2026
+Wed Dec 23 14:44:47 UTC 2026
+frontend PASS
+Wed Dec 23 14:45:16 UTC 2026
+p4 PASS
+Wed Dec 23 14:47:05 UTC 2026
+p6 PASS
+Wed Dec 23 14:47:45 UTC 2026
+Backend and frontend
+#12 85.41 ok  	github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/database	0.010s
+#12 85.42 ok  	github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/runtime	0.016s
+#12 86.01 ok  	github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/transport	0.032s
+#11 10.30 svelte-check found 0 errors and 0 warnings
+#11 19.32 All matched files use Prettier code style!
+#11 26.54       Tests  3 passed (3)
+P3 including P2 and fixed-clock offer test
+Lint, baseline, generation twice and breaking-change probe passed
+sqlc deterministic
+P2-T01 schemas match, restore and upgrade retained identity
+    store_test.go:57: P2-T02
+    store_test.go:63: P2-T03
+    store_test.go:67: P2-T04
+    store_test.go:122: P2-T05
+    store_test.go:158: P2-T06
+=== RUN   TestOfferWindow
+--- PASS: TestOfferWindow (0.00s)
+RPC round trip, validation, access, outage and diagnostic checks passed
+P4 full repeat
+P4-T05 private canary absent in 35 files
+  ✓   4 [firefox] › tests/foundation.spec.ts:32:5 › P4-T01 360 light (5.3s)
+  ✓   9 [firefox] › tests/foundation.spec.ts:32:5 › P4-T01 360 dark (3.2s)
+  ✓  13 [firefox] › tests/foundation.spec.ts:32:5 › P4-T01 768 light (2.4s)
+  ✓  16 [firefox] › tests/foundation.spec.ts:32:5 › P4-T01 768 dark (3.2s)
+  ✓  17 [firefox] › tests/foundation.spec.ts:32:5 › P4-T01 1440 light (2.9s)
+  ✓  18 [firefox] › tests/foundation.spec.ts:32:5 › P4-T01 1440 dark (2.8s)
+  22 passed (31.5s)
+P5
+T01 verified, unverified denied, settings retained, two sessions revoked, logout and old password denied
+T02 HTTPS host-only Secure HttpOnly Lax Path=/, preauth rotated, idle 1801s and absolute 86401s denied
+T03 16m reset and 25h verification rejected, race 1/2 accepted, identical recovery bodies
+T04 guest/A/B denied management, profile scoped, CSRF/origin rejected, admin disable/restore audited, last admin preserved
+T05 attempts 6 and 31 throttled, Retry-After <=900, Redis loss 503 then 200 same cookie
+T06 Chromium same tab A sign-out, B sign-in, delayed A completion, B only; JS storage, CacheStorage and IndexedDB empty
+T06 mailbox 6, synthetic passwords, session identifiers and codes absent from logs and business records
+P6 full repeat
+last-p6.log 2026-12-23 14:47:05.328274925 +0000 2026-12-23 14:47:45.426794320 +0000
+T01 32 {'Hailo': 1, 'NVIDIA': 9, 'Radxa': 4, 'Raspberry Pi': 4, 'Seeed Studio': 14} {'accelerator': 5, 'module': 7, 'kit': 2, 'sbc': 4, 'system': 14} dated facts 306 unlinked 0
+Seed 73c15500-025c-4c01-adac-9b7a90a49511 history 4215bfe1-5174-443d-8f27-c6fd58166e43
+T02 missing host -> false, published once, archived, historical URL retained https://maker.invalid/chip 2026-01-01T00:00:00Z
+T03 two sessions 200/409, disputed ai.peak 12 vs 14 TOPS https://maker.invalid/chip https://rival.invalid/chip 2026-01-01T00:00:00Z
+T04 ['Row 3: duplicate model or part identity', 'Row 3: unsupported unit (expected TOPS)'] 501 rows and 2097153 bytes rejected; repeated receipt returned same job
+T05 USD in 2 2026-12-22T14:47:38.889071Z eligible False
+T05 INR out 3 2026-12-22T14:47:38.999192Z eligible False
+T05 INR in 1 2026-11-22T14:47:39.084943Z eligible False
+T05 INR in 20 2026-12-21T14:47:39.175591Z eligible True
+T05 INR in 19.0001 2026-12-22T14:47:39.252112Z eligible True
+T06 member 403 guest 401 missing proof 403 suspended 401; audited, public redaction verified
+Chromium HTTPS: guest denied, admin login, account selection, invalid preview, private draft, audit, published cards and evidence, 360px no overflow
+Wed Dec 23 14:47:54 UTC 2026

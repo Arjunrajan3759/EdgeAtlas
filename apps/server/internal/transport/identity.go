@@ -38,6 +38,7 @@ type identity struct {
 func MountIdentity(r chi.Router, pool *pgxpool.Pool, cache *redis.Client, key string, log *slog.Logger) {
 	s := &identity{pool, cache, time.Now, key, make(chan struct{}, 2)}
 	r.Mount(rpc.NewIdentityServiceHandler(s, connect.WithReadMaxBytes(64<<10), connect.WithInterceptors(boundary(log))))
+	r.Mount(rpc.NewAdministrationServiceHandler(s, connect.WithReadMaxBytes(4<<20), connect.WithInterceptors(boundary(log))))
 }
 
 const cookieName = "__Host-edge"
@@ -329,6 +330,11 @@ func (s *identity) execute(ctx context.Context, h http.Header, msg any, out *res
 			return unauth
 		}
 		switch req := msg.(type) {
+		case adminAction:
+			if actor.Role != "admin" {
+				return denied
+			}
+			err = req(q, actor.ID)
 		case *v1.UpdateSettingsRequest:
 			if req.NewPassword != "" {
 				if !validPassword(req.NewPassword) {

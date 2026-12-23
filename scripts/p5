@@ -15,5 +15,5 @@ docker compose run --rm -d --no-deps --name "$COMPOSE_PROJECT_NAME-tls" --use-al
 export P5_PORT=$(docker port "$COMPOSE_PROJECT_NAME-tls" 8443 | cut -d: -f2)
 sleep 2
 docker build --target browser -t "$COMPOSE_PROJECT_NAME-browser" -f infra/docker/web.Dockerfile .
-python3 -u test-suites/integration/identity.py
+python3 -B -u test-suites/integration/identity.py
 

@@ -28,6 +28,9 @@
 <section class="page">
   <p class="eyebrow">Catalogue preview</p>
   <h1>Explore boards</h1>
+  <a class="button primary" href={resolve("/catalogue")}>
+    View published catalogue
+  </a>
   <p class="intro">
     These five synthetic models illustrate the hardware classes. They are not
     products for sale.
