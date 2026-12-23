@@ -1,0 +1,35 @@
+Five services, startup HTML and probes OK
+P4-T05 private canary absent in 26 files
+
+Running 22 tests using 2 workers
+
+  ✓   1 [chromium] › tests/start.spec.ts:2:1 › startup (779ms)
+  ✓   2 [chromium] › tests/foundation.spec.ts:32:5 › P4-T01 360 light (1.4s)
+  ✓   3 [chromium] › tests/foundation.spec.ts:32:5 › P4-T01 360 dark (1.3s)
+  ✓   5 [chromium] › tests/foundation.spec.ts:32:5 › P4-T01 768 light (1.0s)
+  ✓   6 [chromium] › tests/foundation.spec.ts:32:5 › P4-T01 768 dark (1.4s)
+  ✓   7 [chromium] › tests/foundation.spec.ts:32:5 › P4-T01 1440 light (1.2s)
+  ✓   8 [chromium] › tests/foundation.spec.ts:32:5 › P4-T01 1440 dark (1.7s)
+  ✓   4 [firefox] › tests/foundation.spec.ts:32:5 › P4-T01 360 light (5.5s)
+  ✓   9 [chromium] › tests/foundation.spec.ts:84:1 › P4-T02 keyboard (984ms)
+  ✓  11 [chromium] › tests/foundation.spec.ts:120:1 › P4-T03 shared lookup and supersession (573ms)
+  ✓  12 [chromium] › tests/foundation.spec.ts:151:1 › P4-T04 freshness, failure and recovery (1.3s)
+  ✓  10 [firefox] › tests/foundation.spec.ts:32:5 › P4-T01 360 dark (2.8s)
+  ✓  13 [chromium] › tests/foundation.spec.ts:210:1 › P4-T05 deep link and fallback (731ms)
+  ✓  14 [firefox] › tests/foundation.spec.ts:32:5 › P4-T01 768 light (2.5s)
+  ✓  16 [firefox] › tests/foundation.spec.ts:32:5 › P4-T01 768 dark (2.5s)
+  ✓  15 [firefox] › tests/start.spec.ts:2:1 › startup (4.4s)
+  ✓  17 [firefox] › tests/foundation.spec.ts:32:5 › P4-T01 1440 light (2.5s)
+  ✓  18 [firefox] › tests/foundation.spec.ts:32:5 › P4-T01 1440 dark (2.2s)
+  ✓  19 [firefox] › tests/foundation.spec.ts:84:1 › P4-T02 keyboard (955ms)
+  ✓  20 [firefox] › tests/foundation.spec.ts:120:1 › P4-T03 shared lookup and supersession (615ms)
+  ✓  21 [firefox] › tests/foundation.spec.ts:151:1 › P4-T04 freshness, failure and recovery (1.8s)
+  ✓  22 [firefox] › tests/foundation.spec.ts:210:1 › P4-T05 deep link and fallback (3.1s)
+
+  22 passed (28.9s)
+#13 7.627 svelte-check found 0 errors and 0 warnings
+#13 11.53 All matched files use Prettier code style!
+Lint, baseline, generation twice and breaking-change probe passed
+sqlc deterministic
+P2-T01 schemas match, restore and upgrade retained identity
+RPC round trip, validation, access, outage and diagnostic checks passed

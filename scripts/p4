@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export COMPOSE_PROJECT_NAME="eap4$(openssl rand -hex 6)"
+export COMPOSE_FILE=compose.yaml COMPOSE_DISABLE_ENV_FILE=1
+export DB_PASSWORD=$(openssl rand -hex 32)
+export DB_ADDR=postgres:5432 REDIS_ADDR=redis:6379 BIND=127.0.0.1 HTTP_PORT=0
+export PRIVATE_CANARY="synthetic-$(openssl rand -hex 16)"
+browser="$COMPOSE_PROJECT_NAME-browser"
+assets=$(mktemp -d)
+cleanup(){
+  docker compose down
+  rm -rf -- "$assets"
+}
+trap cleanup EXIT
+web=(docker build -f infra/docker/web.Dockerfile)
+"${web[@]}" --target browser -t "$browser" .
+"${web[@]}" --no-cache-filter build --secret id=p4canary,env=PRIVATE_CANARY -t "$COMPOSE_PROJECT_NAME-caddy" .
+docker compose up -d --wait --build api worker
+bash scripts/migrate
+sql(){ docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U edge -d edge -At; }
+test "$(echo 'select count(*) from manufacturer' | sql)" = 0
+echo "INSERT INTO manufacturer(id,slug,name) VALUES(md5('maker')::uuid,'test','Test');" | sql
+sql <database/fixtures/p2.sql
+docker compose up -d --wait --no-build caddy
+bash scripts/edge integration
+docker cp "$(docker compose ps -q caddy)":/srv/. "$assets"
+test -s "$assets/index.html"
+if grep -rFq "$PRIVATE_CANARY" "$assets"; then
+  echo "Private build value leaked" >&2
+  exit 1
+else
+  test "$?" = 1
+fi
+echo "P4-T05 private canary absent in $(find "$assets" -type f | wc -l) files"
+args=()
+if [[ -n ${P4_CAPTURE:-} ]]; then
+  mkdir -p "$P4_CAPTURE"
+  args=(-v "$(realpath "$P4_CAPTURE"):/captures" -e P4_CAPTURE=/captures)
+fi
+docker run --rm --network "${COMPOSE_PROJECT_NAME}_default" -e BASE_URL=http://caddy:8080 \
+  "${args[@]}" "$browser" node node_modules/@playwright/test/cli.js test --reporter=list

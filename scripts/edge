@@ -48,5 +48,6 @@ case ${1:-help} in
   contracts) bash scripts/contracts ;;
   rpc-generate) bash scripts/contracts generate ;;
   p3) bash scripts/p3 ;;
-  *) echo 'doctor init install up stop status logs build cross format frontend backend lint test integration ci generate migrate p2 contracts rpc-generate p3'; exit 2 ;;
+  p4) bash scripts/p4 ;;
+  *) echo 'doctor init install up stop status logs build cross format frontend backend lint test integration ci generate migrate p2 contracts rpc-generate p3 p4'; exit 2 ;;
 esac

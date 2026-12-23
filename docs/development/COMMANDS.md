@@ -19,6 +19,7 @@ Bash ships with the target Linux environments. Run bash scripts/edge followed by
 |contracts|Lint, compare against the retained descriptor and check generation twice|
 |rpc-generate|Refresh generated bindings after compatible schema changes|
 |p3|Run [RPC verification](../api/P3.md) including contracts, P2 storage and both proxy routes|
+|p4|Run the isolated [browser gate](../design/P4.md) with seeded PostgreSQL, Caddy, Chromium and Firefox. Set P4_CAPTURE to an output directory for screenshots.|
 
 Use bash scripts/tools for pinned CLI checks. P2 uses sqlc generate with sqlc.yaml and goose -dir database/migrations on an identified disposable target. P3 uses buf lint and buf generate with buf.gen.yaml, Go plugins from the plugins stage and ES plugin from web dependencies. Connect Web uses generated service descriptors. Only the P3 service surface is available.
 

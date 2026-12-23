@@ -12,5 +12,6 @@ jobs:
       - run: bash scripts/edge doctor
       - run: bash scripts/edge ci
       - run: bash scripts/edge p3
+      - run: bash scripts/edge p4
       - if: always()
         run: bash scripts/edge stop

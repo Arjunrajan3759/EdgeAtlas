@@ -16,6 +16,8 @@ export function clients(baseUrl = "/rpc") {
 }
 
 export function variantQuery(id: string, releaseId?: string) {
+  id = id.trim().toLowerCase();
+  releaseId = releaseId?.trim().toLowerCase() || undefined;
   return {
     queryKey: ["variant", id, releaseId] as const,
     queryFn: ({ signal }: { signal: AbortSignal }) =>

@@ -1,12 +1,43 @@
 <script lang="ts">
-  import "./style.css";
+  import { resolve } from "$app/paths";
+  import ArrowRight from "@lucide/svelte/icons/arrow-right";
+  import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
+  import SlidersHorizontal from "@lucide/svelte/icons/sliders-horizontal";
+  import Board from "$lib/components/hardware/Board.svelte";
+  import { classes } from "$lib/hardware";
 </script>
 
-<svelte:head><title>EdgeAtlas | Development</title></svelte:head>
-<main class="grid min-h-screen place-items-center bg-black text-white">
-  <section class="border-l-2 pl-6">
-    <p class="font-mono text-xs tracking-widest">01 / DEVELOPMENT</p>
-    <h1 class="my-4 text-5xl font-semibold tracking-tight">EdgeAtlas</h1>
-    <p class="text-neutral-300">Frontend loaded</p>
-  </section>
-</main>
+<svelte:head><title>EdgeAtlas | Edge AI hardware</title></svelte:head>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Edge AI hardware guide</p>
+    <h1>Find the right<br />edge AI board.</h1>
+    <p class="intro">
+      Explore hardware classes and check which boards fit your project, from
+      prototype to deployment.
+    </p>
+    <div class="actions">
+      <a class="button primary" href={resolve("/explore")}>
+        Explore boards <ArrowRight size={18} />
+      </a><a class="button" href={resolve("/find")}>
+        <SlidersHorizontal size={17} />Find a board
+      </a>
+    </div>
+  </div>
+  <Board />
+</section>
+<section class="taxonomy">
+  <div class="row">
+    <h2>Hardware classes</h2>
+    <a href={resolve("/explore")}>View all <ArrowRight size={16} /></a>
+  </div>
+  <div class="classes">
+    {#each classes as item (item.id)}
+      <a href={resolve(`/explore?class=${item.slug}`)}>
+        <item.icon size={32} strokeWidth={1.5} /><ArrowUpRight
+          size={18}
+        /><span>{item.name}</span>
+      </a>
+    {/each}
+  </div>
+</section>

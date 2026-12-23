@@ -1,4 +1,4 @@
-> **Development update, 21 December 2026** P0 through P3 passed locally (30%). See [setup](docs/development/SETUP.md), [commands](docs/development/COMMANDS.md) and [progress](docs/development/PROGRESS.md). The original planning baseline follows.
+> **Development update, 23 December 2026** P0 through P4 passed locally (40%). See [setup](docs/development/SETUP.md), [commands](docs/development/COMMANDS.md) and [progress](docs/development/PROGRESS.md). The original planning baseline follows.
 
 # EdgeAtlas
 
