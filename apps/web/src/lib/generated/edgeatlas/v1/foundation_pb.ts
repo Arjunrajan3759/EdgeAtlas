@@ -13,7 +13,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file edgeatlas/v1/foundation.proto.
  */
 export const file_edgeatlas_v1_foundation: GenFile = /*@__PURE__*/
-  fileDesc("Ch1lZGdlYXRsYXMvdjEvZm91bmRhdGlvbi5wcm90bxIMZWRnZWF0bGFzLnYxIg0KC0xpdmVSZXF1ZXN0IhwKDExpdmVSZXNwb25zZRIMCgRsaXZlGAEgASgIIg4KDFJlYWR5UmVxdWVzdCIeCg1SZWFkeVJlc3BvbnNlEg0KBXJlYWR5GAEgASgIIjAKC0Vycm9yRGV0YWlsEhIKCnJlcXVlc3RfaWQYASABKAkSDQoFZmllbGQYAiABKAkiWgoFTW9uZXkSEAoIY3VycmVuY3kYASABKAkSDgoGYW1vdW50GAIgASgJEi8KC29ic2VydmVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCI2CghDYXBhY2l0eRISCgV2YWx1ZRgBIAEoBEgAiAEBEgwKBHVuaXQYAiABKAlCCAoGX3ZhbHVlIsgCCgdQcm9kdWN0EgoKAmlkGAEgASgJEhMKC3JldmlzaW9uX2lkGAIgASgJEg0KBW1vZGVsGAMgASgJEiYKBm1lbW9yeRgEIAMoCzIWLmVkZ2VhdGxhcy52MS5DYXBhY2l0eRIiCgVwcmljZRgFIAEoCzITLmVkZ2VhdGxhcy52MS5Nb25leRIiCgVib2FyZBgGIAEoCzITLmVkZ2VhdGxhcy52MS5Cb2FyZBIhCgVtb2RlcxgHIAMoCzISLmVkZ2VhdGxhcy52MS5Nb2RlEhIKCmludGVyZmFjZXMYCCADKAkSEAoIc29mdHdhcmUYCSADKAkSFAoMZGVwZW5kZW5jaWVzGAogAygJEigKB3NvdXJjZXMYCyADKAsyFy5lZGdlYXRsYXMudjEuUmVmZXJlbmNlEhQKDG1ldHJpY19zdGF0ZRgMIAEoCSJDCglSZWZlcmVuY2USCwoDdXJsGAEgASgJEg0KBXRpdGxlGAIgASgJEgwKBGRhdGUYAyABKAkSDAoEcGF0aBgEIAEoCSJbCgRNb2RlEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEAoIZmlybXdhcmUYAyABKAkSJwoIcmVhZGluZ3MYBCADKAsyFS5lZGdlYXRsYXMudjEuUmVhZGluZyKtAQoHUmVhZGluZxINCgV2YWx1ZRgBIAEoCRIMCgR1bml0GAIgASgJEg0KBXNjb3BlGAMgASgJEhEKCXN0YXRpc3RpYxgEIAEoCRINCgViYXNpcxgFIAEoCRIRCglwcmVjaXNpb24YBiABKAkSEAoIc3BhcnNpdHkYByABKAkSDgoGbWV0aG9kGAggASgJEhAKCHdvcmtsb2FkGAkgASgJEg0KBXN0YXRlGAogASgJIlMKCVNlbGVjdGlvbhIUCgJpZBgBIAEoCUIIukgFcgOwAQESIQoKcHJvZmlsZV9pZBgCIAEoCUIIukgFcgOwAQFIAIgBAUINCgtfcHJvZmlsZV9pZCKQAQoOQ29tcGFyZVJlcXVlc3QSNwoKc2VsZWN0aW9ucxgBIAMoCzIXLmVkZ2VhdGxhcy52MS5TZWxlY3Rpb25CCrpIB5IBBAgCEAQSEgoKcmVsZWFzZV9pZBgCIAEoCRIPCgdjb3VudHJ5GAMgASgJEhAKCGN1cnJlbmN5GAQgASgJEg4KBmJ1bmRsZRgFIAEoCSKuAQoPQ29tcGFyZVJlc3BvbnNlEhIKCnJlbGVhc2VfaWQYASABKAkSJwoIcHJvZHVjdHMYAiADKAsyFS5lZGdlYXRsYXMudjEuUHJvZHVjdBIQCghwcm9maWxlcxgDIAMoCRIUCgxlZmZpY2llbmNpZXMYBCADKAkSDQoFY29zdHMYBSADKAkSEAoIb21pc3Npb24YBiABKAkSFQoNY29zdF9vbWlzc2lvbhgHIAEoCSIkCgVGYWNldBIMCgRuYW1lGAEgASgJEg0KBWNvdW50GAIgASgNIlYKBFBhZ2USHAoGbnVtYmVyGAEgASgNQge6SAQqAiAASACIAQESHAoEc2l6ZRgCIAEoBUIJukgGGgQYZCgBSAGIAQFCCQoHX251bWJlckIHCgVfc2l6ZSJbChFHZXRWYXJpYW50UmVxdWVzdBIUCgJpZBgBIAEoCUIIukgFcgOwAQESIQoKcmVsZWFzZV9pZBgCIAEoCUIIukgFcgOwAQFIAIgBAUINCgtfcmVsZWFzZV9pZCJQChJHZXRWYXJpYW50UmVzcG9uc2USJgoHcHJvZHVjdBgBIAEoCzIVLmVkZ2VhdGxhcy52MS5Qcm9kdWN0EhIKCnJlbGVhc2VfaWQYAiABKAki1AMKE0xpc3RWYXJpYW50c1JlcXVlc3QSGgoNbWluaW11bV9ieXRlcxgBIAEoBEgAiAEBEhoKDW1heGltdW1fYnl0ZXMYAiABKARIAYgBARIgCgRwYWdlGAMgASgLMhIuZWRnZWF0bGFzLnYxLlBhZ2USFwoKcmVsZWFzZV9pZBgEIAEoCUgCiAEBEg0KBXF1ZXJ5GAUgASgJEg4KBm1ha2VycxgGIAMoCRIPCgdjbGFzc2VzGAcgAygJEhIKCmludGVyZmFjZXMYCCADKAkSEAoIc29mdHdhcmUYCSADKAkSDgoGYnVkZ2V0GAogASgJEhMKC21pbmltdW1fZnBzGAsgASgJEhUKDW1heGltdW1fd2F0dHMYDCABKAkSDAoEc29ydBgNIAEoCRISCgpzdGFuZGFsb25lGA4gASgIEg8KB2NvdW50cnkYDyABKAkSEAoIY3VycmVuY3kYECABKAkSDgoGYnVuZGxlGBEgASgJEiEKCnZhcmlhbnRfaWQYEiABKAlCCLpIBXIDsAEBSAOIAQFCEAoOX21pbmltdW1fYnl0ZXNCEAoOX21heGltdW1fYnl0ZXNCDQoLX3JlbGVhc2VfaWRCDQoLX3ZhcmlhbnRfaWQirQEKFExpc3RWYXJpYW50c1Jlc3BvbnNlEicKCHByb2R1Y3RzGAEgAygLMhUuZWRnZWF0bGFzLnYxLlByb2R1Y3QSDQoFdG90YWwYAiABKA0SIwoGbWFrZXJzGAQgAygLMhMuZWRnZWF0bGFzLnYxLkZhY2V0EiQKB2NsYXNzZXMYBSADKAsyEy5lZGdlYXRsYXMudjEuRmFjZXQSEgoKcmVsZWFzZV9pZBgDIAEoCSKDAQoLU2F2ZVJlcXVlc3QSDAoEa2luZBgBIAEoCRIMCgRuYW1lGAIgASgJEhMKC3ZhcmlhbnRfaWRzGAMgAygJEhIKCnJlbGVhc2VfaWQYBCABKAkSGAoQZXhwZWN0ZWRfdmVyc2lvbhgFIAEoDRIVCg1vcGVyYXRpb25fa2V5GAYgASgJIisKDFNhdmVSZXNwb25zZRIKCgJpZBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgNImUKCFNhZmVVc2VyEgoKAmlkGAEgASgJEgwKBHJvbGUYAiABKAkSEAoIdmVyaWZpZWQYAyABKAgSDQoFdGhlbWUYBCABKAkSDQoFZW1haWwYBSABKAkSDwoHdmVyc2lvbhgGIAEoDSIUChJDdXJyZW50VXNlclJlcXVlc3QiSQoTQ3VycmVudFVzZXJSZXNwb25zZRIkCgR1c2VyGAEgASgLMhYuZWRnZWF0bGFzLnYxLlNhZmVVc2VyEgwKBGNzcmYYAiABKAkiMgoPUmVnaXN0ZXJSZXF1ZXN0Eg0KBWVtYWlsGAEgASgJEhAKCHBhc3N3b3JkGAIgASgJIiQKEFJlZ2lzdGVyUmVzcG9uc2USEAoIYWNjZXB0ZWQYASABKAgiHgoNVmVyaWZ5UmVxdWVzdBINCgV0b2tlbhgBIAEoCSIiCg5WZXJpZnlSZXNwb25zZRIQCgh2ZXJpZmllZBgBIAEoCCIwCg1TaWduSW5SZXF1ZXN0Eg0KBWVtYWlsGAEgASgJEhAKCHBhc3N3b3JkGAIgASgJIkQKDlNpZ25JblJlc3BvbnNlEiQKBHVzZXIYASABKAsyFi5lZGdlYXRsYXMudjEuU2FmZVVzZXISDAoEY3NyZhgCIAEoCSIQCg5TaWduT3V0UmVxdWVzdCIiCg9TaWduT3V0UmVzcG9uc2USDwoHY2xlYXJlZBgBIAEoCCIkChNSZXF1ZXN0UmVzZXRSZXF1ZXN0Eg0KBWVtYWlsGAEgASgJIigKFFJlcXVlc3RSZXNldFJlc3BvbnNlEhAKCGFjY2VwdGVkGAEgASgIIjcKFENvbXBsZXRlUmVzZXRSZXF1ZXN0Eg0KBXRva2VuGAEgASgJEhAKCHBhc3N3b3JkGAIgASgJIiYKFUNvbXBsZXRlUmVzZXRSZXNwb25zZRINCgVyZXNldBgBIAEoCCJWChVVcGRhdGVTZXR0aW5nc1JlcXVlc3QSDQoFdGhlbWUYASABKAkSGAoQY3VycmVudF9wYXNzd29yZBgCIAEoCRIUCgxuZXdfcGFzc3dvcmQYAyABKAkiTAoWVXBkYXRlU2V0dGluZ3NSZXNwb25zZRIkCgR1c2VyGAEgASgLMhYuZWRnZWF0bGFzLnYxLlNhZmVVc2VyEgwKBGNzcmYYAiABKAkiFwoVUmV2b2tlU2Vzc2lvbnNSZXF1ZXN0IikKFlJldm9rZVNlc3Npb25zUmVzcG9uc2USDwoHcmV2b2tlZBgBIAEoCCJkChdTZXRBY2NvdW50U3RhdHVzUmVxdWVzdBIKCgJpZBgBIAEoCRIOCgZhY3RpdmUYAiABKAgSDAoEcm9sZRgDIAEoCRIPCgd2ZXJzaW9uGAQgASgNEg4KBnJlYXNvbhgFIAEoCSIrChhTZXRBY2NvdW50U3RhdHVzUmVzcG9uc2USDwoHdmVyc2lvbhgBIAEoDSK/BAoFQm9hcmQSDQoFbWFrZXIYASABKAkSDgoGZmFtaWx5GAIgASgJEg0KBW1vZGVsGAMgASgJEgwKBHBhcnQYBCABKAkSEAoIY2F0ZWdvcnkYBSABKAkSDAoEaG9zdBgGIAEoCRIRCglsaWZlY3ljbGUYByABKAkSDwoHcHJvZmlsZRgIIAEoCRIVCg1jb21wYXRpYmlsaXR5GAkgASgJEgoKAmFpGAogASgJEg0KBXZhbHVlGAsgASgJEgwKBHVuaXQYDCABKAkSDQoFc2NvcGUYDSABKAkSCwoDdXJsGA4gASgJEg0KBXRpdGxlGA8gASgJEg8KB3NlY3Rpb24YECABKAkSEQoJcmV0cmlldmVkGBEgASgJEhUKDWxpZmVjeWNsZV91cmwYEiABKAkSFgoObGlmZWN5Y2xlX2RhdGUYEyABKAkSGQoRY29tcGF0aWJpbGl0eV91cmwYFCABKAkSGgoSY29tcGF0aWJpbGl0eV9kYXRlGBUgASgJEhMKC290aGVyX3ZhbHVlGBYgASgJEhEKCW90aGVyX3VybBgXIAEoCRISCgpvdGhlcl9kYXRlGBggASgJEg4KBnNlbGxlchgZIAEoCRIOCgZhbW91bnQYGiABKAkSDwoHY291bnRyeRgbIAEoCRIQCghjdXJyZW5jeRgcIAEoCRINCgVzdG9jaxgdIAEoCRIQCghvYnNlcnZlZBgeIAEoCRIRCglvZmZlcl91cmwYHyABKAkSDgoGYnVuZGxlGCAgASgJIo0BCglFZGl0b3JpYWwSCgoCaWQYASABKAkSDwoHdmVyc2lvbhgCIAEoDRINCgVzdGF0ZRgDIAEoCRIjCgZib2FyZHMYBCADKAsyEy5lZGdlYXRsYXMudjEuQm9hcmQSDgoGaXNzdWVzGAUgAygJEg8KB3JlbGVhc2UYBiABKAkSDgoGam9iX2lkGAcgASgJImkKBUV2ZW50Eg0KBWFjdG9yGAEgASgJEhAKCG9jY3VycmVkGAIgASgJEg4KBmFjdGlvbhgDIAEoCRIOCgZ0YXJnZXQYBCABKAkSDgoGcmVhc29uGAUgASgJEg8KB2NoYW5nZXMYBiABKAkibAoMRHJhZnRSZXF1ZXN0EiIKBWJvYXJkGAEgASgLMhMuZWRnZWF0bGFzLnYxLkJvYXJkEgoKAmlkGAIgASgJEg8KB3ZlcnNpb24YAyABKA0SDgoGcmVhc29uGAQgASgJEgsKA2tleRgFIAEoCSI2Cg1EcmFmdFJlc3BvbnNlEiUKBGVkaXQYASABKAsyFy5lZGdlYXRsYXMudjEuRWRpdG9yaWFsIiMKFFByZXZpZXdJbXBvcnRSZXF1ZXN0EgsKA2NzdhgBIAEoCSI+ChVQcmV2aWV3SW1wb3J0UmVzcG9uc2USJQoEZWRpdBgBIAEoCzIXLmVkZ2VhdGxhcy52MS5FZGl0b3JpYWwiUAoUQ29uZmlybUltcG9ydFJlcXVlc3QSCgoCaWQYASABKAkSDwoHdmVyc2lvbhgCIAEoDRIOCgZyZWFzb24YAyABKAkSCwoDa2V5GAQgASgJIj4KFUNvbmZpcm1JbXBvcnRSZXNwb25zZRIlCgRlZGl0GAEgASgLMhcuZWRnZWF0bGFzLnYxLkVkaXRvcmlhbCI8Cg1SZXZpZXdSZXF1ZXN0EgoKAmlkGAEgASgJEg8KB3ZlcnNpb24YAiABKA0SDgoGcmVhc29uGAMgASgJIjcKDlJldmlld1Jlc3BvbnNlEiUKBGVkaXQYASABKAsyFy5lZGdlYXRsYXMudjEuRWRpdG9yaWFsIj0KDlB1Ymxpc2hSZXF1ZXN0EgoKAmlkGAEgASgJEg8KB3ZlcnNpb24YAiABKA0SDgoGcmVhc29uGAMgASgJIjgKD1B1Ymxpc2hSZXNwb25zZRIlCgRlZGl0GAEgASgLMhcuZWRnZWF0bGFzLnYxLkVkaXRvcmlhbCI9Cg5BcmNoaXZlUmVxdWVzdBIKCgJpZBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgNEg4KBnJlYXNvbhgDIAEoCSI4Cg9BcmNoaXZlUmVzcG9uc2USJQoEZWRpdBgBIAEoCzIXLmVkZ2VhdGxhcy52MS5FZGl0b3JpYWwiKwoMQXVkaXRSZXF1ZXN0EgoKAmlkGAEgASgJEg8KB3ZlcnNpb24YAiABKA0itQEKDUF1ZGl0UmVzcG9uc2USJQoEZWRpdBgBIAEoCzIXLmVkZ2VhdGxhcy52MS5FZGl0b3JpYWwSIwoGZXZlbnRzGAIgAygLMhMuZWRnZWF0bGFzLnYxLkV2ZW50EigKB2hpc3RvcnkYAyADKAsyFy5lZGdlYXRsYXMudjEuRWRpdG9yaWFsEi4KCGFjY291bnRzGAQgAygLMhwuZWRnZWF0bGFzLnYxLk1hbmFnZWRBY2NvdW50IlIKD1JlbGVhc2VkUmVxdWVzdBIPCgdjb3VudHJ5GAEgASgJEhAKCGN1cnJlbmN5GAIgASgJEg4KBmJ1bmRsZRgDIAEoCRIMCgRwYWdlGAQgASgNIp8BCg1SZWxlYXNlZEJvYXJkEiIKBWJvYXJkGAEgASgLMhMuZWRnZWF0bGFzLnYxLkJvYXJkEgoKAmlkGAIgASgJEhAKCHJldmlzaW9uGAMgASgJEhQKDG1ldHJpY19zdGF0ZRgEIAEoCRINCgVzdGFsZRgFIAEoCBIWCg5lbGlnaWJsZV9vZmZlchgGIAEoCBIPCgd2ZXJzaW9uGAcgASgNIl4KEFJlbGVhc2VkUmVzcG9uc2USDwoHcmVsZWFzZRgBIAEoCRIqCgVpdGVtcxgCIAMoCzIbLmVkZ2VhdGxhcy52MS5SZWxlYXNlZEJvYXJkEg0KBXRvdGFsGAMgASgNIloKDk1hbmFnZWRBY2NvdW50EgoKAmlkGAEgASgJEg0KBWVtYWlsGAIgASgJEgwKBHJvbGUYAyABKAkSDgoGYWN0aXZlGAQgASgIEg8KB3ZlcnNpb24YBSABKA0ykAEKDUhlYWx0aFNlcnZpY2USPQoETGl2ZRIZLmVkZ2VhdGxhcy52MS5MaXZlUmVxdWVzdBoaLmVkZ2VhdGxhcy52MS5MaXZlUmVzcG9uc2USQAoFUmVhZHkSGi5lZGdlYXRsYXMudjEuUmVhZHlSZXF1ZXN0GhsuZWRnZWF0bGFzLnYxLlJlYWR5UmVzcG9uc2UyWwoRQ29tcGFyaXNvblNlcnZpY2USRgoHQ29tcGFyZRIcLmVkZ2VhdGxhcy52MS5Db21wYXJlUmVxdWVzdBodLmVkZ2VhdGxhcy52MS5Db21wYXJlUmVzcG9uc2UyugEKEENhdGFsb2d1ZVNlcnZpY2USTwoKR2V0VmFyaWFudBIfLmVkZ2VhdGxhcy52MS5HZXRWYXJpYW50UmVxdWVzdBogLmVkZ2VhdGxhcy52MS5HZXRWYXJpYW50UmVzcG9uc2USVQoMTGlzdFZhcmlhbnRzEiEuZWRnZWF0bGFzLnYxLkxpc3RWYXJpYW50c1JlcXVlc3QaIi5lZGdlYXRsYXMudjEuTGlzdFZhcmlhbnRzUmVzcG9uc2UyUQoQV29ya3NwYWNlU2VydmljZRI9CgRTYXZlEhkuZWRnZWF0bGFzLnYxLlNhdmVSZXF1ZXN0GhouZWRnZWF0bGFzLnYxLlNhdmVSZXNwb25zZTLQBgoPSWRlbnRpdHlTZXJ2aWNlElIKC0N1cnJlbnRVc2VyEiAuZWRnZWF0bGFzLnYxLkN1cnJlbnRVc2VyUmVxdWVzdBohLmVkZ2VhdGxhcy52MS5DdXJyZW50VXNlclJlc3BvbnNlEkkKCFJlZ2lzdGVyEh0uZWRnZWF0bGFzLnYxLlJlZ2lzdGVyUmVxdWVzdBoeLmVkZ2VhdGxhcy52MS5SZWdpc3RlclJlc3BvbnNlEkMKBlZlcmlmeRIbLmVkZ2VhdGxhcy52MS5WZXJpZnlSZXF1ZXN0GhwuZWRnZWF0bGFzLnYxLlZlcmlmeVJlc3BvbnNlEkMKBlNpZ25JbhIbLmVkZ2VhdGxhcy52MS5TaWduSW5SZXF1ZXN0GhwuZWRnZWF0bGFzLnYxLlNpZ25JblJlc3BvbnNlEkYKB1NpZ25PdXQSHC5lZGdlYXRsYXMudjEuU2lnbk91dFJlcXVlc3QaHS5lZGdlYXRsYXMudjEuU2lnbk91dFJlc3BvbnNlElUKDFJlcXVlc3RSZXNldBIhLmVkZ2VhdGxhcy52MS5SZXF1ZXN0UmVzZXRSZXF1ZXN0GiIuZWRnZWF0bGFzLnYxLlJlcXVlc3RSZXNldFJlc3BvbnNlElgKDUNvbXBsZXRlUmVzZXQSIi5lZGdlYXRsYXMudjEuQ29tcGxldGVSZXNldFJlcXVlc3QaIy5lZGdlYXRsYXMudjEuQ29tcGxldGVSZXNldFJlc3BvbnNlElsKDlVwZGF0ZVNldHRpbmdzEiMuZWRnZWF0bGFzLnYxLlVwZGF0ZVNldHRpbmdzUmVxdWVzdBokLmVkZ2VhdGxhcy52MS5VcGRhdGVTZXR0aW5nc1Jlc3BvbnNlElsKDlJldm9rZVNlc3Npb25zEiMuZWRnZWF0bGFzLnYxLlJldm9rZVNlc3Npb25zUmVxdWVzdBokLmVkZ2VhdGxhcy52MS5SZXZva2VTZXNzaW9uc1Jlc3BvbnNlEmEKEFNldEFjY291bnRTdGF0dXMSJS5lZGdlYXRsYXMudjEuU2V0QWNjb3VudFN0YXR1c1JlcXVlc3QaJi5lZGdlYXRsYXMudjEuU2V0QWNjb3VudFN0YXR1c1Jlc3BvbnNlMu8EChVBZG1pbmlzdHJhdGlvblNlcnZpY2USQAoFRHJhZnQSGi5lZGdlYXRsYXMudjEuRHJhZnRSZXF1ZXN0GhsuZWRnZWF0bGFzLnYxLkRyYWZ0UmVzcG9uc2USWAoNUHJldmlld0ltcG9ydBIiLmVkZ2VhdGxhcy52MS5QcmV2aWV3SW1wb3J0UmVxdWVzdBojLmVkZ2VhdGxhcy52MS5QcmV2aWV3SW1wb3J0UmVzcG9uc2USWAoNQ29uZmlybUltcG9ydBIiLmVkZ2VhdGxhcy52MS5Db25maXJtSW1wb3J0UmVxdWVzdBojLmVkZ2VhdGxhcy52MS5Db25maXJtSW1wb3J0UmVzcG9uc2USQwoGUmV2aWV3EhsuZWRnZWF0bGFzLnYxLlJldmlld1JlcXVlc3QaHC5lZGdlYXRsYXMudjEuUmV2aWV3UmVzcG9uc2USRgoHUHVibGlzaBIcLmVkZ2VhdGxhcy52MS5QdWJsaXNoUmVxdWVzdBodLmVkZ2VhdGxhcy52MS5QdWJsaXNoUmVzcG9uc2USRgoHQXJjaGl2ZRIcLmVkZ2VhdGxhcy52MS5BcmNoaXZlUmVxdWVzdBodLmVkZ2VhdGxhcy52MS5BcmNoaXZlUmVzcG9uc2USQAoFQXVkaXQSGi5lZGdlYXRsYXMudjEuQXVkaXRSZXF1ZXN0GhsuZWRnZWF0bGFzLnYxLkF1ZGl0UmVzcG9uc2USSQoIUmVsZWFzZWQSHS5lZGdlYXRsYXMudjEuUmVsZWFzZWRSZXF1ZXN0Gh4uZWRnZWF0bGFzLnYxLlJlbGVhc2VkUmVzcG9uc2VCXVpbZ2l0aHViLmNvbS9Bcmp1bnJhamFuMzc1OS9FZGdlQXRsYXMvYXBwcy9zZXJ2ZXIvaW50ZXJuYWwvZ2VuZXJhdGVkL2VkZ2VhdGxhcy92MTtlZGdlYXRsYXN2MWIGcHJvdG8z", [file_buf_validate_validate, file_google_protobuf_timestamp]);
+  fileDesc("Ch1lZGdlYXRsYXMvdjEvZm91bmRhdGlvbi5wcm90bxIMZWRnZWF0bGFzLnYxIg0KC0xpdmVSZXF1ZXN0IhwKDExpdmVSZXNwb25zZRIMCgRsaXZlGAEgASgIIg4KDFJlYWR5UmVxdWVzdCIeCg1SZWFkeVJlc3BvbnNlEg0KBXJlYWR5GAEgASgIIjAKC0Vycm9yRGV0YWlsEhIKCnJlcXVlc3RfaWQYASABKAkSDQoFZmllbGQYAiABKAkiWgoFTW9uZXkSEAoIY3VycmVuY3kYASABKAkSDgoGYW1vdW50GAIgASgJEi8KC29ic2VydmVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCI2CghDYXBhY2l0eRISCgV2YWx1ZRgBIAEoBEgAiAEBEgwKBHVuaXQYAiABKAlCCAoGX3ZhbHVlIsgCCgdQcm9kdWN0EgoKAmlkGAEgASgJEhMKC3JldmlzaW9uX2lkGAIgASgJEg0KBW1vZGVsGAMgASgJEiYKBm1lbW9yeRgEIAMoCzIWLmVkZ2VhdGxhcy52MS5DYXBhY2l0eRIiCgVwcmljZRgFIAEoCzITLmVkZ2VhdGxhcy52MS5Nb25leRIiCgVib2FyZBgGIAEoCzITLmVkZ2VhdGxhcy52MS5Cb2FyZBIhCgVtb2RlcxgHIAMoCzISLmVkZ2VhdGxhcy52MS5Nb2RlEhIKCmludGVyZmFjZXMYCCADKAkSEAoIc29mdHdhcmUYCSADKAkSFAoMZGVwZW5kZW5jaWVzGAogAygJEigKB3NvdXJjZXMYCyADKAsyFy5lZGdlYXRsYXMudjEuUmVmZXJlbmNlEhQKDG1ldHJpY19zdGF0ZRgMIAEoCSJDCglSZWZlcmVuY2USCwoDdXJsGAEgASgJEg0KBXRpdGxlGAIgASgJEgwKBGRhdGUYAyABKAkSDAoEcGF0aBgEIAEoCSJbCgRNb2RlEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEAoIZmlybXdhcmUYAyABKAkSJwoIcmVhZGluZ3MYBCADKAsyFS5lZGdlYXRsYXMudjEuUmVhZGluZyKtAQoHUmVhZGluZxINCgV2YWx1ZRgBIAEoCRIMCgR1bml0GAIgASgJEg0KBXNjb3BlGAMgASgJEhEKCXN0YXRpc3RpYxgEIAEoCRINCgViYXNpcxgFIAEoCRIRCglwcmVjaXNpb24YBiABKAkSEAoIc3BhcnNpdHkYByABKAkSDgoGbWV0aG9kGAggASgJEhAKCHdvcmtsb2FkGAkgASgJEg0KBXN0YXRlGAogASgJIlMKCVNlbGVjdGlvbhIUCgJpZBgBIAEoCUIIukgFcgOwAQESIQoKcHJvZmlsZV9pZBgCIAEoCUIIukgFcgOwAQFIAIgBAUINCgtfcHJvZmlsZV9pZCKQAQoOQ29tcGFyZVJlcXVlc3QSNwoKc2VsZWN0aW9ucxgBIAMoCzIXLmVkZ2VhdGxhcy52MS5TZWxlY3Rpb25CCrpIB5IBBAgCEAQSEgoKcmVsZWFzZV9pZBgCIAEoCRIPCgdjb3VudHJ5GAMgASgJEhAKCGN1cnJlbmN5GAQgASgJEg4KBmJ1bmRsZRgFIAEoCSKuAQoPQ29tcGFyZVJlc3BvbnNlEhIKCnJlbGVhc2VfaWQYASABKAkSJwoIcHJvZHVjdHMYAiADKAsyFS5lZGdlYXRsYXMudjEuUHJvZHVjdBIQCghwcm9maWxlcxgDIAMoCRIUCgxlZmZpY2llbmNpZXMYBCADKAkSDQoFY29zdHMYBSADKAkSEAoIb21pc3Npb24YBiABKAkSFQoNY29zdF9vbWlzc2lvbhgHIAEoCSIkCgVGYWNldBIMCgRuYW1lGAEgASgJEg0KBWNvdW50GAIgASgNIlYKBFBhZ2USHAoGbnVtYmVyGAEgASgNQge6SAQqAiAASACIAQESHAoEc2l6ZRgCIAEoBUIJukgGGgQYZCgBSAGIAQFCCQoHX251bWJlckIHCgVfc2l6ZSJbChFHZXRWYXJpYW50UmVxdWVzdBIUCgJpZBgBIAEoCUIIukgFcgOwAQESIQoKcmVsZWFzZV9pZBgCIAEoCUIIukgFcgOwAQFIAIgBAUINCgtfcmVsZWFzZV9pZCJQChJHZXRWYXJpYW50UmVzcG9uc2USJgoHcHJvZHVjdBgBIAEoCzIVLmVkZ2VhdGxhcy52MS5Qcm9kdWN0EhIKCnJlbGVhc2VfaWQYAiABKAki1AMKE0xpc3RWYXJpYW50c1JlcXVlc3QSGgoNbWluaW11bV9ieXRlcxgBIAEoBEgAiAEBEhoKDW1heGltdW1fYnl0ZXMYAiABKARIAYgBARIgCgRwYWdlGAMgASgLMhIuZWRnZWF0bGFzLnYxLlBhZ2USFwoKcmVsZWFzZV9pZBgEIAEoCUgCiAEBEg0KBXF1ZXJ5GAUgASgJEg4KBm1ha2VycxgGIAMoCRIPCgdjbGFzc2VzGAcgAygJEhIKCmludGVyZmFjZXMYCCADKAkSEAoIc29mdHdhcmUYCSADKAkSDgoGYnVkZ2V0GAogASgJEhMKC21pbmltdW1fZnBzGAsgASgJEhUKDW1heGltdW1fd2F0dHMYDCABKAkSDAoEc29ydBgNIAEoCRISCgpzdGFuZGFsb25lGA4gASgIEg8KB2NvdW50cnkYDyABKAkSEAoIY3VycmVuY3kYECABKAkSDgoGYnVuZGxlGBEgASgJEiEKCnZhcmlhbnRfaWQYEiABKAlCCLpIBXIDsAEBSAOIAQFCEAoOX21pbmltdW1fYnl0ZXNCEAoOX21heGltdW1fYnl0ZXNCDQoLX3JlbGVhc2VfaWRCDQoLX3ZhcmlhbnRfaWQirQEKFExpc3RWYXJpYW50c1Jlc3BvbnNlEicKCHByb2R1Y3RzGAEgAygLMhUuZWRnZWF0bGFzLnYxLlByb2R1Y3QSDQoFdG90YWwYAiABKA0SIwoGbWFrZXJzGAQgAygLMhMuZWRnZWF0bGFzLnYxLkZhY2V0EiQKB2NsYXNzZXMYBSADKAsyEy5lZGdlYXRsYXMudjEuRmFjZXQSEgoKcmVsZWFzZV9pZBgDIAEoCSKDAQoLU2F2ZVJlcXVlc3QSDAoEa2luZBgBIAEoCRIMCgRuYW1lGAIgASgJEhMKC3ZhcmlhbnRfaWRzGAMgAygJEhIKCnJlbGVhc2VfaWQYBCABKAkSGAoQZXhwZWN0ZWRfdmVyc2lvbhgFIAEoDRIVCg1vcGVyYXRpb25fa2V5GAYgASgJIisKDFNhdmVSZXNwb25zZRIKCgJpZBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgNImUKCFNhZmVVc2VyEgoKAmlkGAEgASgJEgwKBHJvbGUYAiABKAkSEAoIdmVyaWZpZWQYAyABKAgSDQoFdGhlbWUYBCABKAkSDQoFZW1haWwYBSABKAkSDwoHdmVyc2lvbhgGIAEoDSIUChJDdXJyZW50VXNlclJlcXVlc3QiSQoTQ3VycmVudFVzZXJSZXNwb25zZRIkCgR1c2VyGAEgASgLMhYuZWRnZWF0bGFzLnYxLlNhZmVVc2VyEgwKBGNzcmYYAiABKAkiMgoPUmVnaXN0ZXJSZXF1ZXN0Eg0KBWVtYWlsGAEgASgJEhAKCHBhc3N3b3JkGAIgASgJIiQKEFJlZ2lzdGVyUmVzcG9uc2USEAoIYWNjZXB0ZWQYASABKAgiHgoNVmVyaWZ5UmVxdWVzdBINCgV0b2tlbhgBIAEoCSIiCg5WZXJpZnlSZXNwb25zZRIQCgh2ZXJpZmllZBgBIAEoCCIwCg1TaWduSW5SZXF1ZXN0Eg0KBWVtYWlsGAEgASgJEhAKCHBhc3N3b3JkGAIgASgJIkQKDlNpZ25JblJlc3BvbnNlEiQKBHVzZXIYASABKAsyFi5lZGdlYXRsYXMudjEuU2FmZVVzZXISDAoEY3NyZhgCIAEoCSIQCg5TaWduT3V0UmVxdWVzdCIiCg9TaWduT3V0UmVzcG9uc2USDwoHY2xlYXJlZBgBIAEoCCIkChNSZXF1ZXN0UmVzZXRSZXF1ZXN0Eg0KBWVtYWlsGAEgASgJIigKFFJlcXVlc3RSZXNldFJlc3BvbnNlEhAKCGFjY2VwdGVkGAEgASgIIjcKFENvbXBsZXRlUmVzZXRSZXF1ZXN0Eg0KBXRva2VuGAEgASgJEhAKCHBhc3N3b3JkGAIgASgJIiYKFUNvbXBsZXRlUmVzZXRSZXNwb25zZRINCgVyZXNldBgBIAEoCCJWChVVcGRhdGVTZXR0aW5nc1JlcXVlc3QSDQoFdGhlbWUYASABKAkSGAoQY3VycmVudF9wYXNzd29yZBgCIAEoCRIUCgxuZXdfcGFzc3dvcmQYAyABKAkiTAoWVXBkYXRlU2V0dGluZ3NSZXNwb25zZRIkCgR1c2VyGAEgASgLMhYuZWRnZWF0bGFzLnYxLlNhZmVVc2VyEgwKBGNzcmYYAiABKAkiFwoVUmV2b2tlU2Vzc2lvbnNSZXF1ZXN0IikKFlJldm9rZVNlc3Npb25zUmVzcG9uc2USDwoHcmV2b2tlZBgBIAEoCCJkChdTZXRBY2NvdW50U3RhdHVzUmVxdWVzdBIKCgJpZBgBIAEoCRIOCgZhY3RpdmUYAiABKAgSDAoEcm9sZRgDIAEoCRIPCgd2ZXJzaW9uGAQgASgNEg4KBnJlYXNvbhgFIAEoCSIrChhTZXRBY2NvdW50U3RhdHVzUmVzcG9uc2USDwoHdmVyc2lvbhgBIAEoDSK/BAoFQm9hcmQSDQoFbWFrZXIYASABKAkSDgoGZmFtaWx5GAIgASgJEg0KBW1vZGVsGAMgASgJEgwKBHBhcnQYBCABKAkSEAoIY2F0ZWdvcnkYBSABKAkSDAoEaG9zdBgGIAEoCRIRCglsaWZlY3ljbGUYByABKAkSDwoHcHJvZmlsZRgIIAEoCRIVCg1jb21wYXRpYmlsaXR5GAkgASgJEgoKAmFpGAogASgJEg0KBXZhbHVlGAsgASgJEgwKBHVuaXQYDCABKAkSDQoFc2NvcGUYDSABKAkSCwoDdXJsGA4gASgJEg0KBXRpdGxlGA8gASgJEg8KB3NlY3Rpb24YECABKAkSEQoJcmV0cmlldmVkGBEgASgJEhUKDWxpZmVjeWNsZV91cmwYEiABKAkSFgoObGlmZWN5Y2xlX2RhdGUYEyABKAkSGQoRY29tcGF0aWJpbGl0eV91cmwYFCABKAkSGgoSY29tcGF0aWJpbGl0eV9kYXRlGBUgASgJEhMKC290aGVyX3ZhbHVlGBYgASgJEhEKCW90aGVyX3VybBgXIAEoCRISCgpvdGhlcl9kYXRlGBggASgJEg4KBnNlbGxlchgZIAEoCRIOCgZhbW91bnQYGiABKAkSDwoHY291bnRyeRgbIAEoCRIQCghjdXJyZW5jeRgcIAEoCRINCgVzdG9jaxgdIAEoCRIQCghvYnNlcnZlZBgeIAEoCRIRCglvZmZlcl91cmwYHyABKAkSDgoGYnVuZGxlGCAgASgJIo0BCglFZGl0b3JpYWwSCgoCaWQYASABKAkSDwoHdmVyc2lvbhgCIAEoDRINCgVzdGF0ZRgDIAEoCRIjCgZib2FyZHMYBCADKAsyEy5lZGdlYXRsYXMudjEuQm9hcmQSDgoGaXNzdWVzGAUgAygJEg8KB3JlbGVhc2UYBiABKAkSDgoGam9iX2lkGAcgASgJImkKBUV2ZW50Eg0KBWFjdG9yGAEgASgJEhAKCG9jY3VycmVkGAIgASgJEg4KBmFjdGlvbhgDIAEoCRIOCgZ0YXJnZXQYBCABKAkSDgoGcmVhc29uGAUgASgJEg8KB2NoYW5nZXMYBiABKAkibAoMRHJhZnRSZXF1ZXN0EiIKBWJvYXJkGAEgASgLMhMuZWRnZWF0bGFzLnYxLkJvYXJkEgoKAmlkGAIgASgJEg8KB3ZlcnNpb24YAyABKA0SDgoGcmVhc29uGAQgASgJEgsKA2tleRgFIAEoCSI2Cg1EcmFmdFJlc3BvbnNlEiUKBGVkaXQYASABKAsyFy5lZGdlYXRsYXMudjEuRWRpdG9yaWFsIiMKFFByZXZpZXdJbXBvcnRSZXF1ZXN0EgsKA2NzdhgBIAEoCSI+ChVQcmV2aWV3SW1wb3J0UmVzcG9uc2USJQoEZWRpdBgBIAEoCzIXLmVkZ2VhdGxhcy52MS5FZGl0b3JpYWwiUAoUQ29uZmlybUltcG9ydFJlcXVlc3QSCgoCaWQYASABKAkSDwoHdmVyc2lvbhgCIAEoDRIOCgZyZWFzb24YAyABKAkSCwoDa2V5GAQgASgJIj4KFUNvbmZpcm1JbXBvcnRSZXNwb25zZRIlCgRlZGl0GAEgASgLMhcuZWRnZWF0bGFzLnYxLkVkaXRvcmlhbCI8Cg1SZXZpZXdSZXF1ZXN0EgoKAmlkGAEgASgJEg8KB3ZlcnNpb24YAiABKA0SDgoGcmVhc29uGAMgASgJIjcKDlJldmlld1Jlc3BvbnNlEiUKBGVkaXQYASABKAsyFy5lZGdlYXRsYXMudjEuRWRpdG9yaWFsIj0KDlB1Ymxpc2hSZXF1ZXN0EgoKAmlkGAEgASgJEg8KB3ZlcnNpb24YAiABKA0SDgoGcmVhc29uGAMgASgJIjgKD1B1Ymxpc2hSZXNwb25zZRIlCgRlZGl0GAEgASgLMhcuZWRnZWF0bGFzLnYxLkVkaXRvcmlhbCI9Cg5BcmNoaXZlUmVxdWVzdBIKCgJpZBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgNEg4KBnJlYXNvbhgDIAEoCSI4Cg9BcmNoaXZlUmVzcG9uc2USJQoEZWRpdBgBIAEoCzIXLmVkZ2VhdGxhcy52MS5FZGl0b3JpYWwiKwoMQXVkaXRSZXF1ZXN0EgoKAmlkGAEgASgJEg8KB3ZlcnNpb24YAiABKA0itQEKDUF1ZGl0UmVzcG9uc2USJQoEZWRpdBgBIAEoCzIXLmVkZ2VhdGxhcy52MS5FZGl0b3JpYWwSIwoGZXZlbnRzGAIgAygLMhMuZWRnZWF0bGFzLnYxLkV2ZW50EigKB2hpc3RvcnkYAyADKAsyFy5lZGdlYXRsYXMudjEuRWRpdG9yaWFsEi4KCGFjY291bnRzGAQgAygLMhwuZWRnZWF0bGFzLnYxLk1hbmFnZWRBY2NvdW50IlIKD1JlbGVhc2VkUmVxdWVzdBIPCgdjb3VudHJ5GAEgASgJEhAKCGN1cnJlbmN5GAIgASgJEg4KBmJ1bmRsZRgDIAEoCRIMCgRwYWdlGAQgASgNIp8BCg1SZWxlYXNlZEJvYXJkEiIKBWJvYXJkGAEgASgLMhMuZWRnZWF0bGFzLnYxLkJvYXJkEgoKAmlkGAIgASgJEhAKCHJldmlzaW9uGAMgASgJEhQKDG1ldHJpY19zdGF0ZRgEIAEoCRINCgVzdGFsZRgFIAEoCBIWCg5lbGlnaWJsZV9vZmZlchgGIAEoCBIPCgd2ZXJzaW9uGAcgASgNIl4KEFJlbGVhc2VkUmVzcG9uc2USDwoHcmVsZWFzZRgBIAEoCRIqCgVpdGVtcxgCIAMoCzIbLmVkZ2VhdGxhcy52MS5SZWxlYXNlZEJvYXJkEg0KBXRvdGFsGAMgASgNIloKDk1hbmFnZWRBY2NvdW50EgoKAmlkGAEgASgJEg0KBWVtYWlsGAIgASgJEgwKBHJvbGUYAyABKAkSDgoGYWN0aXZlGAQgASgIEg8KB3ZlcnNpb24YBSABKA0ibgoKUHJpb3JpdGllcxITCgtwZXJmb3JtYW5jZRgBIAEoARISCgplZmZpY2llbmN5GAIgASgBEhUKDWFmZm9yZGFiaWxpdHkYAyABKAESDgoGbWVtb3J5GAQgASgBEhAKCHNvZnR3YXJlGAUgASgBIuMECg9FdmFsdWF0ZVJlcXVlc3QSDwoHdmVyc2lvbhgBIAEoDRISCgpyZWxlYXNlX2lkGAIgASgJEg8KB2NvdW50cnkYAyABKAkSEAoIY3VycmVuY3kYBCABKAkSDgoGYnVuZGxlGAUgASgJEhUKDW1pbmltdW1fcHJpY2UYBiABKAkSDgoGYnVkZ2V0GAcgASgJEhUKDW1pbmltdW1fc3BlZWQYCCABKAkSDAoEdW5pdBgJIAEoCRINCgVzY29wZRgKIAEoCRIVCg1tYXhpbXVtX3dhdHRzGAsgASgJEhoKDW1pbmltdW1fYnl0ZXMYDCABKARIAIgBARIMCgRwb29sGA0gASgJEhIKCnN0YW5kYWxvbmUYDiABKAgSDAoEaG9zdBgPIAEoCRIRCgljb25uZWN0b3IYECABKAkSEAoIcHJvdG9jb2wYESABKAkSEgoKaW50ZXJmYWNlcxgSIAMoCRIXCg9uYXRpdmVfc29mdHdhcmUYEyADKAkSGgoScHJlZmVycmVkX3NvZnR3YXJlGBQgAygJEhgKEGFsbG93X2NvbnZlcnNpb24YFSABKAgSHAoUaW5jbHVkZV9kaXNjb250aW51ZWQYFiABKAgSKQoHd2VpZ2h0cxgXIAEoCzIYLmVkZ2VhdGxhcy52MS5Qcmlvcml0aWVzEiAKBHBhZ2UYGCABKAsyEi5lZGdlYXRsYXMudjEuUGFnZRIRCglwcmVjaXNpb24YGSABKAkSEAoIc3BhcnNpdHkYGiABKAkSEAoId29ya2xvYWQYGyABKAlCEAoOX21pbmltdW1fYnl0ZXMibQoJQ3JpdGVyaW9uEgwKBG5hbWUYASABKAkSFwoPaW5hY3RpdmVfcmVhc29uGAIgASgJEhcKD3JlbGF0aXZlX3dlaWdodBgDIAEoCRIPCgdtaW5pbXVtGAQgASgJEg8KB21heGltdW0YBSABKAkiagoIRGVjaXNpb24SEwoLcmVxdWlyZW1lbnQYASABKAkSDgoGc3RhdHVzGAIgASgJEg4KBmRldGFpbBgDIAEoCRIpCghldmlkZW5jZRgEIAMoCzIXLmVkZ2VhdGxhcy52MS5SZWZlcmVuY2UiYwoMTW9kZURlY2lzaW9uEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSDgoGc3RhdHVzGAMgASgJEikKCWRlY2lzaW9ucxgEIAMoCzIWLmVkZ2VhdGxhcy52MS5EZWNpc2lvbiJpCgxDb250cmlidXRpb24SDAoEbmFtZRgBIAEoCRIQCghvcmlnaW5hbBgCIAEoCRIOCgZwb2ludHMYAyABKAkSKQoIZXZpZGVuY2UYBCADKAsyFy5lZGdlYXRsYXMudjEuUmVmZXJlbmNlItQCCg5SZWNvbW1lbmRhdGlvbhIKCgJpZBgBIAEoCRITCgtyZXZpc2lvbl9pZBgCIAEoCRINCgVtYWtlchgDIAEoCRINCgVtb2RlbBgEIAEoCRISCgpwcm9maWxlX2lkGAUgASgJEhIKBXNjb3JlGAYgASgJSACIAQESFQoNZGlzcGxheV9zY29yZRgHIAEoCRIpCgVtb2RlcxgIIAMoCzIaLmVkZ2VhdGxhcy52MS5Nb2RlRGVjaXNpb24SMQoNY29udHJpYnV0aW9ucxgJIAMoCzIaLmVkZ2VhdGxhcy52MS5Db250cmlidXRpb24SEQoJYWR2YW50YWdlGAogASgJEhEKCXRyYWRlX29mZhgLIAEoCRINCgViYXNpcxgMIAEoCRInCgZzb3VyY2UYDSABKAsyFy5lZGdlYXRsYXMudjEuUmVmZXJlbmNlQggKBl9zY29yZSJhChNSZWNvbW1lbmRhdGlvbkdyb3VwEg4KBnN0YXR1cxgBIAEoCRINCgV0b3RhbBgCIAEoDRIrCgVpdGVtcxgDIAMoCzIcLmVkZ2VhdGxhcy52MS5SZWNvbW1lbmRhdGlvbiLXAQoQRXZhbHVhdGVSZXNwb25zZRIPCgd2ZXJzaW9uGAEgASgNEhIKCnJlbGVhc2VfaWQYAiABKAkSMAoMZXZhbHVhdGVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIpCghjcml0ZXJpYRgEIAMoCzIXLmVkZ2VhdGxhcy52MS5Dcml0ZXJpb24SMQoGZ3JvdXBzGAUgAygLMiEuZWRnZWF0bGFzLnYxLlJlY29tbWVuZGF0aW9uR3JvdXASDgoGcmVwbGF5GAYgASgMMpABCg1IZWFsdGhTZXJ2aWNlEj0KBExpdmUSGS5lZGdlYXRsYXMudjEuTGl2ZVJlcXVlc3QaGi5lZGdlYXRsYXMudjEuTGl2ZVJlc3BvbnNlEkAKBVJlYWR5EhouZWRnZWF0bGFzLnYxLlJlYWR5UmVxdWVzdBobLmVkZ2VhdGxhcy52MS5SZWFkeVJlc3BvbnNlMlsKEUNvbXBhcmlzb25TZXJ2aWNlEkYKB0NvbXBhcmUSHC5lZGdlYXRsYXMudjEuQ29tcGFyZVJlcXVlc3QaHS5lZGdlYXRsYXMudjEuQ29tcGFyZVJlc3BvbnNlMroBChBDYXRhbG9ndWVTZXJ2aWNlEk8KCkdldFZhcmlhbnQSHy5lZGdlYXRsYXMudjEuR2V0VmFyaWFudFJlcXVlc3QaIC5lZGdlYXRsYXMudjEuR2V0VmFyaWFudFJlc3BvbnNlElUKDExpc3RWYXJpYW50cxIhLmVkZ2VhdGxhcy52MS5MaXN0VmFyaWFudHNSZXF1ZXN0GiIuZWRnZWF0bGFzLnYxLkxpc3RWYXJpYW50c1Jlc3BvbnNlMlEKEFdvcmtzcGFjZVNlcnZpY2USPQoEU2F2ZRIZLmVkZ2VhdGxhcy52MS5TYXZlUmVxdWVzdBoaLmVkZ2VhdGxhcy52MS5TYXZlUmVzcG9uc2Uy0AYKD0lkZW50aXR5U2VydmljZRJSCgtDdXJyZW50VXNlchIgLmVkZ2VhdGxhcy52MS5DdXJyZW50VXNlclJlcXVlc3QaIS5lZGdlYXRsYXMudjEuQ3VycmVudFVzZXJSZXNwb25zZRJJCghSZWdpc3RlchIdLmVkZ2VhdGxhcy52MS5SZWdpc3RlclJlcXVlc3QaHi5lZGdlYXRsYXMudjEuUmVnaXN0ZXJSZXNwb25zZRJDCgZWZXJpZnkSGy5lZGdlYXRsYXMudjEuVmVyaWZ5UmVxdWVzdBocLmVkZ2VhdGxhcy52MS5WZXJpZnlSZXNwb25zZRJDCgZTaWduSW4SGy5lZGdlYXRsYXMudjEuU2lnbkluUmVxdWVzdBocLmVkZ2VhdGxhcy52MS5TaWduSW5SZXNwb25zZRJGCgdTaWduT3V0EhwuZWRnZWF0bGFzLnYxLlNpZ25PdXRSZXF1ZXN0Gh0uZWRnZWF0bGFzLnYxLlNpZ25PdXRSZXNwb25zZRJVCgxSZXF1ZXN0UmVzZXQSIS5lZGdlYXRsYXMudjEuUmVxdWVzdFJlc2V0UmVxdWVzdBoiLmVkZ2VhdGxhcy52MS5SZXF1ZXN0UmVzZXRSZXNwb25zZRJYCg1Db21wbGV0ZVJlc2V0EiIuZWRnZWF0bGFzLnYxLkNvbXBsZXRlUmVzZXRSZXF1ZXN0GiMuZWRnZWF0bGFzLnYxLkNvbXBsZXRlUmVzZXRSZXNwb25zZRJbCg5VcGRhdGVTZXR0aW5ncxIjLmVkZ2VhdGxhcy52MS5VcGRhdGVTZXR0aW5nc1JlcXVlc3QaJC5lZGdlYXRsYXMudjEuVXBkYXRlU2V0dGluZ3NSZXNwb25zZRJbCg5SZXZva2VTZXNzaW9ucxIjLmVkZ2VhdGxhcy52MS5SZXZva2VTZXNzaW9uc1JlcXVlc3QaJC5lZGdlYXRsYXMudjEuUmV2b2tlU2Vzc2lvbnNSZXNwb25zZRJhChBTZXRBY2NvdW50U3RhdHVzEiUuZWRnZWF0bGFzLnYxLlNldEFjY291bnRTdGF0dXNSZXF1ZXN0GiYuZWRnZWF0bGFzLnYxLlNldEFjY291bnRTdGF0dXNSZXNwb25zZTLvBAoVQWRtaW5pc3RyYXRpb25TZXJ2aWNlEkAKBURyYWZ0EhouZWRnZWF0bGFzLnYxLkRyYWZ0UmVxdWVzdBobLmVkZ2VhdGxhcy52MS5EcmFmdFJlc3BvbnNlElgKDVByZXZpZXdJbXBvcnQSIi5lZGdlYXRsYXMudjEuUHJldmlld0ltcG9ydFJlcXVlc3QaIy5lZGdlYXRsYXMudjEuUHJldmlld0ltcG9ydFJlc3BvbnNlElgKDUNvbmZpcm1JbXBvcnQSIi5lZGdlYXRsYXMudjEuQ29uZmlybUltcG9ydFJlcXVlc3QaIy5lZGdlYXRsYXMudjEuQ29uZmlybUltcG9ydFJlc3BvbnNlEkMKBlJldmlldxIbLmVkZ2VhdGxhcy52MS5SZXZpZXdSZXF1ZXN0GhwuZWRnZWF0bGFzLnYxLlJldmlld1Jlc3BvbnNlEkYKB1B1Ymxpc2gSHC5lZGdlYXRsYXMudjEuUHVibGlzaFJlcXVlc3QaHS5lZGdlYXRsYXMudjEuUHVibGlzaFJlc3BvbnNlEkYKB0FyY2hpdmUSHC5lZGdlYXRsYXMudjEuQXJjaGl2ZVJlcXVlc3QaHS5lZGdlYXRsYXMudjEuQXJjaGl2ZVJlc3BvbnNlEkAKBUF1ZGl0EhouZWRnZWF0bGFzLnYxLkF1ZGl0UmVxdWVzdBobLmVkZ2VhdGxhcy52MS5BdWRpdFJlc3BvbnNlEkkKCFJlbGVhc2VkEh0uZWRnZWF0bGFzLnYxLlJlbGVhc2VkUmVxdWVzdBoeLmVkZ2VhdGxhcy52MS5SZWxlYXNlZFJlc3BvbnNlMmIKFVJlY29tbWVuZGF0aW9uU2VydmljZRJJCghFdmFsdWF0ZRIdLmVkZ2VhdGxhcy52MS5FdmFsdWF0ZVJlcXVlc3QaHi5lZGdlYXRsYXMudjEuRXZhbHVhdGVSZXNwb25zZUJdWltnaXRodWIuY29tL0FyanVucmFqYW4zNzU5L0VkZ2VBdGxhcy9hcHBzL3NlcnZlci9pbnRlcm5hbC9nZW5lcmF0ZWQvZWRnZWF0bGFzL3YxO2VkZ2VhdGxhc3YxYgZwcm90bzM", [file_buf_validate_validate, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message edgeatlas.v1.LiveRequest
@@ -1899,6 +1899,469 @@ export const ManagedAccountSchema: GenMessage<ManagedAccount> = /*@__PURE__*/
   messageDesc(file_edgeatlas_v1_foundation, 63);
 
 /**
+ * @generated from message edgeatlas.v1.Priorities
+ */
+export type Priorities = Message<"edgeatlas.v1.Priorities"> & {
+  /**
+   * @generated from field: double performance = 1;
+   */
+  performance: number;
+
+  /**
+   * @generated from field: double efficiency = 2;
+   */
+  efficiency: number;
+
+  /**
+   * @generated from field: double affordability = 3;
+   */
+  affordability: number;
+
+  /**
+   * @generated from field: double memory = 4;
+   */
+  memory: number;
+
+  /**
+   * @generated from field: double software = 5;
+   */
+  software: number;
+};
+
+/**
+ * Describes the message edgeatlas.v1.Priorities.
+ * Use `create(PrioritiesSchema)` to create a new message.
+ */
+export const PrioritiesSchema: GenMessage<Priorities> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 64);
+
+/**
+ * @generated from message edgeatlas.v1.EvaluateRequest
+ */
+export type EvaluateRequest = Message<"edgeatlas.v1.EvaluateRequest"> & {
+  /**
+   * @generated from field: uint32 version = 1;
+   */
+  version: number;
+
+  /**
+   * @generated from field: string release_id = 2;
+   */
+  releaseId: string;
+
+  /**
+   * @generated from field: string country = 3;
+   */
+  country: string;
+
+  /**
+   * @generated from field: string currency = 4;
+   */
+  currency: string;
+
+  /**
+   * @generated from field: string bundle = 5;
+   */
+  bundle: string;
+
+  /**
+   * @generated from field: string minimum_price = 6;
+   */
+  minimumPrice: string;
+
+  /**
+   * @generated from field: string budget = 7;
+   */
+  budget: string;
+
+  /**
+   * @generated from field: string minimum_speed = 8;
+   */
+  minimumSpeed: string;
+
+  /**
+   * @generated from field: string unit = 9;
+   */
+  unit: string;
+
+  /**
+   * @generated from field: string scope = 10;
+   */
+  scope: string;
+
+  /**
+   * @generated from field: string maximum_watts = 11;
+   */
+  maximumWatts: string;
+
+  /**
+   * @generated from field: optional uint64 minimum_bytes = 12;
+   */
+  minimumBytes?: bigint | undefined;
+
+  /**
+   * @generated from field: string pool = 13;
+   */
+  pool: string;
+
+  /**
+   * @generated from field: bool standalone = 14;
+   */
+  standalone: boolean;
+
+  /**
+   * @generated from field: string host = 15;
+   */
+  host: string;
+
+  /**
+   * @generated from field: string connector = 16;
+   */
+  connector: string;
+
+  /**
+   * @generated from field: string protocol = 17;
+   */
+  protocol: string;
+
+  /**
+   * @generated from field: repeated string interfaces = 18;
+   */
+  interfaces: string[];
+
+  /**
+   * @generated from field: repeated string native_software = 19;
+   */
+  nativeSoftware: string[];
+
+  /**
+   * @generated from field: repeated string preferred_software = 20;
+   */
+  preferredSoftware: string[];
+
+  /**
+   * @generated from field: bool allow_conversion = 21;
+   */
+  allowConversion: boolean;
+
+  /**
+   * @generated from field: bool include_discontinued = 22;
+   */
+  includeDiscontinued: boolean;
+
+  /**
+   * @generated from field: edgeatlas.v1.Priorities weights = 23;
+   */
+  weights?: Priorities | undefined;
+
+  /**
+   * @generated from field: edgeatlas.v1.Page page = 24;
+   */
+  page?: Page | undefined;
+
+  /**
+   * @generated from field: string precision = 25;
+   */
+  precision: string;
+
+  /**
+   * @generated from field: string sparsity = 26;
+   */
+  sparsity: string;
+
+  /**
+   * @generated from field: string workload = 27;
+   */
+  workload: string;
+};
+
+/**
+ * Describes the message edgeatlas.v1.EvaluateRequest.
+ * Use `create(EvaluateRequestSchema)` to create a new message.
+ */
+export const EvaluateRequestSchema: GenMessage<EvaluateRequest> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 65);
+
+/**
+ * @generated from message edgeatlas.v1.Criterion
+ */
+export type Criterion = Message<"edgeatlas.v1.Criterion"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string inactive_reason = 2;
+   */
+  inactiveReason: string;
+
+  /**
+   * @generated from field: string relative_weight = 3;
+   */
+  relativeWeight: string;
+
+  /**
+   * @generated from field: string minimum = 4;
+   */
+  minimum: string;
+
+  /**
+   * @generated from field: string maximum = 5;
+   */
+  maximum: string;
+};
+
+/**
+ * Describes the message edgeatlas.v1.Criterion.
+ * Use `create(CriterionSchema)` to create a new message.
+ */
+export const CriterionSchema: GenMessage<Criterion> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 66);
+
+/**
+ * @generated from message edgeatlas.v1.Decision
+ */
+export type Decision = Message<"edgeatlas.v1.Decision"> & {
+  /**
+   * @generated from field: string requirement = 1;
+   */
+  requirement: string;
+
+  /**
+   * @generated from field: string status = 2;
+   */
+  status: string;
+
+  /**
+   * @generated from field: string detail = 3;
+   */
+  detail: string;
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.Reference evidence = 4;
+   */
+  evidence: Reference[];
+};
+
+/**
+ * Describes the message edgeatlas.v1.Decision.
+ * Use `create(DecisionSchema)` to create a new message.
+ */
+export const DecisionSchema: GenMessage<Decision> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 67);
+
+/**
+ * @generated from message edgeatlas.v1.ModeDecision
+ */
+export type ModeDecision = Message<"edgeatlas.v1.ModeDecision"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string status = 3;
+   */
+  status: string;
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.Decision decisions = 4;
+   */
+  decisions: Decision[];
+};
+
+/**
+ * Describes the message edgeatlas.v1.ModeDecision.
+ * Use `create(ModeDecisionSchema)` to create a new message.
+ */
+export const ModeDecisionSchema: GenMessage<ModeDecision> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 68);
+
+/**
+ * @generated from message edgeatlas.v1.Contribution
+ */
+export type Contribution = Message<"edgeatlas.v1.Contribution"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string original = 2;
+   */
+  original: string;
+
+  /**
+   * @generated from field: string points = 3;
+   */
+  points: string;
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.Reference evidence = 4;
+   */
+  evidence: Reference[];
+};
+
+/**
+ * Describes the message edgeatlas.v1.Contribution.
+ * Use `create(ContributionSchema)` to create a new message.
+ */
+export const ContributionSchema: GenMessage<Contribution> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 69);
+
+/**
+ * @generated from message edgeatlas.v1.Recommendation
+ */
+export type Recommendation = Message<"edgeatlas.v1.Recommendation"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string revision_id = 2;
+   */
+  revisionId: string;
+
+  /**
+   * @generated from field: string maker = 3;
+   */
+  maker: string;
+
+  /**
+   * @generated from field: string model = 4;
+   */
+  model: string;
+
+  /**
+   * @generated from field: string profile_id = 5;
+   */
+  profileId: string;
+
+  /**
+   * @generated from field: optional string score = 6;
+   */
+  score?: string | undefined;
+
+  /**
+   * @generated from field: string display_score = 7;
+   */
+  displayScore: string;
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.ModeDecision modes = 8;
+   */
+  modes: ModeDecision[];
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.Contribution contributions = 9;
+   */
+  contributions: Contribution[];
+
+  /**
+   * @generated from field: string advantage = 10;
+   */
+  advantage: string;
+
+  /**
+   * @generated from field: string trade_off = 11;
+   */
+  tradeOff: string;
+
+  /**
+   * @generated from field: string basis = 12;
+   */
+  basis: string;
+
+  /**
+   * @generated from field: edgeatlas.v1.Reference source = 13;
+   */
+  source?: Reference | undefined;
+};
+
+/**
+ * Describes the message edgeatlas.v1.Recommendation.
+ * Use `create(RecommendationSchema)` to create a new message.
+ */
+export const RecommendationSchema: GenMessage<Recommendation> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 70);
+
+/**
+ * @generated from message edgeatlas.v1.RecommendationGroup
+ */
+export type RecommendationGroup = Message<"edgeatlas.v1.RecommendationGroup"> & {
+  /**
+   * @generated from field: string status = 1;
+   */
+  status: string;
+
+  /**
+   * @generated from field: uint32 total = 2;
+   */
+  total: number;
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.Recommendation items = 3;
+   */
+  items: Recommendation[];
+};
+
+/**
+ * Describes the message edgeatlas.v1.RecommendationGroup.
+ * Use `create(RecommendationGroupSchema)` to create a new message.
+ */
+export const RecommendationGroupSchema: GenMessage<RecommendationGroup> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 71);
+
+/**
+ * @generated from message edgeatlas.v1.EvaluateResponse
+ */
+export type EvaluateResponse = Message<"edgeatlas.v1.EvaluateResponse"> & {
+  /**
+   * @generated from field: uint32 version = 1;
+   */
+  version: number;
+
+  /**
+   * @generated from field: string release_id = 2;
+   */
+  releaseId: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp evaluated_at = 3;
+   */
+  evaluatedAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.Criterion criteria = 4;
+   */
+  criteria: Criterion[];
+
+  /**
+   * @generated from field: repeated edgeatlas.v1.RecommendationGroup groups = 5;
+   */
+  groups: RecommendationGroup[];
+
+  /**
+   * @generated from field: bytes replay = 6;
+   */
+  replay: Uint8Array;
+};
+
+/**
+ * Describes the message edgeatlas.v1.EvaluateResponse.
+ * Use `create(EvaluateResponseSchema)` to create a new message.
+ */
+export const EvaluateResponseSchema: GenMessage<EvaluateResponse> = /*@__PURE__*/
+  messageDesc(file_edgeatlas_v1_foundation, 72);
+
+/**
  * @generated from service edgeatlas.v1.HealthService
  */
 export const HealthService: GenService<{
@@ -2131,4 +2594,19 @@ export const AdministrationService: GenService<{
   },
 }> = /*@__PURE__*/
   serviceDesc(file_edgeatlas_v1_foundation, 5);
+
+/**
+ * @generated from service edgeatlas.v1.RecommendationService
+ */
+export const RecommendationService: GenService<{
+  /**
+   * @generated from rpc edgeatlas.v1.RecommendationService.Evaluate
+   */
+  evaluate: {
+    methodKind: "unary";
+    input: typeof EvaluateRequestSchema;
+    output: typeof EvaluateResponseSchema;
+  },
+}> = /*@__PURE__*/
+  serviceDesc(file_edgeatlas_v1_foundation, 6);
 

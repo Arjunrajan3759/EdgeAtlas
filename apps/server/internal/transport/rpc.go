@@ -32,6 +32,7 @@ func Mount(r chi.Router, reader Reader, ready func(context.Context) bool, log *s
 	s := server{reader, ready}
 	opts := []connect.HandlerOption{connect.WithReadMaxBytes(64 << 10), connect.WithInterceptors(boundary(log))}
 	r.Mount(rpc.NewHealthServiceHandler(s, opts...))
+	r.Mount(rpc.NewRecommendationServiceHandler(s, opts...))
 	r.Mount(rpc.NewComparisonServiceHandler(s, opts...))
 	r.Mount(rpc.NewCatalogueServiceHandler(s, opts...))
 	r.Mount(rpc.NewWorkspaceServiceHandler(s, opts...))

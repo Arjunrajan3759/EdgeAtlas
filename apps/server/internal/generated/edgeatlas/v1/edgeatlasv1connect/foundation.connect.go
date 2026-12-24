@@ -33,6 +33,8 @@ const (
 	IdentityServiceName = "edgeatlas.v1.IdentityService"
 	// AdministrationServiceName is the fully-qualified name of the AdministrationService service.
 	AdministrationServiceName = "edgeatlas.v1.AdministrationService"
+	// RecommendationServiceName is the fully-qualified name of the RecommendationService service.
+	RecommendationServiceName = "edgeatlas.v1.RecommendationService"
 )
 
 // These constants are the fully-qualified names of the RPCs defined in this package. They're
@@ -109,6 +111,9 @@ const (
 	// AdministrationServiceReleasedProcedure is the fully-qualified name of the AdministrationService's
 	// Released RPC.
 	AdministrationServiceReleasedProcedure = "/edgeatlas.v1.AdministrationService/Released"
+	// RecommendationServiceEvaluateProcedure is the fully-qualified name of the RecommendationService's
+	// Evaluate RPC.
+	RecommendationServiceEvaluateProcedure = "/edgeatlas.v1.RecommendationService/Evaluate"
 )
 
 // HealthServiceClient is a client for the edgeatlas.v1.HealthService service.
@@ -998,4 +1003,75 @@ func (UnimplementedAdministrationServiceHandler) Audit(context.Context, *connect
 
 func (UnimplementedAdministrationServiceHandler) Released(context.Context, *connect.Request[v1.ReleasedRequest]) (*connect.Response[v1.ReleasedResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.AdministrationService.Released is not implemented"))
+}
+
+// RecommendationServiceClient is a client for the edgeatlas.v1.RecommendationService service.
+type RecommendationServiceClient interface {
+	Evaluate(context.Context, *connect.Request[v1.EvaluateRequest]) (*connect.Response[v1.EvaluateResponse], error)
+}
+
+// NewRecommendationServiceClient constructs a client for the edgeatlas.v1.RecommendationService
+// service. By default, it uses the Connect protocol with the binary Protobuf Codec, asks for
+// gzipped responses, and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply
+// the connect.WithGRPC() or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewRecommendationServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) RecommendationServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	recommendationServiceMethods := v1.File_edgeatlas_v1_foundation_proto.Services().ByName("RecommendationService").Methods()
+	return &recommendationServiceClient{
+		evaluate: connect.NewClient[v1.EvaluateRequest, v1.EvaluateResponse](
+			httpClient,
+			baseURL+RecommendationServiceEvaluateProcedure,
+			connect.WithSchema(recommendationServiceMethods.ByName("Evaluate")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// recommendationServiceClient implements RecommendationServiceClient.
+type recommendationServiceClient struct {
+	evaluate *connect.Client[v1.EvaluateRequest, v1.EvaluateResponse]
+}
+
+// Evaluate calls edgeatlas.v1.RecommendationService.Evaluate.
+func (c *recommendationServiceClient) Evaluate(ctx context.Context, req *connect.Request[v1.EvaluateRequest]) (*connect.Response[v1.EvaluateResponse], error) {
+	return c.evaluate.CallUnary(ctx, req)
+}
+
+// RecommendationServiceHandler is an implementation of the edgeatlas.v1.RecommendationService
+// service.
+type RecommendationServiceHandler interface {
+	Evaluate(context.Context, *connect.Request[v1.EvaluateRequest]) (*connect.Response[v1.EvaluateResponse], error)
+}
+
+// NewRecommendationServiceHandler builds an HTTP handler from the service implementation. It
+// returns the path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewRecommendationServiceHandler(svc RecommendationServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	recommendationServiceMethods := v1.File_edgeatlas_v1_foundation_proto.Services().ByName("RecommendationService").Methods()
+	recommendationServiceEvaluateHandler := connect.NewUnaryHandler(
+		RecommendationServiceEvaluateProcedure,
+		svc.Evaluate,
+		connect.WithSchema(recommendationServiceMethods.ByName("Evaluate")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/edgeatlas.v1.RecommendationService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case RecommendationServiceEvaluateProcedure:
+			recommendationServiceEvaluateHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedRecommendationServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedRecommendationServiceHandler struct{}
+
+func (UnimplementedRecommendationServiceHandler) Evaluate(context.Context, *connect.Request[v1.EvaluateRequest]) (*connect.Response[v1.EvaluateResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("edgeatlas.v1.RecommendationService.Evaluate is not implemented"))
 }

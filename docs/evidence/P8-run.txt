@@ -1,0 +1,185 @@
+Prior diagnostics, selected lines. See report for causes and reruns.
+
+domain / log closed 2026-12-23 20:33:02 UTC
+--- FAIL: TestReplay (0.00s)
+
+front / log closed 2026-12-23 20:34:28 UTC
+#11 10.89         Types of property 'page' are incompatible.
+#11 10.89 svelte-check found 1 error and 0 warnings in 1 file
+10.89         Types of property 'page' are incompatible.
+10.89 svelte-check found 1 error and 0 warnings in 1 file
+
+run1 / log closed 2026-12-23 20:42:03 UTC
+page.waitForResponse: Timeout 30000ms exceeded while waiting for event "response" [
+  '    at exercise (/web/recommendation.cjs:31:9)'
+
+run2 / log closed 2026-12-23 20:43:42 UTC
+#14 21.94 ReferenceError: Cannot access 'attempt' before initialization
+#14 21.99 Error: 500 /find
+21.99 Error: 500 /find
+
+run3 / log closed 2026-12-23 20:46:56 UTC
+    assert mixed["criteria"][0]["inactiveReason"].startswith("Incompatible")
+AssertionError
+
+run4 / log closed 2026-12-23 20:51:55 UTC
+Error: strict mode violation: locator('.results').locator('article').nth(1).getByRole('link', { name: /Worksheet C.*FPS/ }) resolved to 2 elements:
+    1) <a target="_blank" class="svelte-1ghflgw" rel="external noreferrer" href="https://worksheet.invalid/C">Worksheet C / Table · FPS · 2026-01-01</a> aka getByRole('link', { name: 'Worksheet C / Table · FPS ·' }).first()
+    2) <a target="_blank" class="svelte-1ghflgw" rel="external noreferrer" href="https://worksheet.invalid/C">Worksheet C / Table · FPS · 2026-01-01</a> aka getByRole('link', { name: 'Worksheet C / Table · FPS ·' }).nth(1)
+
+run5 / log closed 2026-12-24 02:06:32 UTC
+N1 local Linux AMD64 logical CPUs 12 clients 10, 45 variants, 15 s warmup, 60 s sample
+At 20 s P8-api-1 84.85% 19.51MiB / 7.602GiB
+P8-postgres-1 416.79% 62.37MiB / 7.602GiB
+P8-redis-1 0.91% 4.82MiB / 7.602GiB
+P8-tls 29.74% 21.72MiB / 7.602GiB
+At 45 s P8-api-1 86.06% 20.59MiB / 7.602GiB
+P8-postgres-1 394.35% 64.81MiB / 7.602GiB
+P8-redis-1 0.97% 4.961MiB / 7.602GiB
+P8-tls 18.08% 22.45MiB / 7.602GiB
+At 65 s P8-api-1 90.16% 20.16MiB / 7.602GiB
+P8-postgres-1 404.71% 66.49MiB / 7.602GiB
+P8-redis-1 11.76% 5.348MiB / 7.602GiB
+P8-tls 18.71% 22.12MiB / 7.602GiB
+N1 successes 2144 errors 1 [503]
+
+run6 / log closed 2026-12-24 02:10:20 UTC
+N1 local Linux AMD64 logical CPUs 12 clients 10, 45 variants, 15 s warmup, 60 s sample
+At 20 s P8-api-1 96.17% 18.07MiB / 7.602GiB
+P8-postgres-1 389.48% 64.82MiB / 7.602GiB
+P8-redis-1 0.99% 5.637MiB / 7.602GiB
+P8-tls 21.88% 26.48MiB / 7.602GiB
+At 45 s P8-api-1 52.48% 19.18MiB / 7.602GiB
+P8-postgres-1 405.05% 134.8MiB / 7.602GiB
+P8-redis-1 10.97% 5.855MiB / 7.602GiB
+P8-tls 9.77% 22.93MiB / 7.602GiB
+At 65 s P8-api-1 105.71% 23.12MiB / 7.602GiB
+P8-postgres-1 388.16% 76.37MiB / 7.602GiB
+P8-redis-1 0.80% 5.512MiB / 7.602GiB
+P8-tls 18.77% 22.75MiB / 7.602GiB
+N1 successes 1957 errors 2 [(503, 44.92, 3004.93, '8a172bf3-dbdc-4093-85d4-5e7a7abb28f6'), (503, 44.89, 3004.11, 'd4679a91-d206-49fa-a09c-6659ee19b231')]
+Unavailable d4679a91-d206-49fa-a09c-6659ee19b231 3000255 us
+Unavailable 8a172bf3-dbdc-4093-85d4-5e7a7abb28f6 3000980 us
+N1 ranking end-to-end HTTPS ms p50 282.189 p95 446.528 p99 497.584
+
+plan / log closed 2026-12-24 02:09:00 UTC
+                                                    ->  Seq Scan on source s  (cost=0.00..4.29 rows=86 width=123) (actual time=0.002..0.021 rows=142 loops=200)
+Planning Time: 17.996 ms
+Execution Time: 43.541 ms
+
+plan2 / log closed 2026-12-24 02:12:40 UTC
+                                                                                                                                ->  Seq Scan on source s  (cost=0.00..4.29 rows=86 width=123) (actual time=0.009..0.034 rows=142 loops=1)
+Planning Time: 29.310 ms
+Execution Time: 15.751 ms
+
+Verification / engineering digest 0c113be4bf305421b048facbd88ee95d3dc6c06091fcb15a2a1ea8f82d68cc8a
+
+finaldomain / log closed 2026-12-23 20:48:45 UTC
+=== RUN   TestGolden
+    evaluate_test.go:82:  20 1 B 40/1 20/1 60/1
+    evaluate_test.go:82:  20 1 C 60/1 0/1 60/1
+    evaluate_test.go:82:  20 1 A 0/1 40/1 40/1
+    evaluate_test.go:82:  1 1 B 40/1 20/1 60/1
+    evaluate_test.go:82:  1 2 C 60/1 0/1 60/1
+    evaluate_test.go:82:  1 3 A 0/1 40/1 40/1
+    evaluate_test.go:82: 30000 20 1 B 60/1 0/1 60/1
+    evaluate_test.go:82: 30000 20 1 A 0/1 40/1 40/1
+    evaluate_test.go:82: 30000 1 1 B 60/1 0/1 60/1
+    evaluate_test.go:82: 30000 1 2 A 0/1 40/1 40/1
+--- PASS: TestGolden (0.00s)
+--- PASS: TestModeTruth (0.00s)
+--- PASS: TestEvidence (0.00s)
+--- PASS: TestCompatibility (0.00s)
+--- PASS: TestCoverage (0.00s)
+    evaluate_test.go:284: 160 permutations, seed 20261223, page sizes 1–4, exact scores and replay
+--- PASS: TestReplay (0.35s)
+--- PASS: TestExplanations (0.00s)
+    evaluate_test.go:314: 1000 pure three-variant evaluations 151.954252ms
+--- PASS: TestTiming (0.15s)
+--- PASS: TestMixedAndMissing (0.00s)
+
+last-backend / log closed 2026-12-24 02:16:34 UTC
+#10 63.24 ok  	github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/database	0.012s
+#10 63.42 ok  	github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/domain	0.196s
+#10 63.42 ok  	github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/runtime	0.017s
+#10 63.50 ok  	github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/transport	0.024s
+#10 DONE 63.6s
+
+front3 / log closed 2026-12-23 20:44:15 UTC
+#12 22.53 svelte-check found 0 errors and 0 warnings
+#12 33.87 All matched files use Prettier code style!
+#12 48.21       Tests  3 passed (3)
+
+last-p3 / log closed 2026-12-24 02:18:29 UTC
+Lint, baseline, generation twice and breaking-change probe passed
+sqlc deterministic
+--- PASS: TestStorage (0.50s)
+--- PASS: TestOfferWindow (0.00s)
+--- PASS: TestDefaultRequest (0.00s)
+RPC round trip, validation, access, outage and diagnostic checks passed
+
+finalp4 / log closed 2026-12-23 20:51:32 UTC
+P4-T05 private canary absent in 39 files
+  22 passed (53.9s)
+
+reg-p5 / log closed 2026-12-23 20:48:10 UTC
+T01 verified, unverified denied, settings retained, two sessions revoked, logout and old password denied
+T02 HTTPS host-only Secure HttpOnly Lax Path=/, preauth rotated, idle 1801s and absolute 86401s denied
+T03 16m reset and 25h verification rejected, race 1/2 accepted, identical recovery bodies
+T04 guest/A/B denied management, profile scoped, CSRF/origin rejected, admin disable/restore audited, last admin preserved
+T05 attempts 6 and 31 throttled, Retry-After <=900, Redis loss 503 then 200 same cookie
+T06 Chromium same tab A sign-out, B sign-in, delayed A completion, B only; JS storage, CacheStorage and IndexedDB empty
+T06 mailbox 6, synthetic passwords, session identifiers and codes absent from logs and business records
+
+reg-p6 / log closed 2026-12-23 20:51:31 UTC
+T01 32 {'Hailo': 1, 'NVIDIA': 9, 'Radxa': 4, 'Raspberry Pi': 4, 'Seeed Studio': 14} {'accelerator': 5, 'module': 7, 'kit': 2, 'sbc': 4, 'system': 14} dated facts 306 unlinked 0
+T02 missing host -> false, published once, archived, historical URL retained https://maker.invalid/chip 2026-01-01T00:00:00Z
+T03 two sessions 200/409, disputed ai.peak 12 vs 14 TOPS https://maker.invalid/chip https://rival.invalid/chip 2026-01-01T00:00:00Z
+T04 ['Row 3: duplicate model or part identity', 'Row 3: unsupported unit (expected TOPS)'] 501 rows and 2097153 bytes rejected; repeated receipt returned same job
+T05 USD in 2 2026-12-22T20:51:13.847797Z eligible False
+T05 INR out 3 2026-12-22T20:51:14.081838Z eligible False
+T05 INR in 1 2026-11-22T20:51:14.272750Z eligible False
+T05 INR in 20 2026-12-21T20:51:14.451669Z eligible True
+T05 INR in 19.0001 2026-12-22T20:51:14.618021Z eligible True
+T06 member 403 guest 401 missing proof 403 suspended 401; audited, public redaction verified
+Chromium HTTPS: guest denied, admin login, account selection, invalid preview, private draft, audit, published cards and evidence, 360px no overflow
+
+last-p7 / log closed 2026-12-24 02:15:29 UTC
+Initial search HTTPS ms (32 serial, fresh connections) median 68.77 p95 79.85
+P7-T06 releases 0ab4b2a3-4c09-4304-943c-0ff94d6a7110 6b1687a5-4660-4786-b5b0-7eb3aafed175 stale pin 400 failed_precondition
+P7-T06 live detail + comparison price refreshed; delayed PX-02 did not replace PX-03
+P7 6/6
+
+run7 / log closed 2026-12-24 02:14:16 UTC
+P8-T05 seed [31, 0, 1] unranked, replay release b1ac478f-5141-4a7d-b108-d673681778d5 default weights [30, 25, 20, 15, 10]
+P8-T05 invalid weights, nonfinite, empty range, incomplete host, page 101 and stale release denied
+chromium seed passed
+firefox seed passed
+P8-T07 dropped {'name': 'Performance', 'inactiveReason': 'Incompatible measurement protocols and missing evidence on other confirmed profiles'}
+chromium mixed passed
+firefox mixed passed
+P8-T02/03/04 45 variants, 45 unknown strict caps, 1 host exclusion, 4 RAM + port matches, 5 matching INT8 dense readings
+N1 local Linux AMD64 logical CPUs 12 clients 10, 45 variants, 15 s warmup, 60 s sample
+At 20 s P8-api-1 41.50% 18.52MiB / 7.602GiB
+P8-postgres-1 403.99% 69.23MiB / 7.602GiB
+P8-redis-1 0.75% 9.754MiB / 7.602GiB
+P8-tls 10.74% 27.8MiB / 7.602GiB
+At 45 s P8-api-1 176.33% 19.93MiB / 7.602GiB
+P8-postgres-1 380.88% 68.88MiB / 7.602GiB
+P8-redis-1 0.95% 9.648MiB / 7.602GiB
+P8-tls 47.10% 28.62MiB / 7.602GiB
+At 65 s P8-api-1 318.52% 21.05MiB / 7.602GiB
+P8-postgres-1 415.96% 68.88MiB / 7.602GiB
+P8-redis-1 12.60% 9.309MiB / 7.602GiB
+P8-tls 41.10% 29.58MiB / 7.602GiB
+N1 successes 3688 errors 0 []
+N1 ranking end-to-end HTTPS ms p50 106.626 p95 413.408 p99 548.243
+P8-T01 INR cap none page 20 [('B', '60'), ('C', '60'), ('A', '40')]
+P8-T01 INR cap none page 1 [('B', '60'), ('C', '60'), ('A', '40')]
+P8-T01 INR cap 30000 page 20 [('B', '60'), ('A', '40')]
+P8-T01 INR cap 30000 page 1 [('B', '60'), ('A', '40')]
+P8-T07 Best observed Performance · 60 FPS board measured throughput INT8 dense Net steady Affordability trails the best confirmed profile · INR 40000.0000 · board
+chromium golden passed
+firefox golden passed
+HTTPS worksheet 32 fresh serial calls median 14.90 ms p95 20.17 ms
+Recommendation HTTPS and rendered checks passed

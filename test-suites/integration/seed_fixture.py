@@ -3,7 +3,7 @@ from https_fixture import *
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-assert project.startswith(("eap6","eap7"))
+assert project.startswith(("eap6","eap7","eap8"))
 assert sql("select count(*) from account")=="0"
 guest=Client()
 for email in (admin,a):

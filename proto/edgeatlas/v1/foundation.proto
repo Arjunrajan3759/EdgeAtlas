@@ -287,3 +287,96 @@ message ReleasedResponse {
   uint32 total = 3;
 }
 message ManagedAccount { string id = 1; string email = 2; string role = 3; bool active = 4; uint32 version = 5; }
+
+service RecommendationService {
+  rpc Evaluate(EvaluateRequest) returns (EvaluateResponse);
+}
+message Priorities {
+  double performance = 1;
+  double efficiency = 2;
+  double affordability = 3;
+  double memory = 4;
+  double software = 5;
+}
+message EvaluateRequest {
+  uint32 version = 1;
+  string release_id = 2;
+  string country = 3;
+  string currency = 4;
+  string bundle = 5;
+  string minimum_price = 6;
+  string budget = 7;
+  string minimum_speed = 8;
+  string unit = 9;
+  string scope = 10;
+  string maximum_watts = 11;
+  optional uint64 minimum_bytes = 12;
+  string pool = 13;
+  bool standalone = 14;
+  string host = 15;
+  string connector = 16;
+  string protocol = 17;
+  repeated string interfaces = 18;
+  repeated string native_software = 19;
+  repeated string preferred_software = 20;
+  bool allow_conversion = 21;
+  bool include_discontinued = 22;
+  Priorities weights = 23;
+  Page page = 24;
+  string precision = 25;
+  string sparsity = 26;
+  string workload = 27;
+}
+message Criterion {
+  string name = 1;
+  string inactive_reason = 2;
+  string relative_weight = 3;
+  string minimum = 4;
+  string maximum = 5;
+}
+message Decision {
+  string requirement = 1;
+  string status = 2;
+  string detail = 3;
+  repeated Reference evidence = 4;
+}
+message ModeDecision {
+  string id = 1;
+  string name = 2;
+  string status = 3;
+  repeated Decision decisions = 4;
+}
+message Contribution {
+  string name = 1;
+  string original = 2;
+  string points = 3;
+  repeated Reference evidence = 4;
+}
+message Recommendation {
+  string id = 1;
+  string revision_id = 2;
+  string maker = 3;
+  string model = 4;
+  string profile_id = 5;
+  optional string score = 6;
+  string display_score = 7;
+  repeated ModeDecision modes = 8;
+  repeated Contribution contributions = 9;
+  string advantage = 10;
+  string trade_off = 11;
+  string basis = 12;
+  Reference source = 13;
+}
+message RecommendationGroup {
+  string status = 1;
+  uint32 total = 2;
+  repeated Recommendation items = 3;
+}
+message EvaluateResponse {
+  uint32 version = 1;
+  string release_id = 2;
+  google.protobuf.Timestamp evaluated_at = 3;
+  repeated Criterion criteria = 4;
+  repeated RecommendationGroup groups = 5;
+  bytes replay = 6;
+}

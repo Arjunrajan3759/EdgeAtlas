@@ -4103,6 +4103,898 @@ func (x *ManagedAccount) GetVersion() uint32 {
 	return 0
 }
 
+type Priorities struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Performance   float64                `protobuf:"fixed64,1,opt,name=performance,proto3" json:"performance,omitempty"`
+	Efficiency    float64                `protobuf:"fixed64,2,opt,name=efficiency,proto3" json:"efficiency,omitempty"`
+	Affordability float64                `protobuf:"fixed64,3,opt,name=affordability,proto3" json:"affordability,omitempty"`
+	Memory        float64                `protobuf:"fixed64,4,opt,name=memory,proto3" json:"memory,omitempty"`
+	Software      float64                `protobuf:"fixed64,5,opt,name=software,proto3" json:"software,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Priorities) Reset() {
+	*x = Priorities{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[64]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Priorities) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Priorities) ProtoMessage() {}
+
+func (x *Priorities) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[64]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Priorities.ProtoReflect.Descriptor instead.
+func (*Priorities) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{64}
+}
+
+func (x *Priorities) GetPerformance() float64 {
+	if x != nil {
+		return x.Performance
+	}
+	return 0
+}
+
+func (x *Priorities) GetEfficiency() float64 {
+	if x != nil {
+		return x.Efficiency
+	}
+	return 0
+}
+
+func (x *Priorities) GetAffordability() float64 {
+	if x != nil {
+		return x.Affordability
+	}
+	return 0
+}
+
+func (x *Priorities) GetMemory() float64 {
+	if x != nil {
+		return x.Memory
+	}
+	return 0
+}
+
+func (x *Priorities) GetSoftware() float64 {
+	if x != nil {
+		return x.Software
+	}
+	return 0
+}
+
+type EvaluateRequest struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Version             uint32                 `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
+	ReleaseId           string                 `protobuf:"bytes,2,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
+	Country             string                 `protobuf:"bytes,3,opt,name=country,proto3" json:"country,omitempty"`
+	Currency            string                 `protobuf:"bytes,4,opt,name=currency,proto3" json:"currency,omitempty"`
+	Bundle              string                 `protobuf:"bytes,5,opt,name=bundle,proto3" json:"bundle,omitempty"`
+	MinimumPrice        string                 `protobuf:"bytes,6,opt,name=minimum_price,json=minimumPrice,proto3" json:"minimum_price,omitempty"`
+	Budget              string                 `protobuf:"bytes,7,opt,name=budget,proto3" json:"budget,omitempty"`
+	MinimumSpeed        string                 `protobuf:"bytes,8,opt,name=minimum_speed,json=minimumSpeed,proto3" json:"minimum_speed,omitempty"`
+	Unit                string                 `protobuf:"bytes,9,opt,name=unit,proto3" json:"unit,omitempty"`
+	Scope               string                 `protobuf:"bytes,10,opt,name=scope,proto3" json:"scope,omitempty"`
+	MaximumWatts        string                 `protobuf:"bytes,11,opt,name=maximum_watts,json=maximumWatts,proto3" json:"maximum_watts,omitempty"`
+	MinimumBytes        *uint64                `protobuf:"varint,12,opt,name=minimum_bytes,json=minimumBytes,proto3,oneof" json:"minimum_bytes,omitempty"`
+	Pool                string                 `protobuf:"bytes,13,opt,name=pool,proto3" json:"pool,omitempty"`
+	Standalone          bool                   `protobuf:"varint,14,opt,name=standalone,proto3" json:"standalone,omitempty"`
+	Host                string                 `protobuf:"bytes,15,opt,name=host,proto3" json:"host,omitempty"`
+	Connector           string                 `protobuf:"bytes,16,opt,name=connector,proto3" json:"connector,omitempty"`
+	Protocol            string                 `protobuf:"bytes,17,opt,name=protocol,proto3" json:"protocol,omitempty"`
+	Interfaces          []string               `protobuf:"bytes,18,rep,name=interfaces,proto3" json:"interfaces,omitempty"`
+	NativeSoftware      []string               `protobuf:"bytes,19,rep,name=native_software,json=nativeSoftware,proto3" json:"native_software,omitempty"`
+	PreferredSoftware   []string               `protobuf:"bytes,20,rep,name=preferred_software,json=preferredSoftware,proto3" json:"preferred_software,omitempty"`
+	AllowConversion     bool                   `protobuf:"varint,21,opt,name=allow_conversion,json=allowConversion,proto3" json:"allow_conversion,omitempty"`
+	IncludeDiscontinued bool                   `protobuf:"varint,22,opt,name=include_discontinued,json=includeDiscontinued,proto3" json:"include_discontinued,omitempty"`
+	Weights             *Priorities            `protobuf:"bytes,23,opt,name=weights,proto3" json:"weights,omitempty"`
+	Page                *Page                  `protobuf:"bytes,24,opt,name=page,proto3" json:"page,omitempty"`
+	Precision           string                 `protobuf:"bytes,25,opt,name=precision,proto3" json:"precision,omitempty"`
+	Sparsity            string                 `protobuf:"bytes,26,opt,name=sparsity,proto3" json:"sparsity,omitempty"`
+	Workload            string                 `protobuf:"bytes,27,opt,name=workload,proto3" json:"workload,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *EvaluateRequest) Reset() {
+	*x = EvaluateRequest{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[65]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvaluateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvaluateRequest) ProtoMessage() {}
+
+func (x *EvaluateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[65]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvaluateRequest.ProtoReflect.Descriptor instead.
+func (*EvaluateRequest) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{65}
+}
+
+func (x *EvaluateRequest) GetVersion() uint32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *EvaluateRequest) GetReleaseId() string {
+	if x != nil {
+		return x.ReleaseId
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetCountry() string {
+	if x != nil {
+		return x.Country
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetBundle() string {
+	if x != nil {
+		return x.Bundle
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetMinimumPrice() string {
+	if x != nil {
+		return x.MinimumPrice
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetBudget() string {
+	if x != nil {
+		return x.Budget
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetMinimumSpeed() string {
+	if x != nil {
+		return x.MinimumSpeed
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetUnit() string {
+	if x != nil {
+		return x.Unit
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetMaximumWatts() string {
+	if x != nil {
+		return x.MaximumWatts
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetMinimumBytes() uint64 {
+	if x != nil && x.MinimumBytes != nil {
+		return *x.MinimumBytes
+	}
+	return 0
+}
+
+func (x *EvaluateRequest) GetPool() string {
+	if x != nil {
+		return x.Pool
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetStandalone() bool {
+	if x != nil {
+		return x.Standalone
+	}
+	return false
+}
+
+func (x *EvaluateRequest) GetHost() string {
+	if x != nil {
+		return x.Host
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetConnector() string {
+	if x != nil {
+		return x.Connector
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetProtocol() string {
+	if x != nil {
+		return x.Protocol
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetInterfaces() []string {
+	if x != nil {
+		return x.Interfaces
+	}
+	return nil
+}
+
+func (x *EvaluateRequest) GetNativeSoftware() []string {
+	if x != nil {
+		return x.NativeSoftware
+	}
+	return nil
+}
+
+func (x *EvaluateRequest) GetPreferredSoftware() []string {
+	if x != nil {
+		return x.PreferredSoftware
+	}
+	return nil
+}
+
+func (x *EvaluateRequest) GetAllowConversion() bool {
+	if x != nil {
+		return x.AllowConversion
+	}
+	return false
+}
+
+func (x *EvaluateRequest) GetIncludeDiscontinued() bool {
+	if x != nil {
+		return x.IncludeDiscontinued
+	}
+	return false
+}
+
+func (x *EvaluateRequest) GetWeights() *Priorities {
+	if x != nil {
+		return x.Weights
+	}
+	return nil
+}
+
+func (x *EvaluateRequest) GetPage() *Page {
+	if x != nil {
+		return x.Page
+	}
+	return nil
+}
+
+func (x *EvaluateRequest) GetPrecision() string {
+	if x != nil {
+		return x.Precision
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetSparsity() string {
+	if x != nil {
+		return x.Sparsity
+	}
+	return ""
+}
+
+func (x *EvaluateRequest) GetWorkload() string {
+	if x != nil {
+		return x.Workload
+	}
+	return ""
+}
+
+type Criterion struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Name           string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	InactiveReason string                 `protobuf:"bytes,2,opt,name=inactive_reason,json=inactiveReason,proto3" json:"inactive_reason,omitempty"`
+	RelativeWeight string                 `protobuf:"bytes,3,opt,name=relative_weight,json=relativeWeight,proto3" json:"relative_weight,omitempty"`
+	Minimum        string                 `protobuf:"bytes,4,opt,name=minimum,proto3" json:"minimum,omitempty"`
+	Maximum        string                 `protobuf:"bytes,5,opt,name=maximum,proto3" json:"maximum,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *Criterion) Reset() {
+	*x = Criterion{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[66]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Criterion) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Criterion) ProtoMessage() {}
+
+func (x *Criterion) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[66]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Criterion.ProtoReflect.Descriptor instead.
+func (*Criterion) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{66}
+}
+
+func (x *Criterion) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Criterion) GetInactiveReason() string {
+	if x != nil {
+		return x.InactiveReason
+	}
+	return ""
+}
+
+func (x *Criterion) GetRelativeWeight() string {
+	if x != nil {
+		return x.RelativeWeight
+	}
+	return ""
+}
+
+func (x *Criterion) GetMinimum() string {
+	if x != nil {
+		return x.Minimum
+	}
+	return ""
+}
+
+func (x *Criterion) GetMaximum() string {
+	if x != nil {
+		return x.Maximum
+	}
+	return ""
+}
+
+type Decision struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Requirement   string                 `protobuf:"bytes,1,opt,name=requirement,proto3" json:"requirement,omitempty"`
+	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	Detail        string                 `protobuf:"bytes,3,opt,name=detail,proto3" json:"detail,omitempty"`
+	Evidence      []*Reference           `protobuf:"bytes,4,rep,name=evidence,proto3" json:"evidence,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Decision) Reset() {
+	*x = Decision{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[67]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Decision) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Decision) ProtoMessage() {}
+
+func (x *Decision) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[67]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Decision.ProtoReflect.Descriptor instead.
+func (*Decision) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{67}
+}
+
+func (x *Decision) GetRequirement() string {
+	if x != nil {
+		return x.Requirement
+	}
+	return ""
+}
+
+func (x *Decision) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *Decision) GetDetail() string {
+	if x != nil {
+		return x.Detail
+	}
+	return ""
+}
+
+func (x *Decision) GetEvidence() []*Reference {
+	if x != nil {
+		return x.Evidence
+	}
+	return nil
+}
+
+type ModeDecision struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Status        string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
+	Decisions     []*Decision            `protobuf:"bytes,4,rep,name=decisions,proto3" json:"decisions,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ModeDecision) Reset() {
+	*x = ModeDecision{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[68]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ModeDecision) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ModeDecision) ProtoMessage() {}
+
+func (x *ModeDecision) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[68]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ModeDecision.ProtoReflect.Descriptor instead.
+func (*ModeDecision) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{68}
+}
+
+func (x *ModeDecision) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ModeDecision) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ModeDecision) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ModeDecision) GetDecisions() []*Decision {
+	if x != nil {
+		return x.Decisions
+	}
+	return nil
+}
+
+type Contribution struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Original      string                 `protobuf:"bytes,2,opt,name=original,proto3" json:"original,omitempty"`
+	Points        string                 `protobuf:"bytes,3,opt,name=points,proto3" json:"points,omitempty"`
+	Evidence      []*Reference           `protobuf:"bytes,4,rep,name=evidence,proto3" json:"evidence,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Contribution) Reset() {
+	*x = Contribution{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[69]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Contribution) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Contribution) ProtoMessage() {}
+
+func (x *Contribution) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[69]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Contribution.ProtoReflect.Descriptor instead.
+func (*Contribution) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{69}
+}
+
+func (x *Contribution) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Contribution) GetOriginal() string {
+	if x != nil {
+		return x.Original
+	}
+	return ""
+}
+
+func (x *Contribution) GetPoints() string {
+	if x != nil {
+		return x.Points
+	}
+	return ""
+}
+
+func (x *Contribution) GetEvidence() []*Reference {
+	if x != nil {
+		return x.Evidence
+	}
+	return nil
+}
+
+type Recommendation struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	RevisionId    string                 `protobuf:"bytes,2,opt,name=revision_id,json=revisionId,proto3" json:"revision_id,omitempty"`
+	Maker         string                 `protobuf:"bytes,3,opt,name=maker,proto3" json:"maker,omitempty"`
+	Model         string                 `protobuf:"bytes,4,opt,name=model,proto3" json:"model,omitempty"`
+	ProfileId     string                 `protobuf:"bytes,5,opt,name=profile_id,json=profileId,proto3" json:"profile_id,omitempty"`
+	Score         *string                `protobuf:"bytes,6,opt,name=score,proto3,oneof" json:"score,omitempty"`
+	DisplayScore  string                 `protobuf:"bytes,7,opt,name=display_score,json=displayScore,proto3" json:"display_score,omitempty"`
+	Modes         []*ModeDecision        `protobuf:"bytes,8,rep,name=modes,proto3" json:"modes,omitempty"`
+	Contributions []*Contribution        `protobuf:"bytes,9,rep,name=contributions,proto3" json:"contributions,omitempty"`
+	Advantage     string                 `protobuf:"bytes,10,opt,name=advantage,proto3" json:"advantage,omitempty"`
+	TradeOff      string                 `protobuf:"bytes,11,opt,name=trade_off,json=tradeOff,proto3" json:"trade_off,omitempty"`
+	Basis         string                 `protobuf:"bytes,12,opt,name=basis,proto3" json:"basis,omitempty"`
+	Source        *Reference             `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Recommendation) Reset() {
+	*x = Recommendation{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[70]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Recommendation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Recommendation) ProtoMessage() {}
+
+func (x *Recommendation) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[70]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Recommendation.ProtoReflect.Descriptor instead.
+func (*Recommendation) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{70}
+}
+
+func (x *Recommendation) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Recommendation) GetRevisionId() string {
+	if x != nil {
+		return x.RevisionId
+	}
+	return ""
+}
+
+func (x *Recommendation) GetMaker() string {
+	if x != nil {
+		return x.Maker
+	}
+	return ""
+}
+
+func (x *Recommendation) GetModel() string {
+	if x != nil {
+		return x.Model
+	}
+	return ""
+}
+
+func (x *Recommendation) GetProfileId() string {
+	if x != nil {
+		return x.ProfileId
+	}
+	return ""
+}
+
+func (x *Recommendation) GetScore() string {
+	if x != nil && x.Score != nil {
+		return *x.Score
+	}
+	return ""
+}
+
+func (x *Recommendation) GetDisplayScore() string {
+	if x != nil {
+		return x.DisplayScore
+	}
+	return ""
+}
+
+func (x *Recommendation) GetModes() []*ModeDecision {
+	if x != nil {
+		return x.Modes
+	}
+	return nil
+}
+
+func (x *Recommendation) GetContributions() []*Contribution {
+	if x != nil {
+		return x.Contributions
+	}
+	return nil
+}
+
+func (x *Recommendation) GetAdvantage() string {
+	if x != nil {
+		return x.Advantage
+	}
+	return ""
+}
+
+func (x *Recommendation) GetTradeOff() string {
+	if x != nil {
+		return x.TradeOff
+	}
+	return ""
+}
+
+func (x *Recommendation) GetBasis() string {
+	if x != nil {
+		return x.Basis
+	}
+	return ""
+}
+
+func (x *Recommendation) GetSource() *Reference {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+type RecommendationGroup struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
+	Total         uint32                 `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	Items         []*Recommendation      `protobuf:"bytes,3,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecommendationGroup) Reset() {
+	*x = RecommendationGroup{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecommendationGroup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecommendationGroup) ProtoMessage() {}
+
+func (x *RecommendationGroup) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecommendationGroup.ProtoReflect.Descriptor instead.
+func (*RecommendationGroup) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *RecommendationGroup) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *RecommendationGroup) GetTotal() uint32 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *RecommendationGroup) GetItems() []*Recommendation {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type EvaluateResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Version       uint32                 `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
+	ReleaseId     string                 `protobuf:"bytes,2,opt,name=release_id,json=releaseId,proto3" json:"release_id,omitempty"`
+	EvaluatedAt   *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=evaluated_at,json=evaluatedAt,proto3" json:"evaluated_at,omitempty"`
+	Criteria      []*Criterion           `protobuf:"bytes,4,rep,name=criteria,proto3" json:"criteria,omitempty"`
+	Groups        []*RecommendationGroup `protobuf:"bytes,5,rep,name=groups,proto3" json:"groups,omitempty"`
+	Replay        []byte                 `protobuf:"bytes,6,opt,name=replay,proto3" json:"replay,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EvaluateResponse) Reset() {
+	*x = EvaluateResponse{}
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EvaluateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EvaluateResponse) ProtoMessage() {}
+
+func (x *EvaluateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_edgeatlas_v1_foundation_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EvaluateResponse.ProtoReflect.Descriptor instead.
+func (*EvaluateResponse) Descriptor() ([]byte, []int) {
+	return file_edgeatlas_v1_foundation_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *EvaluateResponse) GetVersion() uint32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *EvaluateResponse) GetReleaseId() string {
+	if x != nil {
+		return x.ReleaseId
+	}
+	return ""
+}
+
+func (x *EvaluateResponse) GetEvaluatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.EvaluatedAt
+	}
+	return nil
+}
+
+func (x *EvaluateResponse) GetCriteria() []*Criterion {
+	if x != nil {
+		return x.Criteria
+	}
+	return nil
+}
+
+func (x *EvaluateResponse) GetGroups() []*RecommendationGroup {
+	if x != nil {
+		return x.Groups
+	}
+	return nil
+}
+
+func (x *EvaluateResponse) GetReplay() []byte {
+	if x != nil {
+		return x.Replay
+	}
+	return nil
+}
+
 var File_edgeatlas_v1_foundation_proto protoreflect.FileDescriptor
 
 const file_edgeatlas_v1_foundation_proto_rawDesc = "" +
@@ -4431,7 +5323,102 @@ const file_edgeatlas_v1_foundation_proto_rawDesc = "" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x12\n" +
 	"\x04role\x18\x03 \x01(\tR\x04role\x12\x16\n" +
 	"\x06active\x18\x04 \x01(\bR\x06active\x12\x18\n" +
-	"\aversion\x18\x05 \x01(\rR\aversion2\x90\x01\n" +
+	"\aversion\x18\x05 \x01(\rR\aversion\"\xa8\x01\n" +
+	"\n" +
+	"Priorities\x12 \n" +
+	"\vperformance\x18\x01 \x01(\x01R\vperformance\x12\x1e\n" +
+	"\n" +
+	"efficiency\x18\x02 \x01(\x01R\n" +
+	"efficiency\x12$\n" +
+	"\raffordability\x18\x03 \x01(\x01R\raffordability\x12\x16\n" +
+	"\x06memory\x18\x04 \x01(\x01R\x06memory\x12\x1a\n" +
+	"\bsoftware\x18\x05 \x01(\x01R\bsoftware\"\x8f\a\n" +
+	"\x0fEvaluateRequest\x12\x18\n" +
+	"\aversion\x18\x01 \x01(\rR\aversion\x12\x1d\n" +
+	"\n" +
+	"release_id\x18\x02 \x01(\tR\treleaseId\x12\x18\n" +
+	"\acountry\x18\x03 \x01(\tR\acountry\x12\x1a\n" +
+	"\bcurrency\x18\x04 \x01(\tR\bcurrency\x12\x16\n" +
+	"\x06bundle\x18\x05 \x01(\tR\x06bundle\x12#\n" +
+	"\rminimum_price\x18\x06 \x01(\tR\fminimumPrice\x12\x16\n" +
+	"\x06budget\x18\a \x01(\tR\x06budget\x12#\n" +
+	"\rminimum_speed\x18\b \x01(\tR\fminimumSpeed\x12\x12\n" +
+	"\x04unit\x18\t \x01(\tR\x04unit\x12\x14\n" +
+	"\x05scope\x18\n" +
+	" \x01(\tR\x05scope\x12#\n" +
+	"\rmaximum_watts\x18\v \x01(\tR\fmaximumWatts\x12(\n" +
+	"\rminimum_bytes\x18\f \x01(\x04H\x00R\fminimumBytes\x88\x01\x01\x12\x12\n" +
+	"\x04pool\x18\r \x01(\tR\x04pool\x12\x1e\n" +
+	"\n" +
+	"standalone\x18\x0e \x01(\bR\n" +
+	"standalone\x12\x12\n" +
+	"\x04host\x18\x0f \x01(\tR\x04host\x12\x1c\n" +
+	"\tconnector\x18\x10 \x01(\tR\tconnector\x12\x1a\n" +
+	"\bprotocol\x18\x11 \x01(\tR\bprotocol\x12\x1e\n" +
+	"\n" +
+	"interfaces\x18\x12 \x03(\tR\n" +
+	"interfaces\x12'\n" +
+	"\x0fnative_software\x18\x13 \x03(\tR\x0enativeSoftware\x12-\n" +
+	"\x12preferred_software\x18\x14 \x03(\tR\x11preferredSoftware\x12)\n" +
+	"\x10allow_conversion\x18\x15 \x01(\bR\x0fallowConversion\x121\n" +
+	"\x14include_discontinued\x18\x16 \x01(\bR\x13includeDiscontinued\x122\n" +
+	"\aweights\x18\x17 \x01(\v2\x18.edgeatlas.v1.PrioritiesR\aweights\x12&\n" +
+	"\x04page\x18\x18 \x01(\v2\x12.edgeatlas.v1.PageR\x04page\x12\x1c\n" +
+	"\tprecision\x18\x19 \x01(\tR\tprecision\x12\x1a\n" +
+	"\bsparsity\x18\x1a \x01(\tR\bsparsity\x12\x1a\n" +
+	"\bworkload\x18\x1b \x01(\tR\bworkloadB\x10\n" +
+	"\x0e_minimum_bytes\"\xa5\x01\n" +
+	"\tCriterion\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12'\n" +
+	"\x0finactive_reason\x18\x02 \x01(\tR\x0einactiveReason\x12'\n" +
+	"\x0frelative_weight\x18\x03 \x01(\tR\x0erelativeWeight\x12\x18\n" +
+	"\aminimum\x18\x04 \x01(\tR\aminimum\x12\x18\n" +
+	"\amaximum\x18\x05 \x01(\tR\amaximum\"\x91\x01\n" +
+	"\bDecision\x12 \n" +
+	"\vrequirement\x18\x01 \x01(\tR\vrequirement\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\x12\x16\n" +
+	"\x06detail\x18\x03 \x01(\tR\x06detail\x123\n" +
+	"\bevidence\x18\x04 \x03(\v2\x17.edgeatlas.v1.ReferenceR\bevidence\"\x80\x01\n" +
+	"\fModeDecision\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x16\n" +
+	"\x06status\x18\x03 \x01(\tR\x06status\x124\n" +
+	"\tdecisions\x18\x04 \x03(\v2\x16.edgeatlas.v1.DecisionR\tdecisions\"\x8b\x01\n" +
+	"\fContribution\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1a\n" +
+	"\boriginal\x18\x02 \x01(\tR\boriginal\x12\x16\n" +
+	"\x06points\x18\x03 \x01(\tR\x06points\x123\n" +
+	"\bevidence\x18\x04 \x03(\v2\x17.edgeatlas.v1.ReferenceR\bevidence\"\xcc\x03\n" +
+	"\x0eRecommendation\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\vrevision_id\x18\x02 \x01(\tR\n" +
+	"revisionId\x12\x14\n" +
+	"\x05maker\x18\x03 \x01(\tR\x05maker\x12\x14\n" +
+	"\x05model\x18\x04 \x01(\tR\x05model\x12\x1d\n" +
+	"\n" +
+	"profile_id\x18\x05 \x01(\tR\tprofileId\x12\x19\n" +
+	"\x05score\x18\x06 \x01(\tH\x00R\x05score\x88\x01\x01\x12#\n" +
+	"\rdisplay_score\x18\a \x01(\tR\fdisplayScore\x120\n" +
+	"\x05modes\x18\b \x03(\v2\x1a.edgeatlas.v1.ModeDecisionR\x05modes\x12@\n" +
+	"\rcontributions\x18\t \x03(\v2\x1a.edgeatlas.v1.ContributionR\rcontributions\x12\x1c\n" +
+	"\tadvantage\x18\n" +
+	" \x01(\tR\tadvantage\x12\x1b\n" +
+	"\ttrade_off\x18\v \x01(\tR\btradeOff\x12\x14\n" +
+	"\x05basis\x18\f \x01(\tR\x05basis\x12/\n" +
+	"\x06source\x18\r \x01(\v2\x17.edgeatlas.v1.ReferenceR\x06sourceB\b\n" +
+	"\x06_score\"w\n" +
+	"\x13RecommendationGroup\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\rR\x05total\x122\n" +
+	"\x05items\x18\x03 \x03(\v2\x1c.edgeatlas.v1.RecommendationR\x05items\"\x92\x02\n" +
+	"\x10EvaluateResponse\x12\x18\n" +
+	"\aversion\x18\x01 \x01(\rR\aversion\x12\x1d\n" +
+	"\n" +
+	"release_id\x18\x02 \x01(\tR\treleaseId\x12=\n" +
+	"\fevaluated_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\vevaluatedAt\x123\n" +
+	"\bcriteria\x18\x04 \x03(\v2\x17.edgeatlas.v1.CriterionR\bcriteria\x129\n" +
+	"\x06groups\x18\x05 \x03(\v2!.edgeatlas.v1.RecommendationGroupR\x06groups\x12\x16\n" +
+	"\x06replay\x18\x06 \x01(\fR\x06replay2\x90\x01\n" +
 	"\rHealthService\x12=\n" +
 	"\x04Live\x12\x19.edgeatlas.v1.LiveRequest\x1a\x1a.edgeatlas.v1.LiveResponse\x12@\n" +
 	"\x05Ready\x12\x1a.edgeatlas.v1.ReadyRequest\x1a\x1b.edgeatlas.v1.ReadyResponse2[\n" +
@@ -4462,7 +5449,9 @@ const file_edgeatlas_v1_foundation_proto_rawDesc = "" +
 	"\aPublish\x12\x1c.edgeatlas.v1.PublishRequest\x1a\x1d.edgeatlas.v1.PublishResponse\x12F\n" +
 	"\aArchive\x12\x1c.edgeatlas.v1.ArchiveRequest\x1a\x1d.edgeatlas.v1.ArchiveResponse\x12@\n" +
 	"\x05Audit\x12\x1a.edgeatlas.v1.AuditRequest\x1a\x1b.edgeatlas.v1.AuditResponse\x12I\n" +
-	"\bReleased\x12\x1d.edgeatlas.v1.ReleasedRequest\x1a\x1e.edgeatlas.v1.ReleasedResponseB]Z[github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/generated/edgeatlas/v1;edgeatlasv1b\x06proto3"
+	"\bReleased\x12\x1d.edgeatlas.v1.ReleasedRequest\x1a\x1e.edgeatlas.v1.ReleasedResponse2b\n" +
+	"\x15RecommendationService\x12I\n" +
+	"\bEvaluate\x12\x1d.edgeatlas.v1.EvaluateRequest\x1a\x1e.edgeatlas.v1.EvaluateResponseB]Z[github.com/Arjunrajan3759/EdgeAtlas/apps/server/internal/generated/edgeatlas/v1;edgeatlasv1b\x06proto3"
 
 var (
 	file_edgeatlas_v1_foundation_proto_rawDescOnce sync.Once
@@ -4476,7 +5465,7 @@ func file_edgeatlas_v1_foundation_proto_rawDescGZIP() []byte {
 	return file_edgeatlas_v1_foundation_proto_rawDescData
 }
 
-var file_edgeatlas_v1_foundation_proto_msgTypes = make([]protoimpl.MessageInfo, 64)
+var file_edgeatlas_v1_foundation_proto_msgTypes = make([]protoimpl.MessageInfo, 73)
 var file_edgeatlas_v1_foundation_proto_goTypes = []any{
 	(*LiveRequest)(nil),              // 0: edgeatlas.v1.LiveRequest
 	(*LiveResponse)(nil),             // 1: edgeatlas.v1.LiveResponse
@@ -4542,10 +5531,19 @@ var file_edgeatlas_v1_foundation_proto_goTypes = []any{
 	(*ReleasedBoard)(nil),            // 61: edgeatlas.v1.ReleasedBoard
 	(*ReleasedResponse)(nil),         // 62: edgeatlas.v1.ReleasedResponse
 	(*ManagedAccount)(nil),           // 63: edgeatlas.v1.ManagedAccount
-	(*timestamppb.Timestamp)(nil),    // 64: google.protobuf.Timestamp
+	(*Priorities)(nil),               // 64: edgeatlas.v1.Priorities
+	(*EvaluateRequest)(nil),          // 65: edgeatlas.v1.EvaluateRequest
+	(*Criterion)(nil),                // 66: edgeatlas.v1.Criterion
+	(*Decision)(nil),                 // 67: edgeatlas.v1.Decision
+	(*ModeDecision)(nil),             // 68: edgeatlas.v1.ModeDecision
+	(*Contribution)(nil),             // 69: edgeatlas.v1.Contribution
+	(*Recommendation)(nil),           // 70: edgeatlas.v1.Recommendation
+	(*RecommendationGroup)(nil),      // 71: edgeatlas.v1.RecommendationGroup
+	(*EvaluateResponse)(nil),         // 72: edgeatlas.v1.EvaluateResponse
+	(*timestamppb.Timestamp)(nil),    // 73: google.protobuf.Timestamp
 }
 var file_edgeatlas_v1_foundation_proto_depIdxs = []int32{
-	64, // 0: edgeatlas.v1.Money.observed_at:type_name -> google.protobuf.Timestamp
+	73, // 0: edgeatlas.v1.Money.observed_at:type_name -> google.protobuf.Timestamp
 	6,  // 1: edgeatlas.v1.Product.memory:type_name -> edgeatlas.v1.Capacity
 	5,  // 2: edgeatlas.v1.Product.price:type_name -> edgeatlas.v1.Money
 	43, // 3: edgeatlas.v1.Product.board:type_name -> edgeatlas.v1.Board
@@ -4576,59 +5574,73 @@ var file_edgeatlas_v1_foundation_proto_depIdxs = []int32{
 	63, // 28: edgeatlas.v1.AuditResponse.accounts:type_name -> edgeatlas.v1.ManagedAccount
 	43, // 29: edgeatlas.v1.ReleasedBoard.board:type_name -> edgeatlas.v1.Board
 	61, // 30: edgeatlas.v1.ReleasedResponse.items:type_name -> edgeatlas.v1.ReleasedBoard
-	0,  // 31: edgeatlas.v1.HealthService.Live:input_type -> edgeatlas.v1.LiveRequest
-	2,  // 32: edgeatlas.v1.HealthService.Ready:input_type -> edgeatlas.v1.ReadyRequest
-	12, // 33: edgeatlas.v1.ComparisonService.Compare:input_type -> edgeatlas.v1.CompareRequest
-	16, // 34: edgeatlas.v1.CatalogueService.GetVariant:input_type -> edgeatlas.v1.GetVariantRequest
-	18, // 35: edgeatlas.v1.CatalogueService.ListVariants:input_type -> edgeatlas.v1.ListVariantsRequest
-	20, // 36: edgeatlas.v1.WorkspaceService.Save:input_type -> edgeatlas.v1.SaveRequest
-	23, // 37: edgeatlas.v1.IdentityService.CurrentUser:input_type -> edgeatlas.v1.CurrentUserRequest
-	25, // 38: edgeatlas.v1.IdentityService.Register:input_type -> edgeatlas.v1.RegisterRequest
-	27, // 39: edgeatlas.v1.IdentityService.Verify:input_type -> edgeatlas.v1.VerifyRequest
-	29, // 40: edgeatlas.v1.IdentityService.SignIn:input_type -> edgeatlas.v1.SignInRequest
-	31, // 41: edgeatlas.v1.IdentityService.SignOut:input_type -> edgeatlas.v1.SignOutRequest
-	33, // 42: edgeatlas.v1.IdentityService.RequestReset:input_type -> edgeatlas.v1.RequestResetRequest
-	35, // 43: edgeatlas.v1.IdentityService.CompleteReset:input_type -> edgeatlas.v1.CompleteResetRequest
-	37, // 44: edgeatlas.v1.IdentityService.UpdateSettings:input_type -> edgeatlas.v1.UpdateSettingsRequest
-	39, // 45: edgeatlas.v1.IdentityService.RevokeSessions:input_type -> edgeatlas.v1.RevokeSessionsRequest
-	41, // 46: edgeatlas.v1.IdentityService.SetAccountStatus:input_type -> edgeatlas.v1.SetAccountStatusRequest
-	46, // 47: edgeatlas.v1.AdministrationService.Draft:input_type -> edgeatlas.v1.DraftRequest
-	48, // 48: edgeatlas.v1.AdministrationService.PreviewImport:input_type -> edgeatlas.v1.PreviewImportRequest
-	50, // 49: edgeatlas.v1.AdministrationService.ConfirmImport:input_type -> edgeatlas.v1.ConfirmImportRequest
-	52, // 50: edgeatlas.v1.AdministrationService.Review:input_type -> edgeatlas.v1.ReviewRequest
-	54, // 51: edgeatlas.v1.AdministrationService.Publish:input_type -> edgeatlas.v1.PublishRequest
-	56, // 52: edgeatlas.v1.AdministrationService.Archive:input_type -> edgeatlas.v1.ArchiveRequest
-	58, // 53: edgeatlas.v1.AdministrationService.Audit:input_type -> edgeatlas.v1.AuditRequest
-	60, // 54: edgeatlas.v1.AdministrationService.Released:input_type -> edgeatlas.v1.ReleasedRequest
-	1,  // 55: edgeatlas.v1.HealthService.Live:output_type -> edgeatlas.v1.LiveResponse
-	3,  // 56: edgeatlas.v1.HealthService.Ready:output_type -> edgeatlas.v1.ReadyResponse
-	13, // 57: edgeatlas.v1.ComparisonService.Compare:output_type -> edgeatlas.v1.CompareResponse
-	17, // 58: edgeatlas.v1.CatalogueService.GetVariant:output_type -> edgeatlas.v1.GetVariantResponse
-	19, // 59: edgeatlas.v1.CatalogueService.ListVariants:output_type -> edgeatlas.v1.ListVariantsResponse
-	21, // 60: edgeatlas.v1.WorkspaceService.Save:output_type -> edgeatlas.v1.SaveResponse
-	24, // 61: edgeatlas.v1.IdentityService.CurrentUser:output_type -> edgeatlas.v1.CurrentUserResponse
-	26, // 62: edgeatlas.v1.IdentityService.Register:output_type -> edgeatlas.v1.RegisterResponse
-	28, // 63: edgeatlas.v1.IdentityService.Verify:output_type -> edgeatlas.v1.VerifyResponse
-	30, // 64: edgeatlas.v1.IdentityService.SignIn:output_type -> edgeatlas.v1.SignInResponse
-	32, // 65: edgeatlas.v1.IdentityService.SignOut:output_type -> edgeatlas.v1.SignOutResponse
-	34, // 66: edgeatlas.v1.IdentityService.RequestReset:output_type -> edgeatlas.v1.RequestResetResponse
-	36, // 67: edgeatlas.v1.IdentityService.CompleteReset:output_type -> edgeatlas.v1.CompleteResetResponse
-	38, // 68: edgeatlas.v1.IdentityService.UpdateSettings:output_type -> edgeatlas.v1.UpdateSettingsResponse
-	40, // 69: edgeatlas.v1.IdentityService.RevokeSessions:output_type -> edgeatlas.v1.RevokeSessionsResponse
-	42, // 70: edgeatlas.v1.IdentityService.SetAccountStatus:output_type -> edgeatlas.v1.SetAccountStatusResponse
-	47, // 71: edgeatlas.v1.AdministrationService.Draft:output_type -> edgeatlas.v1.DraftResponse
-	49, // 72: edgeatlas.v1.AdministrationService.PreviewImport:output_type -> edgeatlas.v1.PreviewImportResponse
-	51, // 73: edgeatlas.v1.AdministrationService.ConfirmImport:output_type -> edgeatlas.v1.ConfirmImportResponse
-	53, // 74: edgeatlas.v1.AdministrationService.Review:output_type -> edgeatlas.v1.ReviewResponse
-	55, // 75: edgeatlas.v1.AdministrationService.Publish:output_type -> edgeatlas.v1.PublishResponse
-	57, // 76: edgeatlas.v1.AdministrationService.Archive:output_type -> edgeatlas.v1.ArchiveResponse
-	59, // 77: edgeatlas.v1.AdministrationService.Audit:output_type -> edgeatlas.v1.AuditResponse
-	62, // 78: edgeatlas.v1.AdministrationService.Released:output_type -> edgeatlas.v1.ReleasedResponse
-	55, // [55:79] is the sub-list for method output_type
-	31, // [31:55] is the sub-list for method input_type
-	31, // [31:31] is the sub-list for extension type_name
-	31, // [31:31] is the sub-list for extension extendee
-	0,  // [0:31] is the sub-list for field type_name
+	64, // 31: edgeatlas.v1.EvaluateRequest.weights:type_name -> edgeatlas.v1.Priorities
+	15, // 32: edgeatlas.v1.EvaluateRequest.page:type_name -> edgeatlas.v1.Page
+	8,  // 33: edgeatlas.v1.Decision.evidence:type_name -> edgeatlas.v1.Reference
+	67, // 34: edgeatlas.v1.ModeDecision.decisions:type_name -> edgeatlas.v1.Decision
+	8,  // 35: edgeatlas.v1.Contribution.evidence:type_name -> edgeatlas.v1.Reference
+	68, // 36: edgeatlas.v1.Recommendation.modes:type_name -> edgeatlas.v1.ModeDecision
+	69, // 37: edgeatlas.v1.Recommendation.contributions:type_name -> edgeatlas.v1.Contribution
+	8,  // 38: edgeatlas.v1.Recommendation.source:type_name -> edgeatlas.v1.Reference
+	70, // 39: edgeatlas.v1.RecommendationGroup.items:type_name -> edgeatlas.v1.Recommendation
+	73, // 40: edgeatlas.v1.EvaluateResponse.evaluated_at:type_name -> google.protobuf.Timestamp
+	66, // 41: edgeatlas.v1.EvaluateResponse.criteria:type_name -> edgeatlas.v1.Criterion
+	71, // 42: edgeatlas.v1.EvaluateResponse.groups:type_name -> edgeatlas.v1.RecommendationGroup
+	0,  // 43: edgeatlas.v1.HealthService.Live:input_type -> edgeatlas.v1.LiveRequest
+	2,  // 44: edgeatlas.v1.HealthService.Ready:input_type -> edgeatlas.v1.ReadyRequest
+	12, // 45: edgeatlas.v1.ComparisonService.Compare:input_type -> edgeatlas.v1.CompareRequest
+	16, // 46: edgeatlas.v1.CatalogueService.GetVariant:input_type -> edgeatlas.v1.GetVariantRequest
+	18, // 47: edgeatlas.v1.CatalogueService.ListVariants:input_type -> edgeatlas.v1.ListVariantsRequest
+	20, // 48: edgeatlas.v1.WorkspaceService.Save:input_type -> edgeatlas.v1.SaveRequest
+	23, // 49: edgeatlas.v1.IdentityService.CurrentUser:input_type -> edgeatlas.v1.CurrentUserRequest
+	25, // 50: edgeatlas.v1.IdentityService.Register:input_type -> edgeatlas.v1.RegisterRequest
+	27, // 51: edgeatlas.v1.IdentityService.Verify:input_type -> edgeatlas.v1.VerifyRequest
+	29, // 52: edgeatlas.v1.IdentityService.SignIn:input_type -> edgeatlas.v1.SignInRequest
+	31, // 53: edgeatlas.v1.IdentityService.SignOut:input_type -> edgeatlas.v1.SignOutRequest
+	33, // 54: edgeatlas.v1.IdentityService.RequestReset:input_type -> edgeatlas.v1.RequestResetRequest
+	35, // 55: edgeatlas.v1.IdentityService.CompleteReset:input_type -> edgeatlas.v1.CompleteResetRequest
+	37, // 56: edgeatlas.v1.IdentityService.UpdateSettings:input_type -> edgeatlas.v1.UpdateSettingsRequest
+	39, // 57: edgeatlas.v1.IdentityService.RevokeSessions:input_type -> edgeatlas.v1.RevokeSessionsRequest
+	41, // 58: edgeatlas.v1.IdentityService.SetAccountStatus:input_type -> edgeatlas.v1.SetAccountStatusRequest
+	46, // 59: edgeatlas.v1.AdministrationService.Draft:input_type -> edgeatlas.v1.DraftRequest
+	48, // 60: edgeatlas.v1.AdministrationService.PreviewImport:input_type -> edgeatlas.v1.PreviewImportRequest
+	50, // 61: edgeatlas.v1.AdministrationService.ConfirmImport:input_type -> edgeatlas.v1.ConfirmImportRequest
+	52, // 62: edgeatlas.v1.AdministrationService.Review:input_type -> edgeatlas.v1.ReviewRequest
+	54, // 63: edgeatlas.v1.AdministrationService.Publish:input_type -> edgeatlas.v1.PublishRequest
+	56, // 64: edgeatlas.v1.AdministrationService.Archive:input_type -> edgeatlas.v1.ArchiveRequest
+	58, // 65: edgeatlas.v1.AdministrationService.Audit:input_type -> edgeatlas.v1.AuditRequest
+	60, // 66: edgeatlas.v1.AdministrationService.Released:input_type -> edgeatlas.v1.ReleasedRequest
+	65, // 67: edgeatlas.v1.RecommendationService.Evaluate:input_type -> edgeatlas.v1.EvaluateRequest
+	1,  // 68: edgeatlas.v1.HealthService.Live:output_type -> edgeatlas.v1.LiveResponse
+	3,  // 69: edgeatlas.v1.HealthService.Ready:output_type -> edgeatlas.v1.ReadyResponse
+	13, // 70: edgeatlas.v1.ComparisonService.Compare:output_type -> edgeatlas.v1.CompareResponse
+	17, // 71: edgeatlas.v1.CatalogueService.GetVariant:output_type -> edgeatlas.v1.GetVariantResponse
+	19, // 72: edgeatlas.v1.CatalogueService.ListVariants:output_type -> edgeatlas.v1.ListVariantsResponse
+	21, // 73: edgeatlas.v1.WorkspaceService.Save:output_type -> edgeatlas.v1.SaveResponse
+	24, // 74: edgeatlas.v1.IdentityService.CurrentUser:output_type -> edgeatlas.v1.CurrentUserResponse
+	26, // 75: edgeatlas.v1.IdentityService.Register:output_type -> edgeatlas.v1.RegisterResponse
+	28, // 76: edgeatlas.v1.IdentityService.Verify:output_type -> edgeatlas.v1.VerifyResponse
+	30, // 77: edgeatlas.v1.IdentityService.SignIn:output_type -> edgeatlas.v1.SignInResponse
+	32, // 78: edgeatlas.v1.IdentityService.SignOut:output_type -> edgeatlas.v1.SignOutResponse
+	34, // 79: edgeatlas.v1.IdentityService.RequestReset:output_type -> edgeatlas.v1.RequestResetResponse
+	36, // 80: edgeatlas.v1.IdentityService.CompleteReset:output_type -> edgeatlas.v1.CompleteResetResponse
+	38, // 81: edgeatlas.v1.IdentityService.UpdateSettings:output_type -> edgeatlas.v1.UpdateSettingsResponse
+	40, // 82: edgeatlas.v1.IdentityService.RevokeSessions:output_type -> edgeatlas.v1.RevokeSessionsResponse
+	42, // 83: edgeatlas.v1.IdentityService.SetAccountStatus:output_type -> edgeatlas.v1.SetAccountStatusResponse
+	47, // 84: edgeatlas.v1.AdministrationService.Draft:output_type -> edgeatlas.v1.DraftResponse
+	49, // 85: edgeatlas.v1.AdministrationService.PreviewImport:output_type -> edgeatlas.v1.PreviewImportResponse
+	51, // 86: edgeatlas.v1.AdministrationService.ConfirmImport:output_type -> edgeatlas.v1.ConfirmImportResponse
+	53, // 87: edgeatlas.v1.AdministrationService.Review:output_type -> edgeatlas.v1.ReviewResponse
+	55, // 88: edgeatlas.v1.AdministrationService.Publish:output_type -> edgeatlas.v1.PublishResponse
+	57, // 89: edgeatlas.v1.AdministrationService.Archive:output_type -> edgeatlas.v1.ArchiveResponse
+	59, // 90: edgeatlas.v1.AdministrationService.Audit:output_type -> edgeatlas.v1.AuditResponse
+	62, // 91: edgeatlas.v1.AdministrationService.Released:output_type -> edgeatlas.v1.ReleasedResponse
+	72, // 92: edgeatlas.v1.RecommendationService.Evaluate:output_type -> edgeatlas.v1.EvaluateResponse
+	68, // [68:93] is the sub-list for method output_type
+	43, // [43:68] is the sub-list for method input_type
+	43, // [43:43] is the sub-list for extension type_name
+	43, // [43:43] is the sub-list for extension extendee
+	0,  // [0:43] is the sub-list for field type_name
 }
 
 func init() { file_edgeatlas_v1_foundation_proto_init() }
@@ -4641,15 +5653,17 @@ func file_edgeatlas_v1_foundation_proto_init() {
 	file_edgeatlas_v1_foundation_proto_msgTypes[15].OneofWrappers = []any{}
 	file_edgeatlas_v1_foundation_proto_msgTypes[16].OneofWrappers = []any{}
 	file_edgeatlas_v1_foundation_proto_msgTypes[18].OneofWrappers = []any{}
+	file_edgeatlas_v1_foundation_proto_msgTypes[65].OneofWrappers = []any{}
+	file_edgeatlas_v1_foundation_proto_msgTypes[70].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_edgeatlas_v1_foundation_proto_rawDesc), len(file_edgeatlas_v1_foundation_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   64,
+			NumMessages:   73,
 			NumExtensions: 0,
-			NumServices:   6,
+			NumServices:   7,
 		},
 		GoTypes:           file_edgeatlas_v1_foundation_proto_goTypes,
 		DependencyIndexes: file_edgeatlas_v1_foundation_proto_depIdxs,

@@ -3,6 +3,7 @@ import { createConnectTransport } from "@connectrpc/connect-web";
 import {
   CatalogueService,
   ComparisonService,
+  RecommendationService,
   AdministrationService,
   IdentityService,
   HealthService,
@@ -12,6 +13,7 @@ import {
 export function clients(baseUrl = "/rpc") {
   const transport = createConnectTransport({ baseUrl, defaultTimeoutMs: 5000 });
   return {
+    recommendations: createClient(RecommendationService, transport),
     comparison: createClient(ComparisonService, transport),
     catalogue: createClient(CatalogueService, transport),
     admin: createClient(AdministrationService, transport),

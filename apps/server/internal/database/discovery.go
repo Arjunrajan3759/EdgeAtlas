@@ -14,6 +14,11 @@ func (s Store) Discovery(ctx context.Context, params db.DiscoverParams) (string,
 	}
 	defer tx.Rollback(ctx)
 	q := db.New(tx)
+	if params.IncludeRules {
+		if err := q.RankingPlan(ctx); err != nil {
+			return "", nil, err
+		}
+	}
 	head, err := q.HeadRelease(ctx)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return "", nil, nil
